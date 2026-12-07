@@ -3,7 +3,7 @@ layout: layouts/page.njk
 title: About The Place That Waits
 subtitle: A native plant and stewardship journal in Palm Wells, Morongo Valley.
 permalink: /about/
-image: /images/Aboutimage.png
+image: /images/about-image.png
 imageAlt: The blog author standing on a dirt road overlooking the Mojave Desert.
 imageCaption: A walk up Bella Vista Dr.
 imageLocation: Palm Wells, CA
