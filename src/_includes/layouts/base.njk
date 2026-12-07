@@ -3,23 +3,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if title %}{{ title }} · {% endif %}{{ site.title }}</title>
-  <meta name="description" content="{{ description or site.description }}">
+  <title>{% if title and page.url != "/" %}{{ title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ summary or site.description }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500;700&family=DM+Sans:wght@600&display=swap">
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-  <header>
-    <a class="site-title" href="/">{{ site.title }}</a>
-    <nav>
-      <a href="/">home</a>
-      <a href="/about/">about</a>
-    </nav>
-  </header>
-  <main>
-    {{ content | safe }}
-  </main>
-  <footer>
-    <p>{{ site.title }} · hosted on <a href="https://neocities.org">neocities</a></p>
-  </footer>
+  <div class="frame" id="top">
+    <div class="topbar">
+      <span>{{ site.topbarLeft }}</span>
+      <span>{{ site.topbarRight }}</span>
+    </div>
+
+    <header class="masthead">
+      <a class="site-title" href="/">{{ site.title }}</a>
+      <p class="tagline">{{ site.description }}</p>
+    </header>
+
+    <div class="columns">
+      <nav class="sidebar" aria-label="Site">
+        <h2>On this site</h2>
+        <ul>
+          {%- for item in site.nav %}
+          {%- if page.url == item.url %}
+          <li class="current"><span aria-current="page">{{ item.title }}</span></li>
+          {%- else %}
+          <li><a href="{{ item.url }}">{{ item.title }}</a></li>
+          {%- endif %}
+          {%- endfor %}
+        </ul>
+      </nav>
+
+      <main>
+        {{ content | safe }}
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <span>© {{ year }} {{ site.title }}</span>
+      <span class="footer-links">
+        <a href="/about/">About</a>
+        {%- if site.contactUrl %} <span aria-hidden="true">|</span> <a href="{{ site.contactUrl }}">Contact</a>{% endif %}
+        <span aria-hidden="true">|</span> <a href="#top">Top ↑</a>
+      </span>
+    </footer>
+  </div>
 </body>
 </html>

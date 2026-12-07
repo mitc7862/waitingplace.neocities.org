@@ -4,30 +4,28 @@ A Markdown blog built with [Eleventy](https://www.11ty.dev/) and deployed to Neo
 
 ## Write a post
 
-1. Add a file to `src/posts/`, for example `src/posts/2026-12-10-my-post.md`:
+1. Copy `post-template.md` into `src/posts/` and rename it `YYYY-MM-DD-short-title.md`.
+2. Put the post's photos in `src/images/`.
+3. Fill in the fields at the top (title, date, category, summary, image) and write the post. The template explains each field.
+4. Preview it locally: `npm start`, then open http://localhost:8080
+5. Publish it: commit and push. GitHub builds the site and uploads it to Neocities.
 
-   ```markdown
-   ---
-   title: My post
-   date: 2026-12-10
-   ---
+The newest post is featured at the top of the Journal page; older posts are listed under "From the journal".
 
-   Post text in Markdown.
-   ```
-
-2. Preview it locally: `npm start`, then open http://localhost:8080
-3. Publish it: `git add . && git commit -m "New post" && git push`
-
-GitHub builds the site and uploads `_site/` to Neocities. Progress shows in the repository's **Actions** tab.
+In a post:
+- `> quote` becomes a "From the field notebook" callout.
+- `{% figure "/images/photo.jpg", "Alt text", "Caption" %}` adds a numbered photo (02, 03 …).
 
 ## Where things are
 
 | Path | What it is |
 |---|---|
 | `src/posts/` | Blog posts (Markdown) |
+| `post-template.md` | Starting point for new posts (not published) |
 | `src/about.md` | About page |
-| `src/_data/site.json` | Site title, description |
+| `src/plants.md` | Plant Index page (placeholder) |
+| `src/_data/site.json` | Site title, tagline, author, top-bar text, menu, contact link |
 | `src/_includes/layouts/` | Page templates |
 | `src/css/style.css` | Styles |
-| `src/images/` | Images (create the folder; copied as-is) |
+| `src/images/` | Photos (copied as-is) |
 | `.github/workflows/deploy.yml` | Build and deploy to Neocities |

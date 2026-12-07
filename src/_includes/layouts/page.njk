@@ -1,0 +1,21 @@
+---
+layout: layouts/base.njk
+---
+<article class="page">
+  {% if image %}
+  <figure class="hero">
+    <img src="{{ image }}" alt="{{ imageAlt }}">
+    <figcaption>
+      <span>{{ imageCaption }}</span>
+      <span class="location">{{ imageLocation or site.place }}</span>
+    </figcaption>
+  </figure>
+  {% endif %}
+
+  <h1>{{ title }}</h1>
+  {% if subtitle %}<p class="dek">{{ subtitle }}</p>{% endif %}
+
+  <div class="page-body">
+    {{ content | safe }}
+  </div>
+</article>

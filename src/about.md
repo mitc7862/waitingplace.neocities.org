@@ -1,9 +1,28 @@
 ---
-layout: layouts/base.njk
-title: About
+layout: layouts/page.njk
+title: About The Place That Waits
+subtitle: A native plant and stewardship journal in Palm Wells, Morongo Valley.
 permalink: /about/
+image: /images/Aboutimage.png
+imageAlt: The blog author standing on a dirt road overlooking the Mojave Desert.
+imageCaption: A walk up Bella Vista Dr.
+imageLocation: Palm Wells, CA
 ---
 
-# About
+According to *Temalpakh: Cahuilla Indian Knowledge and Usage of Plants*, "mekiʼiʼwah" is the Cahuilla word for property. Not "property" in the Western sense, though. It describes a reciprocal relationship between people, the land, and the plants that grow there. "Mekiʼiʼwah" literally translates to "the place that waits for me."
 
-Write a little about yourself here.
+My name is Mitchel Cox, and I live in Morongo Valley, CA. More specifically, I live in Palm Wells, a small rural neighborhood on the east side of the valley. This blog is my public "field notes," where I'm documenting my journey into Mojave Desert gardening and the work of restoring and caring for the land that I live on, one project at a time.
+
+If you happen to stumble across this blog and it resonates with you, reach out! You can email me directly at [mitch.waitingplace@gmail.com](mailto:mitch.waitingplace@gmail.com).
+
+<section class="cover-box" aria-labelledby="cover-heading">
+  <h2 id="cover-heading">Blog post categories</h2>
+  <dl class="cover-grid">
+    <div><dt>The Flora</dt><dd>Profiles of the many native (and some non-native) plants in the garden.</dd></div>
+    <div><dt>Water &amp; Earth</dt><dd>Updates on landscaping, hardscaping, irrigation, and earthworks. You know, garden infrastructure stuff.</dd></div>
+    <div><dt>Seasonal Logs</dt><dd>Notes on how the desert changes from one season to the next.</dd></div>
+    <div><dt>The Commons</dt><dd>Relevant local news and information for and about the high desert.</dd></div>
+  </dl>
+</section>
+
+<p class="sign-off">Thanks for visiting, and see you out there!</p>

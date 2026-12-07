@@ -3,21 +3,40 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/css");
   eleventyConfig.addPassthroughCopy("src/images");
 
+  // Smart punctuation in Markdown: "quotes" → “curly quotes”, it's → it’s,
+  // -- → en dash, --- → em dash, ... → ellipsis
+  eleventyConfig.amendLibrary("md", (md) => md.set({ typographer: true }));
+
   // All Markdown files in src/posts, newest first
   eleventyConfig.addCollection("posts", (api) =>
-    api.getFilteredByGlob("src/posts/*.md").reverse()
+    api.getFilteredByGlob("src/posts/*.md").sort((a, b) => b.date - a.date)
   );
 
-  // "December 6, 2026"
-  eleventyConfig.addFilter("readableDate", (date) =>
+  // "OCT 24, 2024"
+  eleventyConfig.addFilter("shortDate", (date) =>
     new Date(date).toLocaleDateString("en-US", {
-      year: "numeric", month: "long", day: "numeric", timeZone: "UTC",
+      year: "numeric", month: "short", day: "2-digit", timeZone: "UTC",
     })
   );
-  // "2026-12-06" (for <time datetime="">)
+  // "2024-10-24" (for <time datetime="">)
   eleventyConfig.addFilter("isoDate", (date) =>
     new Date(date).toISOString().slice(0, 10)
   );
+  // Minutes to read, at about 200 words a minute
+  eleventyConfig.addFilter("readingTime", (html) => {
+    const words = String(html || "").replace(/<[^>]+>/g, " ").trim().split(/\s+/).length;
+    return Math.max(1, Math.round(words / 200));
+  });
+
+  // {% figure "/images/photo.jpg", "Alt text", "Caption" %} inside a post.
+  // Figures are numbered automatically (the photo at the top of the post is 01).
+  eleventyConfig.addShortcode("figure", (src, alt = "", caption = "") =>
+    `<figure class="figure-numbered"><img src="${src}" alt="${alt}" loading="lazy">` +
+    (caption ? `<figcaption>${caption}</figcaption>` : "") +
+    `</figure>`
+  );
+
+  eleventyConfig.addGlobalData("year", () => new Date().getFullYear());
 
   return {
     dir: { input: "src", output: "_site" },

@@ -1,5 +1,14 @@
 {
-  "title": "waiting place",
-  "description": "a little blog on neocities",
-  "author": "me"
+  "title": "The Place That Waits",
+  "description": "Field notes on native plants, gardening, and desert stewardship in Palm Wells.",
+  "author": "Mitch Cox",
+  "place": "Palm Wells, CA",
+  "topbarLeft": "Palm Wells, CA / Morongo Valley",
+  "topbarRight": "Elev. 2,750 ft / USDA Zone 9a",
+  "contactUrl": "",
+  "nav": [
+    { "title": "Journal", "url": "/" },
+    { "title": "Plant Index", "url": "/plants/" },
+    { "title": "About", "url": "/about/" }
+  ]
 }
