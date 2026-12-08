@@ -30,6 +30,17 @@
 
 html { background: var(--bg); }
 
+/* Paper background that stays put while the page scrolls over it.
+   A fixed layer is used instead of background-attachment: fixed,
+   which iPhones and iPads ignore. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--bg) url("/images/background.jpg") center / cover no-repeat;
+}
+
 body {
   margin: 0;
   padding: 32px 16px;
@@ -68,6 +79,7 @@ img { mix-blend-mode: multiply; }
   margin: 0 auto;
   border: 1px solid var(--frame);
   border-radius: 6px 6px 0 0;
+  background: var(--bg);
 }
 
 .topbar {
