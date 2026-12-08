@@ -44,6 +44,13 @@ a:hover { color: var(--rust); }
 
 img { display: block; max-width: 100%; height: auto; }
 
+/* Blend every image into the page background. "plus-darker" only works in
+   Safari, so other browsers get "multiply", which looks similar. */
+img { mix-blend-mode: multiply; }
+@supports (mix-blend-mode: plus-darker) {
+  img { mix-blend-mode: plus-darker; }
+}
+
 [hidden] { display: none !important; }
 
 .visually-hidden {
@@ -176,7 +183,7 @@ main { padding: 16px 16px 24px; }
   gap: 16px;
   margin-top: 10px;
   font: 12px/1.4 var(--mono);
-  color: var(--ink);
+  color: var(--rust);
 }
 .hero .location { text-transform: uppercase; letter-spacing: 0.03em; }
 
@@ -282,8 +289,6 @@ button.button { cursor: pointer; border-radius: 0; }
   font-weight: 700;
   color: var(--ink);
 }
-.post .hero figcaption { color: var(--rust); }
-
 /* On posts and pages, photos are never cropped. Wide photos fill the column;
    tall photos show in full, centered, no taller than most of the window. */
 .post .hero img,
@@ -345,7 +350,7 @@ button.button { cursor: pointer; border-radius: 0; }
 .figure-numbered figcaption {
   margin-top: 10px;
   font: 12px/1.4 var(--mono);
-  color: var(--ink);
+  color: var(--rust);
 }
 .figure-numbered figcaption::before {
   content: counter(fig, decimal-leading-zero) "\00a0\00a0/\00a0\00a0";
