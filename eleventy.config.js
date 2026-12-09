@@ -37,6 +37,9 @@ export default function (eleventyConfig) {
   );
 
   eleventyConfig.addGlobalData("year", () => new Date().getFullYear());
+  // Changes on every build, so browsers fetch the new stylesheet after a deploy
+  // instead of reusing an old cached copy (see the CSS link in base.njk).
+  eleventyConfig.addGlobalData("buildTime", () => Date.now());
 
   return {
     dir: { input: "src", output: "_site" },
