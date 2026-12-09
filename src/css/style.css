@@ -53,7 +53,7 @@ body {
 a { color: var(--link); text-underline-offset: 2px; }
 a:hover { color: var(--rust); }
 
-img { display: block; max-width: 100%; height: auto; }
+img { display: block; max-width: 100%; height: auto; border: 1px solid var(--panel-line); }
 
 /* Blend every image into the page background. "plus-darker" only works in
    Safari, so other browsers get "multiply", which looks similar. */
@@ -105,6 +105,7 @@ img { mix-blend-mode: multiply; }
   font: italic 700 44px/1.1 var(--serif);
   color: var(--rust);
   text-decoration: none;
+  text-shadow: 2px 2px 0 rgb(242 173 63 / 50%);  /* --gold at 50% */
 }
 .site-title:hover { color: var(--rust); }
 
@@ -214,23 +215,37 @@ main { padding: 16px 16px 24px; }
 .featured h2 a { color: inherit; text-decoration: none; }
 .featured h2 a:hover { text-decoration: underline; }
 .featured-summary { margin: 0 0 16px; font-size: 16px; }
-.featured-image { width: 100%; aspect-ratio: 563 / 347; object-fit: cover; }
+.featured-image { width: 100%; height: auto; }  /* full width, native aspect ratio */
 
+/* Late-90s bevelled button, in the site's gold. Light edges on the top and
+   left, dark on the bottom and right; pressing flips them. */
 .button {
   display: inline-block;
   margin: 16px 0 4px;
-  padding: 8px 44px;
+  padding: 6px 28px;
   background: var(--gold);
-  border: 1px solid var(--shadow);
-  box-shadow: 0 4px 0 var(--shadow);
-  font: 600 15px/1.4 var(--sans);
+  border: 0;
+  border-radius: 0;
+  box-shadow:
+    inset -1px -1px 0 var(--shadow),   /* outer dark edge */
+    inset 1px 1px 0 #fde7b4,           /* outer light edge */
+    inset -2px -2px 0 #b97f25,         /* inner dark edge */
+    inset 2px 2px 0 #f8c76a;           /* inner light edge */
+  font: 700 13px/1.4 var(--mono);
   color: var(--ink);
   text-decoration: none;
 }
-.button:hover { color: var(--ink); background: #f5bb5c; }
-.button:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--shadow); }
-button.button { cursor: pointer; border-radius: 0; }
-.button:focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; }
+.button:hover { color: var(--ink); }
+.button:active {
+  padding: 7px 27px 5px 29px;          /* label shifts down and right */
+  box-shadow:
+    inset 1px 1px 0 var(--shadow),
+    inset -1px -1px 0 #fde7b4,
+    inset 2px 2px 0 #b97f25,
+    inset -2px -2px 0 #f8c76a;
+}
+button.button { cursor: pointer; }
+.button:focus-visible { outline: 1px dotted var(--ink); outline-offset: -5px; }
 .load-more { margin-top: 20px; }
 
 .recent { margin-top: 28px; }
@@ -424,3 +439,8 @@ button.button { cursor: pointer; border-radius: 0; }
   .cover-grid { grid-template-columns: 1fr; }
   .entry-list li { grid-template-columns: 80px minmax(0, 1fr); }
 }
+
+/* Lo-fi dither on the About photo. The filter lives in base.njk.
+   To turn it off, delete this rule. */
+.page .hero img { filter: url(#dither); }
+.svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
