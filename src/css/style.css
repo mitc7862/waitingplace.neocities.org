@@ -9,7 +9,7 @@
    6. Journal (home page)
    7. Posts and pages
    8. Post and page text (.prose)
-   9. About page extras
+   9. Page extras (About, Guestbook)
    10. Small screens
    ========================================================== */
 
@@ -33,6 +33,10 @@
   --frame: #6f6253;       /* outer frame */
   --rule: #c9b48e;        /* gold rules */
   --hairline: #e6d9bf;    /* light dividers, image borders, box outlines */
+
+  /* 3D bevel edges (late-90s window look) */
+  --bevel-light: #fffdf7;
+  --bevel-dark: #a8987a;
 
   /* Button gold, with its bevel shades */
   --gold: #f2ad3f;
@@ -70,8 +74,13 @@ body::before {
   background: var(--bg) url("/images/background.jpg") center / cover no-repeat;
 }
 
+/* Links: purple until visited, rust once visited, like browsers in 1999 */
 a { color: var(--link); text-underline-offset: 2px; }
+a:visited,
 a:hover { color: var(--rust); }
+
+/* Old-school dotted focus outline for keyboard users */
+:focus-visible { outline: 1px dotted var(--ink); outline-offset: 2px; }
 
 [hidden] { display: none !important; }
 
@@ -87,12 +96,15 @@ a:hover { color: var(--rust); }
 
 /* ---------- 3. Page frame ---------- */
 
+/* Raised window: light edges top and left, dark bottom and right,
+   inside a thin dark outline */
 .frame {
   max-width: 764px;
   margin: 0 auto;
   background: var(--bg);
-  border: 1px solid var(--frame);
-  border-radius: 6px 6px 0 0;
+  border: 2px solid;
+  border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light);
+  box-shadow: 0 0 0 1px var(--frame);
 }
 
 .topbar {
@@ -109,7 +121,7 @@ a:hover { color: var(--rust); }
 .masthead {
   padding: 30px 20px 32px;
   text-align: center;
-  border-bottom: 4px double var(--rust);
+  border-bottom: 4px ridge var(--rust);
 }
 
 .site-title,
@@ -131,14 +143,18 @@ a:hover { color: var(--rust); }
   grid-template-columns: 133px minmax(0, 1fr);
 }
 
+/* Sunken panel: dark edges top and left, light bottom and right */
 .sidebar {
   padding: 18px 12px;
   border-right: 1px solid var(--frame);
+  box-shadow:
+    inset 1px 1px 0 var(--bevel-dark),
+    inset -1px -1px 0 var(--bevel-light);
 }
 .sidebar h2 {
   margin: 0 0 8px;
   padding-bottom: 6px;
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 2px groove var(--hairline);
   font: 700 11px/1.4 var(--mono);
   color: var(--rust);
 }
@@ -212,7 +228,7 @@ main { padding: 16px 16px 24px; }
   padding: 6px 28px;
   background: var(--gold);
   border: 0;
-  border-radius: 0;
+  border-radius: 0;   /* square corners, even for <button> in Safari */
   box-shadow:
     inset -1px -1px 0 var(--gold-edge),
     inset 1px 1px 0 var(--gold-lightest),
@@ -223,6 +239,7 @@ main { padding: 16px 16px 24px; }
   text-decoration: none;
   cursor: pointer;
 }
+.button:visited,
 .button:hover { color: var(--ink); }
 .button:active {
   padding: 7px 27px 5px 29px;   /* label shifts down and right */
@@ -288,8 +305,7 @@ img.dither { filter: url(#dither); }
 /* Newest post, shown large */
 .featured {
   padding: 16px;
-  border: 1px solid var(--rule);
-  border-radius: 4px;
+  border: 2px groove var(--rule);
 }
 .featured h2 {
   margin: 16px 0 10px;
@@ -311,7 +327,7 @@ img.dither { filter: url(#dither); }
 .section-title {
   margin: 0;
   padding-bottom: 8px;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 2px groove var(--rule);
   font: 700 26px/1.3 var(--serif);
   color: var(--ink);
 }
@@ -323,7 +339,7 @@ img.dither { filter: url(#dither); }
   gap: 14px;
   align-items: start;
   padding: 20px 0 10px;
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 2px groove var(--hairline);
 }
 .entry-list li:last-child { border-bottom: 0; }
 .entry-list h3 { margin: 2px 0; font: 700 18px/1.35 var(--serif); }
@@ -352,7 +368,7 @@ img.dither { filter: url(#dither); }
 .post-top {
   margin-bottom: 16px;
   padding-bottom: 12px;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 2px groove var(--rule);
 }
 .back-link { font: 12px/1.4 var(--mono); }
 
@@ -368,7 +384,7 @@ img.dither { filter: url(#dither); }
 .byline {
   margin: 0 0 16px;
   padding-bottom: 16px;
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 2px groove var(--hairline);
   font-weight: 700;
   color: var(--ink);
 }
@@ -399,8 +415,8 @@ img.dither { filter: url(#dither); }
   margin: 1.5em 0;
   padding: 12px 14px;
   background: var(--panel);
-  border: 1px solid var(--hairline);
-  border-radius: 4px;
+  border: 1px solid;
+  border-color: var(--bevel-dark) var(--bevel-light) var(--bevel-light) var(--bevel-dark);
 }
 .prose blockquote::before {
   content: "From the field notebook";
@@ -425,20 +441,20 @@ img.dither { filter: url(#dither); }
 .prose code { font-family: var(--mono); font-size: 0.9em; }
 
 
-/* ---------- 9. About page extras ---------- */
+/* ---------- 9. Page extras (About, Guestbook) ---------- */
 
 /* "What we cover" box */
 .cover-box {
   margin: 1.6em 0;
   padding: 16px;
   background: var(--panel);
-  border: 1px solid var(--hairline);
-  border-radius: 4px;
+  border: 1px solid;
+  border-color: var(--bevel-dark) var(--bevel-light) var(--bevel-light) var(--bevel-dark);
 }
 .prose .cover-box h2 {
   margin: 0 0 16px;
   padding: 6px 0 14px;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 2px groove var(--rule);
   font: 12px/1.4 var(--mono);
   color: var(--ink);
 }
@@ -452,6 +468,17 @@ img.dither { filter: url(#dither); }
 .cover-grid dd { margin: 2px 0 0; font-size: 13.5px; line-height: 1.5; }
 
 .prose .sign-off { font-style: italic; }
+
+/* Guestbook page. The guestbook's own look is set in its custom CSS on
+   guestbooks.meadow.cafe. The frame can't grow to fit its messages,
+   so it's given a generous fixed height and scrolls inside. */
+.guestbook-frame {
+  display: block;
+  width: 100%;
+  height: 1000px;
+  margin-top: 1.6em;
+  border: 0;
+}
 
 
 /* ---------- 10. Small screens ---------- */

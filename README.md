@@ -24,7 +24,7 @@ In a post:
 | `post-template.md` | Starting point for new posts (not published) |
 | `src/about.md` | About page |
 | `src/plants.md` | Plant Index page (placeholder) |
-| `src/_data/site.json` | Site title, tagline, author, top-bar text, menu, contact link |
+| `src/_data/site.json` | Site title, tagline, author, top-bar text, menu (add new pages above About, which stays last), contact link |
 | `src/_includes/layouts/` | Page templates |
 | `src/_includes/partials/` | Pieces shared by the templates (top photo, dither filter) |
 | `src/css/style.css` | Styles, in numbered sections (contents list at the top) |

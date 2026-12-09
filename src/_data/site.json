@@ -9,6 +9,7 @@
   "nav": [
     { "title": "Journal", "url": "/" },
     { "title": "Plant Index", "url": "/plants/" },
+    { "title": "Guestbook", "url": "/guestbook/" },
     { "title": "About", "url": "/about/" }
   ]
 }
