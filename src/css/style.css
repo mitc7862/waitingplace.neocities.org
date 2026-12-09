@@ -1,34 +1,63 @@
 /* ==========================================================
    The Place That Waits
+   ----------------------------------------------------------
+   1. Colors and fonts
+   2. Base
+   3. Page frame (top bar, masthead, sidebar, footer)
+   4. Shared pieces (labels, meta lines, button)
+   5. Images and captions
+   6. Journal (home page)
+   7. Posts and pages
+   8. Post and page text (.prose)
+   9. About page extras
+   10. Small screens
    ========================================================== */
 
+
+/* ---------- 1. Colors and fonts ---------- */
+
 :root {
-  --bg: #fbf5e8;
-  --panel: #f4ead9;
-  --panel-line: #e6d9bf;
+  /* Paper */
+  --bg: #fbf5e8;          /* page and frame fill */
+  --panel: #f4ead9;       /* callout boxes */
   --footer: #ece0c9;
 
-  --ink: #2a241f;       /* headings */
-  --text: #554b42;      /* body copy */
-  --muted: #6e6458;     /* meta text */
+  /* Text */
+  --ink: #2a241f;         /* headings */
+  --text: #554b42;        /* body copy */
+  --muted: #6e6458;       /* meta text */
+  --rust: #7a3a22;        /* site title, labels, captions */
+  --link: #6a5a8c;
 
-  --rust: #7a3a22;      /* title, labels */
-  --link: #6a5a8c;      /* links */
-  --frame: #6f6253;     /* outer frame lines */
-  --rule: #c9b48e;      /* gold rules */
-  --hairline: #e6dac3;  /* light dividers */
+  /* Lines */
+  --frame: #6f6253;       /* outer frame */
+  --rule: #c9b48e;        /* gold rules */
+  --hairline: #e6d9bf;    /* light dividers, image borders, box outlines */
 
-  --gold: #f2ad3f;      /* button */
-  --shadow: #5b3a28;    /* button edge */
+  /* Button gold, with its bevel shades */
+  --gold: #f2ad3f;
+  --gold-lightest: #fde7b4;
+  --gold-light: #f8c76a;
+  --gold-dark: #b97f25;
+  --gold-edge: #5b3a28;
 
   --serif: "Libre Baskerville", Georgia, "Times New Roman", serif;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
-  --sans: "DM Sans", system-ui, -apple-system, sans-serif;
 }
+
+
+/* ---------- 2. Base ---------- */
 
 * { box-sizing: border-box; }
 
 html { background: var(--bg); }
+
+body {
+  margin: 0;
+  padding: 32px 16px;
+  color: var(--text);
+  font: 16px/1.65 var(--serif);
+}
 
 /* Paper background that stays put while the page scrolls over it.
    A fixed layer is used instead of background-attachment: fixed,
@@ -41,57 +70,39 @@ body::before {
   background: var(--bg) url("/images/background.jpg") center / cover no-repeat;
 }
 
-body {
-  margin: 0;
-  padding: 32px 16px;
-  color: var(--text);
-  font-family: var(--serif);
-  font-size: 16px;
-  line-height: 1.65;
-}
-
 a { color: var(--link); text-underline-offset: 2px; }
 a:hover { color: var(--rust); }
-
-img { display: block; max-width: 100%; height: auto; border: 1px solid var(--panel-line); }
-
-/* Blend every image into the page background. "plus-darker" only works in
-   Safari, so other browsers get "multiply", which looks similar. */
-img { mix-blend-mode: multiply; }
-@supports (mix-blend-mode: plus-darker) {
-  img { mix-blend-mode: plus-darker; }
-}
 
 [hidden] { display: none !important; }
 
 .visually-hidden {
   position: absolute;
-  width: 1px; height: 1px;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
 
-/* ---------- Frame ---------- */
+
+/* ---------- 3. Page frame ---------- */
 
 .frame {
   max-width: 764px;
   margin: 0 auto;
+  background: var(--bg);
   border: 1px solid var(--frame);
   border-radius: 6px 6px 0 0;
-  background: var(--bg);
 }
 
 .topbar {
   display: flex;
-  justify-content: space-between;
   flex-wrap: wrap;
+  justify-content: space-between;
   gap: 4px 16px;
   padding: 6px 12px;
   border-bottom: 1px solid var(--frame);
-  font: 400 11.5px/1.4 var(--mono);
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  font: 11.5px/1.4 var(--mono);
   color: var(--rust);
 }
 
@@ -101,13 +112,13 @@ img { mix-blend-mode: multiply; }
   border-bottom: 4px double var(--rust);
 }
 
-.site-title {
+.site-title,
+.site-title:hover {
   font: italic 700 44px/1.1 var(--serif);
   color: var(--rust);
   text-decoration: none;
-  text-shadow: 2px 2px 0 rgb(242 173 63 / 50%);  /* --gold at 50% */
+  text-shadow: 2px 2px 0 color-mix(in srgb, var(--gold) 50%, transparent);
 }
-.site-title:hover { color: var(--rust); }
 
 .tagline {
   margin: 16px 0 0;
@@ -120,27 +131,21 @@ img { mix-blend-mode: multiply; }
   grid-template-columns: 133px minmax(0, 1fr);
 }
 
-/* ---------- Sidebar ---------- */
-
 .sidebar {
   padding: 18px 12px;
   border-right: 1px solid var(--frame);
 }
-
 .sidebar h2 {
   margin: 0 0 8px;
   padding-bottom: 6px;
   border-bottom: 1px solid var(--hairline);
   font: 700 11px/1.4 var(--mono);
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
   color: var(--rust);
 }
-
 .sidebar ul {
-  list-style: none;
   margin: 0;
   padding: 0;
+  list-style: none;
   font: 13px/1.85 var(--mono);
 }
 .sidebar li::before { content: "› "; color: var(--ink); }
@@ -149,13 +154,11 @@ img { mix-blend-mode: multiply; }
 
 main { padding: 16px 16px 24px; }
 
-/* ---------- Footer ---------- */
-
 .site-footer {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
   gap: 4px 16px;
   padding: 8px 12px;
   background: var(--footer);
@@ -163,45 +166,126 @@ main { padding: 16px 16px 24px; }
   font: 12px/1.5 var(--mono);
   color: var(--ink);
 }
-.site-footer > span:first-child { text-transform: uppercase; letter-spacing: 0.03em; }
 .footer-links { font-size: 11px; color: var(--muted); }
 .footer-links span { margin: 0 4px; }
 
-/* ---------- Shared bits ---------- */
 
+/* ---------- 4. Shared pieces ---------- */
+
+/* Small uppercase labels in the mono font */
+.topbar,
+.sidebar h2,
+.site-footer > span:first-child,
+.entry-meta,
+.entry-meta-small,
+.eyebrow,
+.hero .location,
+.prose blockquote::before,
+.cover-box h2 {
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* Category, date and reading time */
 .entry-meta {
   display: flex;
   justify-content: space-between;
   gap: 16px;
   font: 12px/1.4 var(--mono);
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
   color: var(--muted);
 }
 .read-time { color: var(--ink); white-space: nowrap; }
 .sep { margin: 0 0.9em; }
 
+/* Italic line under a title */
 .dek {
   margin: 0 0 12px;
-  font-style: italic;
   font-size: 16.5px;
-  color: var(--text);
+  font-style: italic;
 }
 
+/* Late-90s bevelled button, in the site's gold. Light edges on the top and
+   left, dark on the bottom and right; pressing flips them. */
+.button {
+  display: inline-block;
+  margin: 16px 0 4px;
+  padding: 6px 28px;
+  background: var(--gold);
+  border: 0;
+  border-radius: 0;
+  box-shadow:
+    inset -1px -1px 0 var(--gold-edge),
+    inset 1px 1px 0 var(--gold-lightest),
+    inset -2px -2px 0 var(--gold-dark),
+    inset 2px 2px 0 var(--gold-light);
+  font: 700 13px/1.4 var(--mono);
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover { color: var(--ink); }
+.button:active {
+  padding: 7px 27px 5px 29px;   /* label shifts down and right */
+  box-shadow:
+    inset 1px 1px 0 var(--gold-edge),
+    inset -1px -1px 0 var(--gold-lightest),
+    inset 2px 2px 0 var(--gold-dark),
+    inset -2px -2px 0 var(--gold-light);
+}
+.button:focus-visible { outline: 1px dotted var(--ink); outline-offset: -5px; }
+
+
+/* ---------- 5. Images and captions ---------- */
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--hairline);
+  /* Blend into the page. "plus-darker" only works in Safari, so other
+     browsers get "multiply", which looks similar. */
+  mix-blend-mode: multiply;
+}
+@supports (mix-blend-mode: plus-darker) {
+  img { mix-blend-mode: plus-darker; }
+}
+
+/* Lo-fi dither, for photos with imageDither: true in their front matter.
+   The filter itself is in _includes/partials/dither-filter.njk. */
+img.dither { filter: url(#dither); }
+
+/* Photos on posts and pages are never cropped. Wide photos fill the column;
+   tall ones show in full, centered, no taller than most of the window. */
 .hero { margin: 0 0 20px; }
-.hero img { width: 100%; aspect-ratio: 597 / 347; object-fit: cover; }
-.hero figcaption {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
+.hero img,
+.figure-numbered img {
+  max-height: 80vh;
+  margin: 0 auto;
+}
+
+.hero figcaption,
+.figure-numbered figcaption {
   margin-top: 10px;
   font: 12px/1.4 var(--mono);
   color: var(--rust);
 }
-.hero .location { text-transform: uppercase; letter-spacing: 0.03em; }
+.hero figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
 
-/* ---------- Journal (home) ---------- */
+/* {% figure %} photos inside a post, numbered 02, 03 … (the hero is 01) */
+.prose { counter-reset: fig 1; }
+.figure-numbered { margin: 1.6em 0; counter-increment: fig; }
+.figure-numbered figcaption::before {
+  content: counter(fig, decimal-leading-zero) "\00a0\00a0/\00a0\00a0";
+}
 
+
+/* ---------- 6. Journal (home page) ---------- */
+
+/* Newest post, shown large */
 .featured {
   padding: 16px;
   border: 1px solid var(--rule);
@@ -214,46 +298,14 @@ main { padding: 16px 16px 24px; }
 }
 .featured h2 a { color: inherit; text-decoration: none; }
 .featured h2 a:hover { text-decoration: underline; }
-.featured-summary { margin: 0 0 16px; font-size: 16px; }
-.featured-image { width: 100%; height: auto; }  /* full width, native aspect ratio */
+.featured-summary { margin: 0 0 16px; }
+.featured-image { width: 100%; }   /* full width, native aspect ratio */
 
-/* Late-90s bevelled button, in the site's gold. Light edges on the top and
-   left, dark on the bottom and right; pressing flips them. */
-.button {
-  display: inline-block;
-  margin: 16px 0 4px;
-  padding: 6px 28px;
-  background: var(--gold);
-  border: 0;
-  border-radius: 0;
-  box-shadow:
-    inset -1px -1px 0 var(--shadow),   /* outer dark edge */
-    inset 1px 1px 0 #fde7b4,           /* outer light edge */
-    inset -2px -2px 0 #b97f25,         /* inner dark edge */
-    inset 2px 2px 0 #f8c76a;           /* inner light edge */
-  font: 700 13px/1.4 var(--mono);
-  color: var(--ink);
-  text-decoration: none;
-}
-.button:hover { color: var(--ink); }
-.button:active {
-  padding: 7px 27px 5px 29px;          /* label shifts down and right */
-  box-shadow:
-    inset 1px 1px 0 var(--shadow),
-    inset -1px -1px 0 #fde7b4,
-    inset 2px 2px 0 #b97f25,
-    inset -2px -2px 0 #f8c76a;
-}
-button.button { cursor: pointer; }
-.button:focus-visible { outline: 1px dotted var(--ink); outline-offset: -5px; }
-.load-more { margin-top: 20px; }
-
+/* Older posts */
 .recent { margin-top: 28px; }
 .eyebrow {
   margin: 0 0 2px;
   font: 12px/1.4 var(--mono);
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
   color: var(--muted);
 }
 .section-title {
@@ -264,7 +316,7 @@ button.button { cursor: pointer; }
   color: var(--ink);
 }
 
-.entry-list { list-style: none; margin: 0; padding: 0; }
+.entry-list { margin: 0; padding: 0; list-style: none; }
 .entry-list li {
   display: grid;
   grid-template-columns: 100px minmax(0, 1fr);
@@ -274,28 +326,28 @@ button.button { cursor: pointer; }
   border-bottom: 1px solid var(--hairline);
 }
 .entry-list li:last-child { border-bottom: 0; }
-/* Thumbnails are always 20:13 (100 × 65 on desktop). Photos of any shape,
-   including tall ones, are cropped from the center to fill the box. */
-.thumb { display: block; }
-.thumb img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 20 / 13;
-  object-fit: cover;
-  object-position: center;
-  background: var(--panel);
-}
+.entry-list h3 { margin: 2px 0; font: 700 18px/1.35 var(--serif); }
 .entry-meta-small {
   margin: 0;
   font: 12px/1.4 var(--mono);
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
   color: var(--ink);
 }
-.entry-list h3 { margin: 2px 0; font: 700 18px/1.35 var(--serif); }
 .entry-summary { margin: 0; font-size: 14px; }
 
-/* ---------- Post ---------- */
+/* Thumbnails are always 20:13 (100 × 65 on desktop). Photos of any shape
+   are cropped from the center to fill the box. */
+.thumb { display: block; }
+.thumb img {
+  width: 100%;
+  aspect-ratio: 20 / 13;
+  object-fit: cover;
+  background: var(--panel);
+}
+
+.load-more { margin-top: 20px; }
+
+
+/* ---------- 7. Posts and pages ---------- */
 
 .post-top {
   margin-bottom: 16px;
@@ -304,11 +356,15 @@ button.button { cursor: pointer; }
 }
 .back-link { font: 12px/1.4 var(--mono); }
 
-.post h1 {
-  margin: 14px 0 8px;
+.post h1,
+.page h1 {
   font: 700 30px/1.25 var(--serif);
   color: var(--ink);
 }
+.post h1 { margin: 14px 0 8px; }
+.page h1 { margin: 20px 0 6px; font-size: 32px; }
+.page .dek { margin-bottom: 20px; font-size: 17px; }
+
 .byline {
   margin: 0 0 16px;
   padding-bottom: 16px;
@@ -316,104 +372,74 @@ button.button { cursor: pointer; }
   font-weight: 700;
   color: var(--ink);
 }
-/* On posts and pages, photos are never cropped. Wide photos fill the column;
-   tall photos show in full, centered, no taller than most of the window. */
-.post .hero img,
-.page .hero img,
-.figure-numbered img {
-  width: auto;
-  max-width: 100%;
-  max-height: 80vh;
-  aspect-ratio: auto;
-  margin: 0 auto;
-  object-fit: contain;
-}
 
-.post-body, .page-body { counter-reset: fig 1; }
-.post-body p, .page-body p,
-.post-body ul, .page-body ul,
-.post-body ol, .page-body ol {
+
+/* ---------- 8. Post and page text (.prose) ---------- */
+
+.prose p,
+.prose ul,
+.prose ol {
   max-width: 34em;
   margin: 0 0 0.8em;
   font-size: 17px;
 }
-.post-body h2, .page-body h2 {
+.prose h2 {
   margin: 1.4em 0 0.35em;
   font: 700 24px/1.3 var(--serif);
   color: var(--ink);
 }
-.post-body h3, .page-body h3 {
+.prose h3 {
   margin: 1.2em 0 0.3em;
   font: 700 19px/1.35 var(--serif);
   color: var(--ink);
 }
 
 /* Markdown "> quote" becomes the field-notebook callout */
-.post-body blockquote, .page-body blockquote {
+.prose blockquote {
   margin: 1.5em 0;
   padding: 12px 14px;
   background: var(--panel);
-  border: 1px solid var(--panel-line);
+  border: 1px solid var(--hairline);
   border-radius: 4px;
 }
-.post-body blockquote::before, .page-body blockquote::before {
+.prose blockquote::before {
   content: "From the field notebook";
   display: block;
   margin-bottom: 4px;
   font: 11.5px/1.4 var(--mono);
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
   color: var(--ink);
 }
-.post-body blockquote p, .page-body blockquote p {
+.prose blockquote p {
   margin: 0;
-  font-style: italic;
   font-size: 19px;
+  font-style: italic;
   color: var(--ink);
 }
 
-/* {% figure %} images, numbered 02, 03… */
-.figure-numbered { margin: 1.6em 0; counter-increment: fig; }
-.figure-numbered figcaption {
-  margin-top: 10px;
-  font: 12px/1.4 var(--mono);
-  color: var(--rust);
-}
-.figure-numbered figcaption::before {
-  content: counter(fig, decimal-leading-zero) "\00a0\00a0/\00a0\00a0";
-}
-
-.post-body pre {
+.prose pre {
   overflow-x: auto;
   padding: 12px 14px;
   background: var(--panel);
   font: 13px/1.5 var(--mono);
 }
-.post-body code { font-family: var(--mono); font-size: 0.9em; }
+.prose code { font-family: var(--mono); font-size: 0.9em; }
 
-/* ---------- Pages (About, etc.) ---------- */
 
-.page h1 {
-  margin: 20px 0 6px;
-  font: 700 32px/1.25 var(--serif);
-  color: var(--ink);
-}
-.page .dek { font-size: 17px; margin-bottom: 20px; }
+/* ---------- 9. About page extras ---------- */
 
+/* "What we cover" box */
 .cover-box {
   margin: 1.6em 0;
   padding: 16px;
   background: var(--panel);
-  border: 1px solid var(--panel-line);
+  border: 1px solid var(--hairline);
   border-radius: 4px;
 }
-.page-body .cover-box h2 {
+.prose .cover-box h2 {
   margin: 0 0 16px;
   padding: 6px 0 14px;
   border-bottom: 1px solid var(--rule);
-  font: 400 12px/1.4 var(--mono);
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  font: 12px/1.4 var(--mono);
   color: var(--ink);
 }
 .cover-grid {
@@ -425,13 +451,15 @@ button.button { cursor: pointer; }
 .cover-grid dt { font: 700 14px/1.4 var(--mono); color: var(--rust); }
 .cover-grid dd { margin: 2px 0 0; font-size: 13.5px; line-height: 1.5; }
 
-.page-body .sign-off { font-style: italic; }
+.prose .sign-off { font-style: italic; }
 
-/* ---------- Small screens ---------- */
+
+/* ---------- 10. Small screens ---------- */
 
 @media (max-width: 640px) {
   body { padding: 12px 8px; }
-  .site-title { font-size: 32px; }
+  .site-title,
+  .site-title:hover { font-size: 32px; }
   .columns { grid-template-columns: minmax(0, 1fr); }
   .sidebar { border-right: 0; border-bottom: 1px solid var(--frame); }
   .sidebar ul { display: flex; flex-wrap: wrap; gap: 0 16px; }
@@ -439,8 +467,3 @@ button.button { cursor: pointer; }
   .cover-grid { grid-template-columns: 1fr; }
   .entry-list li { grid-template-columns: 80px minmax(0, 1fr); }
 }
-
-/* Lo-fi dither on the About photo. The filter lives in base.njk.
-   To turn it off, delete this rule. */
-.page .hero img { filter: url(#dither); }
-.svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }

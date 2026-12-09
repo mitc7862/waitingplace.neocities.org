@@ -7,34 +7,11 @@
   <meta name="description" content="{{ summary or site.description }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500;700&family=DM+Sans:wght@600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;700&display=swap">
   <link rel="stylesheet" href="/css/style.css?v={{ buildTime }}">
 </head>
 <body>
-  {#- Lo-fi dither, used by the About photo (see the end of style.css).
-      Adds grain, cuts each color down to 4 shades, then puts the original
-      outer 1px back so image borders stay crisp. Kept out of sight rather
-      than display:none, because some browsers then ignore the filter. #}
-  <svg class="svg-defs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <filter id="dither" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="1" seed="3" result="noise"/>
-      <feColorMatrix in="noise" type="matrix" result="grain"
-        values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1"/>
-      <feComposite in="SourceGraphic" in2="grain" operator="arithmetic"
-        k1="0" k2="1" k3="0.45" k4="-0.06" result="grainy"/>
-      <feComponentTransfer in="grainy" result="dithered">
-        <feFuncR type="discrete" tableValues="0 0.333 0.667 1"/>
-        <feFuncG type="discrete" tableValues="0 0.333 0.667 1"/>
-        <feFuncB type="discrete" tableValues="0 0.333 0.667 1"/>
-      </feComponentTransfer>
-      <feMorphology in="SourceAlpha" operator="erode" radius="1" result="inside"/>
-      <feComposite in="dithered" in2="inside" operator="in" result="ditheredInside"/>
-      <feMerge>
-        <feMergeNode in="SourceGraphic"/>
-        <feMergeNode in="ditheredInside"/>
-      </feMerge>
-    </filter>
-  </svg>
+  {% include "partials/dither-filter.njk" %}
   <div class="frame" id="top">
     <div class="topbar">
       <span>{{ site.topbarLeft }}</span>

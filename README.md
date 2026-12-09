@@ -26,6 +26,7 @@ In a post:
 | `src/plants.md` | Plant Index page (placeholder) |
 | `src/_data/site.json` | Site title, tagline, author, top-bar text, menu, contact link |
 | `src/_includes/layouts/` | Page templates |
-| `src/css/style.css` | Styles |
+| `src/_includes/partials/` | Pieces shared by the templates (top photo, dither filter) |
+| `src/css/style.css` | Styles, in numbered sections (contents list at the top) |
 | `src/images/` | Photos (copied as-is) |
 | `.github/workflows/deploy.yml` | Build and deploy to Neocities |

@@ -26,6 +26,7 @@ image: /images/your-photo.jpg
 imageAlt: Describe the photo for people who can't see it.
 imageCaption: Short caption under the photo
 imageLocation: Palm Wells, CA
+# imageDither: true        # optional: lo-fi dithered look for the photo
 ---
 
 Write the opening paragraph here. Leave a blank line between paragraphs.

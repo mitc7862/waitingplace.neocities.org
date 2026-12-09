@@ -7,6 +7,7 @@ image: /images/about-image.png
 imageAlt: The blog author standing on a dirt road overlooking the Mojave Desert.
 imageCaption: A walk up Bella Vista Dr.
 imageLocation: Palm Wells, CA
+imageDither: true
 ---
 
 According to *Temalpakh: Cahuilla Indian Knowledge and Usage of Plants*, "mekiʼiʼwah" is the Cahuilla word for property. Not "property" in the Western sense, though. It describes a reciprocal relationship between people, the land, and the plants that grow there. "Mekiʼiʼwah" literally translates to "the place that waits for me."

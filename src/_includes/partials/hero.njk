@@ -1,0 +1,12 @@
+{#- Photo at the top of a post or page, from the front matter:
+    image, imageAlt, imageCaption, imageLocation, and imageDither: true
+    for the lo-fi dither effect. #}
+{%- if image %}
+<figure class="hero">
+  <img src="{{ image }}" alt="{{ imageAlt }}"{% if imageDither %} class="dither"{% endif %}>
+  <figcaption>
+    <span>{{ imageCaption }}</span>
+    <span class="location">{{ imageLocation or site.place }}</span>
+  </figcaption>
+</figure>
+{%- endif %}
