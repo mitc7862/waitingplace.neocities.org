@@ -1,5 +1,5 @@
 {#- Lo-fi dither filter, used by images with class="dither" (see style.css).
-    Adds grain, cuts each color down to 4 shades, then puts the original
+    Adds grain, cuts each color down to 6 shades, then puts the original
     outer 1px back so the image border stays crisp.
     Sized to zero right here (not display:none, which makes some browsers
     ignore the filter), so it never takes up space even before CSS loads. #}
@@ -9,11 +9,11 @@
     <feColorMatrix in="noise" type="matrix" result="grain"
       values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1"/>
     <feComposite in="SourceGraphic" in2="grain" operator="arithmetic"
-      k1="0" k2="1" k3="0.45" k4="-0.06" result="grainy"/>
+      k1="0" k2="1" k3="0.35" k4="-0.075" result="grainy"/>
     <feComponentTransfer in="grainy" result="dithered">
-      <feFuncR type="discrete" tableValues="0 0.333 0.667 1"/>
-      <feFuncG type="discrete" tableValues="0 0.333 0.667 1"/>
-      <feFuncB type="discrete" tableValues="0 0.333 0.667 1"/>
+      <feFuncR type="discrete" tableValues="0 0.2 0.4 0.6 0.8 1"/>
+      <feFuncG type="discrete" tableValues="0 0.2 0.4 0.6 0.8 1"/>
+      <feFuncB type="discrete" tableValues="0 0.2 0.4 0.6 0.8 1"/>
     </feComponentTransfer>
     <feMorphology in="SourceAlpha" operator="erode" radius="1" result="inside"/>
     <feComposite in="dithered" in2="inside" operator="in" result="ditheredInside"/>
