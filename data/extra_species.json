@@ -1,0 +1,24 @@
+[
+  {
+    "scientific_name": "Neltuma chilensis",
+    "common_name": "Chilean mesquite",
+    "description": "",
+    "image": {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/62056632/medium.png",
+      "photographer": "orlandomontes",
+      "license": "CC-BY-NC",
+      "license_label": "CC BY-NC 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "credit": "Photo: orlandomontes, CC BY-NC 4.0, via iNaturalist",
+      "inat_attribution": "(c) orlandomontes, some rights reserved (CC BY-NC), uploaded by orlandomontes",
+      "photo_page": "https://www.inaturalist.org/photos/62056632",
+      "source": "inat_default_photo"
+    },
+    "observation_url": "https://www.inaturalist.org/taxa/1493119",
+    "inat_taxa": [
+      "Neltuma chilensis"
+    ],
+    "observation_count": 0,
+    "note": "Added by hand: two inherited trees on the property; not in the Morongo Valley iNaturalist export. Photo is iNaturalist's default photo for the species ((c) orlandomontes, CC BY-NC), not taken on the property."
+  }
+]

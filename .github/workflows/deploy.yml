@@ -20,6 +20,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      # The plant data pipeline (data/) and src/_data/ are only used during the
+      # build. Stop if any data or script file ends up in the upload by mistake.
+      - name: Check that only site files are uploaded
+        run: |
+          stray=$(find _site -type f \( -name '*.json' -o -name '*.csv' -o -name '*.py' -o -name '*.sh' -o -name '*.md' \))
+          if [ -n "$stray" ]; then echo "Not uploading data/script files:"; echo "$stray"; exit 1; fi
       - name: Upload to Neocities
         uses: bcomnes/deploy-to-neocities@v3
         with:
