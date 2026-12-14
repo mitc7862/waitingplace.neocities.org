@@ -20,5 +20,27 @@
     ],
     "observation_count": 0,
     "note": "Added by hand: two inherited trees on the property; not in the Morongo Valley iNaturalist export. Photo is iNaturalist's default photo for the species ((c) orlandomontes, CC BY-NC), not taken on the property."
+  },
+  {
+    "scientific_name": "Penstemon eatonii",
+    "common_name": "firecracker penstemon",
+    "description": "",
+    "image": {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/493929002/medium.jpeg",
+      "photographer": "Colin Schindler",
+      "license": "CC-BY-NC",
+      "license_label": "CC BY-NC 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "credit": "Photo: Colin Schindler, CC BY-NC 4.0, via iNaturalist",
+      "inat_attribution": "(c) Colin Schindler, some rights reserved (CC BY-NC), uploaded by Colin Schindler",
+      "photo_page": "https://www.inaturalist.org/photos/493929002",
+      "source": "inat_default_photo"
+    },
+    "observation_url": "https://www.inaturalist.org/taxa/68537",
+    "inat_taxa": [
+      "Penstemon eatonii"
+    ],
+    "observation_count": 0,
+    "note": "Added by hand: planted in the garden; not in the Morongo Valley iNaturalist export (only recorded wild nearby, e.g. Sand to Snow National Monument near Whitewater). Photo is iNaturalist's default photo for the species, not taken on the property."
   }
 ]

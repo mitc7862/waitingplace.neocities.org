@@ -99,7 +99,7 @@ Emmenanthe penduliflora,whispering bells,false,
 Encelia actoni,Acton Brittlebush,false,
 Encelia farinosa,Brittlebush,true,planted; wild
 Ephedra aspera,rough jointfir,false,
-Ephedra californica,California Jointfir,false,
+Ephedra californica,California Jointfir,true,wild
 Epilobium canum,California fuchsia,false,
 Epipactis gigantea,Stream Orchid,false,
 Equisetum laevigatum,smooth horsetail,false,
@@ -235,6 +235,7 @@ Pectocarya recurvata,Arched-nut Pectocarya,false,
 Pellaea andromedifolia,Coffee Fern,false,
 Pellaea mucronata,bird's foot cliffbrake,false,
 Penstemon centranthifolius,scarlet bugler,false,
+Penstemon eatonii,firecracker penstemon,true,planted
 Perityle emoryi,Emory's rockdaisy,false,
 Peucephyllum schottii,Schott's Pygmycedar,false,
 Phacelia campanularia,desert bluebells,false,

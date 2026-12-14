@@ -109,6 +109,8 @@ def record(r, via):
         "matched_via": via,
         "calscape_url": r["Plant Url"].strip() or None,
         "jepson_url": r["Jepson Link"].strip() or None,
+        # e.g. ["Shrub"], ["Perennial herb", "Succulent"]; join.py uses it for plant_category
+        "plant_type": split(r["Plant Type"]),
         "flower_colors": split(r["Flower Color"]),
         "flowering_season": split(r["Flowering Season"], ORDER["season"]),
         # inches; Calscape uses 0 for "unknown"

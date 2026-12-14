@@ -36,6 +36,15 @@ export default function (eleventyConfig) {
     `</figure>`
   );
 
+  // Calscape height in inches, {min, max} → "3–12 ft" or "4–19 in"
+  eleventyConfig.addFilter("heightRange", (h) => {
+    if (!h || !h.max) return "";
+    const ft = h.max >= 24;
+    const fmt = (n) => (ft ? Math.round((n / 12) * 10) / 10 : n);
+    const min = h.min && h.min !== h.max ? `${fmt(h.min)}–` : "";
+    return `${min}${fmt(h.max)} ${ft ? "ft" : "in"}`;
+  });
+
   // Changes on every build, so browsers fetch the new stylesheet after a deploy
   // instead of reusing an old cached copy (see the CSS link in base.njk).
   eleventyConfig.addGlobalData("buildTime", () => Date.now());

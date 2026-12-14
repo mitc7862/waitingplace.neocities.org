@@ -20,4 +20,5 @@ python3 -I data/scripts/traits.py data/build/inat_species.json data/raw/inat-obs
 python3 -I data/scripts/calscape.py data/raw/calscape/calscape-native-2026-12-13.csv \
     data/build/inat_species.json data/build/traits.json data/build/calscape.json
 python3 -I data/scripts/join.py data/build/inat_species.json data/build/naeb_resolved.json \
-    data/build/traits.json data/garden.csv data/build src/_data/plants.json data/build/calscape.json
+    data/build/traits.json data/garden.csv data/build src/_data/plants.json data/build/calscape.json \
+    data/common_names.csv

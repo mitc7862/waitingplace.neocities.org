@@ -1,7 +1,7 @@
 """Join flattened iNat species with resolved NAEB Cahuilla uses.
 
 Usage: python3 -I join.py <inat_species.json> <naeb_resolved.json> <traits.json> \
-           <garden.csv> <outdir> <plants.json> <calscape.json>
+           <garden.csv> <outdir> <plants.json> <calscape.json> <common_names.csv>
 Writes <plants.json> (for Eleventy), and plants.csv + naeb_unmatched.json in <outdir>.
 """
 import csv, json, os, sys
@@ -13,6 +13,9 @@ traits = json.load(open(sys.argv[3], encoding="utf-8"))
 garden = {r["scientific_name"]: r for r in csv.DictReader(open(sys.argv[4], encoding="utf-8"))}
 outdir, plants_json = sys.argv[5], sys.argv[6]
 calscape = json.load(open(sys.argv[7], encoding="utf-8"))  # null for species not in Calscape
+# Hand-kept common-name changes; the iNat name is kept as inat_common_name
+common_names = {r["scientific_name"]: r["common_name"]
+                for r in csv.DictReader(open(sys.argv[8], encoding="utf-8"))}
 CATS = ["drug", "dye", "fiber", "food", "other"]
 
 
@@ -28,6 +31,42 @@ MANUAL = {
     # plant is the local blue elderberry.
     "Sambucus nigra ssp. canadensis (L.) R. Bolli": "Sambucus cerulea",
 }
+
+# Plant category: Calscape (how gardeners treat the plant) first, USDA as the
+# fallback. See "Plant traits" in data/README.md.
+CATEGORY_OVERRIDES = {
+    # Calscape lists it as "Perennial herb"; it is a woody shrub (USDA, Jepson).
+    "Ericameria paniculata": "shrub",
+}
+
+
+def plant_category(n, t, cs):
+    """Return (category, source)."""
+    usda = t["plant_category"]  # from traits.py: USDA habits, or a genus rule
+    if usda in ("cactus", "succulent"):
+        return usda, "genus rule" if not t["sources"]["manual_note"] else "manual"
+    if n in CATEGORY_OVERRIDES:
+        return CATEGORY_OVERRIDES[n], "manual"
+    types = set((cs or {}).get("plant_type", [])) - {"Succulent", "Geophyte"}
+    if not types:
+        return usda, "manual" if t["sources"]["manual_note"] else "usda"
+    if "Fern" in types:
+        return "fern", "calscape"
+    if "Vine" in types:
+        return "vine", "calscape"
+    if "Grass" in types:
+        return "grass", "calscape"
+    if {"Tree", "Shrub"} <= types:
+        return "tree / shrub", "calscape"
+    if "Tree" in types:
+        return "tree", "calscape"
+    # Shrub or herb. Calscape has no "subshrub"; keep it where USDA calls the
+    # plant a subshrub but not a shrub or tree (woody only at the base).
+    u = set((usda or "").split(" / "))
+    if "subshrub" in u and not u & {"shrub", "tree"}:
+        return "subshrub", "calscape + usda"
+    return ("shrub" if "Shrub" in types else "herb"), "calscape"
+
 
 by_species = defaultdict(list)
 by_genus = defaultdict(list)
@@ -73,9 +112,11 @@ for p in inat:
     cah_genus = merge(g) if g else None
     n = p["scientific_name"]
     t, gd = traits[n], garden.get(n, {})
+    category, category_source = plant_category(n, t, calscape.get(n))
     plants.append({
-        "scientific_name": n, "common_name": p["common_name"],
-        "plant_category": t["plant_category"],
+        "scientific_name": n, "common_name": common_names.get(n, p["common_name"]),
+        **({"inat_common_name": p["common_name"]} if n in common_names else {}),
+        "plant_category": category,
         "duration": t["duration"],
         "native_status": t["native_status"],
         "calipc_rating": t["sources"]["calipc_rating"],
@@ -85,7 +126,8 @@ for p in inat:
         **{k: v for k, v in p.items() if k not in ("scientific_name", "common_name")},
         "cahuilla": cah, "cahuilla_genus_level": cah_genus,
         "calscape": calscape.get(n),
-        "trait_sources": t["sources"],
+        "trait_sources": {"category_source": category_source,
+                          "usda_category": t["plant_category"], **t["sources"]},
     })
 
 json.dump(plants, open(plants_json, "w", encoding="utf-8"),
@@ -144,6 +186,12 @@ print(f"iNat species: {len(plants)}; with species-level Cahuilla uses: {len(m)} 
       f"{sum(p['cahuilla']['manual_match'] for p in m)} manual)")
 print(f"with genus-level uses: {len(g)} ({sum(1 for p in g if not p['cahuilla'])} of them have no species-level uses); "
       f"any Cahuilla uses: {sum(1 for p in plants if p['cahuilla'] or p['cahuilla_genus_level'])}")
+from collections import Counter
+print("plant_category:", Counter(p["plant_category"] for p in plants).most_common())
+print("category source:", Counter(p["trait_sources"]["category_source"] for p in plants).most_common())
+unused = sorted(set(common_names) - {p["scientific_name"] for p in plants})
+if unused:
+    print("common_names.csv rows with no matching species:", unused)
 print(f"with Calscape data: {sum(1 for p in plants if p['calscape'])}; "
       f"in garden with Calscape data: {sum(1 for p in plants if p['calscape'] and p['in_garden'])}")
 print(f"NAEB records not matched to an observed species/genus: {len(unmatched)} "

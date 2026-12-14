@@ -32,6 +32,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Abronia-villosa-(Hairy-Sand-Verbena)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Abronia+villosa",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Purple",
         "Pink"
@@ -66,6 +69,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "ABVI",
       "usda_name": "Abronia villosa",
@@ -87,7 +92,7 @@
   {
     "scientific_name": "Acamptopappus sphaerocephalus",
     "common_name": "Rayless Goldenhead",
-    "plant_category": "shrub / subshrub",
+    "plant_category": "shrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -117,6 +122,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Acamptopappus-sphaerocephalus-(Goldenhead)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Acamptopappus+sphaerocephalus",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -148,6 +156,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub / subshrub",
       "manual_note": null,
       "usda_symbol": "ACSP",
       "usda_name": "Acamptopappus sphaerocephalus",
@@ -226,6 +236,9 @@
       "matched_via": "subspecies/variety row",
       "calscape_url": "https://calscape.org/Acmispon-glaber-var.-brevialatus-(Short-winged-Deer-Weed)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Acmispon+glaber+var.+brevialatus",
+      "plant_type": [
+        "Perennial herb"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -250,6 +263,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape + usda",
+      "usda_category": "subshrub",
       "manual_note": null,
       "usda_symbol": "LOSC2",
       "usda_name": "Lotus scoparius",
@@ -301,6 +316,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Acmispon-strigosus-(Hairy-Lotus)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Acmispon+strigosus",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Yellow",
         "Orange",
@@ -336,6 +354,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "LOST4",
       "usda_name": "Lotus strigosus",
@@ -427,6 +447,9 @@
       "matched_via": "subspecies/variety row",
       "calscape_url": "https://calscape.org/Adenostoma-fasciculatum-var.-fasciculatum-(Chamise)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Adenostoma+fasciculatum+var.+fasciculatum",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Cream"
       ],
@@ -457,6 +480,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub",
       "manual_note": null,
       "usda_symbol": "ADFA",
       "usda_name": "Adenostoma fasciculatum",
@@ -507,6 +532,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "tree",
       "manual_note": null,
       "usda_symbol": "AIAL",
       "usda_name": "Ailanthus altissima",
@@ -555,6 +582,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "tree",
       "manual_note": null,
       "usda_symbol": "ALRH2",
       "usda_name": "Alnus rhombifolia",
@@ -593,6 +622,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "AMAL",
       "usda_name": "Amaranthus albus",
@@ -671,6 +702,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Amaranthus-fimbriatus-(Fringed-Amaranth)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Amaranthus+fimbriatus",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Green",
         "Purple"
@@ -700,6 +734,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "AMFI",
       "usda_name": "Amaranthus fimbriatus",
@@ -751,6 +787,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Ambrosia-acanthicarpa-(Annual-Bursage)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Ambrosia+acanthicarpa",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Cream"
       ],
@@ -788,6 +827,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "AMAC2",
       "usda_name": "Ambrosia acanthicarpa",
@@ -809,7 +850,7 @@
   {
     "scientific_name": "Ambrosia dumosa",
     "common_name": "Burrobush",
-    "plant_category": "shrub / subshrub",
+    "plant_category": "shrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -839,6 +880,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Ambrosia-dumosa-(White-Bursage)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Ambrosia+dumosa",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Yellow",
         "Cream"
@@ -873,6 +917,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub / subshrub",
       "manual_note": null,
       "usda_symbol": "AMDU2",
       "usda_name": "Ambrosia dumosa",
@@ -922,6 +968,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "AMPS",
       "usda_name": "Ambrosia psilostachya",
@@ -976,6 +1024,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Ambrosia-salsola-(Cheesebush)-2",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Ambrosia+salsola",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Cream",
         "Pink",
@@ -1011,6 +1062,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape + usda",
+      "usda_category": "subshrub",
       "manual_note": null,
       "usda_symbol": "HYSAS",
       "usda_name": "Hymenoclea salsola var. salsola",
@@ -1062,6 +1115,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Amsinckia-menziesii-(Menzies'-Fiddleneck)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Amsinckia+menziesii",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -1095,6 +1151,8 @@
       "rarity": "Abundant"
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "AMME",
       "usda_name": "Amsinckia menziesii",
@@ -1146,6 +1204,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Amsinckia-tessellata-(Fiddleneck)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Amsinckia+tessellata",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Yellow",
         "Orange"
@@ -1177,6 +1238,8 @@
       "rarity": "Common"
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "AMTE3",
       "usda_name": "Amsinckia tessellata",
@@ -1264,6 +1327,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Anemopsis-californica-(Yerba-Mansa)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Anemopsis+californica",
+      "plant_type": [
+        "Perennial herb"
+      ],
       "flower_colors": [
         "White",
         "Cream",
@@ -1303,6 +1369,8 @@
       "rarity": "Common"
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "ANCA10",
       "usda_name": "Anemopsis californica",
@@ -1354,6 +1422,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Anisocoma-acaulis-(Scale-Bud)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Anisocoma+acaulis",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Yellow",
         "White"
@@ -1385,6 +1456,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "ANAC",
       "usda_name": "Anisocoma acaulis",
@@ -1458,6 +1531,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "ORCO4",
       "usda_name": "Orobanche cooperi",
@@ -1534,6 +1609,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "APCA",
       "usda_name": "Apocynum cannabinum",
@@ -1555,7 +1632,7 @@
   {
     "scientific_name": "Arctostaphylos glauca",
     "common_name": "Big Berry Manzanita",
-    "plant_category": "tree / shrub",
+    "plant_category": "shrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -1641,6 +1718,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Arctostaphylos-glauca-(Big-Berry-Manzanita)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Arctostaphylos+glauca",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Pink",
         "White"
@@ -1681,6 +1761,8 @@
       "rarity": "Rare"
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "tree / shrub",
       "manual_note": null,
       "usda_symbol": "ARGL4",
       "usda_name": "Arctostaphylos glauca",
@@ -1733,6 +1815,10 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Argemone-munita-(Chicalote)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Argemone+munita",
+      "plant_type": [
+        "Annual herb",
+        "Perennial herb"
+      ],
       "flower_colors": [
         "White",
         "Green"
@@ -1770,6 +1856,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "ARMU",
       "usda_name": "Argemone munita",
@@ -1819,6 +1907,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "ARDO3",
       "usda_name": "Artemisia douglasiana",
@@ -1840,7 +1930,7 @@
   {
     "scientific_name": "Artemisia dracunculus",
     "common_name": "Tarragon",
-    "plant_category": "subshrub / herb",
+    "plant_category": "subshrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -1870,6 +1960,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Artemisia-dracunculus-(Wild-Tarragon)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Artemisia+dracunculus",
+      "plant_type": [
+        "Perennial herb"
+      ],
       "flower_colors": [
         "Yellow",
         "Cream",
@@ -1916,6 +2009,8 @@
       "rarity": "Common"
     },
     "trait_sources": {
+      "category_source": "calscape + usda",
+      "usda_category": "subshrub / herb",
       "manual_note": null,
       "usda_symbol": "ARDR4",
       "usda_name": "Artemisia dracunculus",
@@ -1938,7 +2033,7 @@
   {
     "scientific_name": "Artemisia ludoviciana",
     "common_name": "Silver Wormwood",
-    "plant_category": "subshrub / herb",
+    "plant_category": "subshrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -1968,6 +2063,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Artemisia-ludoviciana-(Silver-Wormwood)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Artemisia+ludoviciana",
+      "plant_type": [
+        "Perennial herb"
+      ],
       "flower_colors": [
         "White",
         "Cream",
@@ -2009,6 +2107,8 @@
       "rarity": "Common"
     },
     "trait_sources": {
+      "category_source": "calscape + usda",
+      "usda_category": "subshrub / herb",
       "manual_note": null,
       "usda_symbol": "ARLU",
       "usda_name": "Artemisia ludoviciana",
@@ -2087,6 +2187,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "shrub / subshrub / grass",
       "manual_note": null,
       "usda_symbol": "ARDO4",
       "usda_name": "Arundo donax",
@@ -2110,7 +2212,7 @@
   {
     "scientific_name": "Asclepias subulata",
     "common_name": "rush milkweed",
-    "plant_category": "subshrub / herb",
+    "plant_category": "subshrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -2175,6 +2277,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Asclepias-subulata-(Skeleton-Milkweed)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Asclepias+subulata",
+      "plant_type": [
+        "Perennial herb"
+      ],
       "flower_colors": [
         "Cream",
         "Yellow",
@@ -2211,6 +2316,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape + usda",
+      "usda_category": "subshrub / herb",
       "manual_note": null,
       "usda_symbol": "ASSU",
       "usda_name": "Asclepias subulata",
@@ -2265,6 +2372,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Atriplex-canescens-(Shadscale)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Atriplex+canescens",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Yellow",
         "Green"
@@ -2311,6 +2421,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub",
       "manual_note": null,
       "usda_symbol": "ATCA2",
       "usda_name": "Atriplex canescens",
@@ -2361,6 +2473,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "shrub",
       "manual_note": null,
       "usda_symbol": "ATHY",
       "usda_name": "Atriplex hymenelytra",
@@ -2382,7 +2496,7 @@
   {
     "scientific_name": "Atriplex lentiformis",
     "common_name": "big saltbush",
-    "plant_category": "shrub / subshrub",
+    "plant_category": "shrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -2450,6 +2564,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Atriplex-lentiformis-(Big-Saltbush)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Atriplex+lentiformis",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Yellow",
         "Brown"
@@ -2491,6 +2608,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub / subshrub",
       "manual_note": null,
       "usda_symbol": "ATLE",
       "usda_name": "Atriplex lentiformis",
@@ -2574,6 +2693,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Baccharis-salicifolia-(Mulefat)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Baccharis+salicifolia",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Yellow",
         "Pink",
@@ -2622,6 +2744,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub",
       "manual_note": null,
       "usda_symbol": "BASA4",
       "usda_name": "Baccharis salicifolia",
@@ -2673,6 +2797,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Baccharis-salicina-(Emory's-Baccharis)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Baccharis+salicina",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Cream",
         "White"
@@ -2717,6 +2844,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub",
       "manual_note": null,
       "usda_symbol": "BASA",
       "usda_name": "Baccharis salicina",
@@ -2770,6 +2899,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Baccharis-sarothroides-(Broom-Baccharis)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Baccharis+sarothroides",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Yellow",
         "Cream",
@@ -2813,6 +2945,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub",
       "manual_note": null,
       "usda_symbol": "BASA2",
       "usda_name": "Baccharis sarothroides",
@@ -2864,6 +2998,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Baccharis-sergiloides-(Desert-Baccharis)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Baccharis+sergiloides",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Cream",
         "White"
@@ -2896,6 +3033,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub",
       "manual_note": null,
       "usda_symbol": "BASE",
       "usda_name": "Baccharis sergiloides",
@@ -2917,7 +3056,7 @@
   {
     "scientific_name": "Bahiopsis parishii",
     "common_name": "Parish's Goldeneye",
-    "plant_category": "shrub / subshrub",
+    "plant_category": "shrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -2947,6 +3086,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Bahiopsis-parishii-(Parish's-Goldeneye)-2",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Bahiopsis+parishii",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -2978,6 +3120,8 @@
       "rarity": "Common"
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub / subshrub",
       "manual_note": null,
       "usda_symbol": "VIPA14",
       "usda_name": "Viguiera parishii",
@@ -3000,7 +3144,7 @@
   {
     "scientific_name": "Bebbia juncea",
     "common_name": "Sweetbush",
-    "plant_category": "shrub / subshrub",
+    "plant_category": "shrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -3031,6 +3175,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Bebbia-juncea-(Sweetbush)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Bebbia+juncea",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -3067,6 +3214,8 @@
       "rarity": "Common"
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub / subshrub",
       "manual_note": null,
       "usda_symbol": "BEJU",
       "usda_name": "Bebbia juncea",
@@ -3152,6 +3301,9 @@
       "matched_via": "iNat synonym Chenopodium californicum",
       "calscape_url": "https://calscape.org/Chenopodium-californicum-(California-Goosefoot)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Chenopodium+californicum",
+      "plant_type": [
+        "Perennial herb"
+      ],
       "flower_colors": [
         "Green"
       ],
@@ -3182,6 +3334,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "CHCA3",
       "usda_name": "Chenopodium californicum",
@@ -3203,7 +3357,7 @@
   {
     "scientific_name": "Boechera pulchra",
     "common_name": "beautiful rockcress",
-    "plant_category": "subshrub / herb",
+    "plant_category": "subshrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -3233,6 +3387,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Boechera-pulchra-(Beautiful-Rock-Cress)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Boechera+pulchra",
+      "plant_type": [
+        "Perennial herb"
+      ],
       "flower_colors": [
         "Pink"
       ],
@@ -3260,6 +3417,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape + usda",
+      "usda_category": "subshrub / herb",
       "manual_note": null,
       "usda_symbol": "ARPUP2",
       "usda_name": "Arabis pulchra var. pulchra",
@@ -3313,6 +3472,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Boerhavia-triquetra-(Creeping-Sticky-Stem)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Boerhavia+triquetra",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Pink",
         "White"
@@ -3339,6 +3501,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "BOTR",
       "usda_name": "Boerhavia triquetra",
@@ -3389,6 +3553,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "BRTO",
       "usda_name": "Brassica tournefortii",
@@ -3410,7 +3576,7 @@
   {
     "scientific_name": "Brickellia atractyloides",
     "common_name": "Spearleaf Brickellbush",
-    "plant_category": "shrub / subshrub",
+    "plant_category": "shrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -3441,6 +3607,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Brickellia-atractyloides-(Spearleaf-Brickellbush)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Brickellia+atractyloides",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Green",
         "Cream"
@@ -3467,6 +3636,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub / subshrub",
       "manual_note": null,
       "usda_symbol": "BRAT",
       "usda_name": "Brickellia atractyloides",
@@ -3489,7 +3660,7 @@
   {
     "scientific_name": "Brickellia desertorum",
     "common_name": "Desert Brickellbush",
-    "plant_category": "shrub / subshrub",
+    "plant_category": "shrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -3519,6 +3690,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Brickellia-desertorum-(Desert-Brickellbush)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Brickellia+desertorum",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [],
       "flowering_season": [
         "Winter",
@@ -3546,6 +3720,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub / subshrub",
       "manual_note": null,
       "usda_symbol": "BRDE3",
       "usda_name": "Brickellia desertorum",
@@ -3595,6 +3771,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "grass",
       "manual_note": null,
       "usda_symbol": "BRRU2",
       "usda_name": "Bromus rubens",
@@ -3670,6 +3848,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "grass",
       "manual_note": null,
       "usda_symbol": "BRTE",
       "usda_name": "Bromus tectorum",
@@ -3721,6 +3901,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Calycoseris-parryi-(Yellow-Tack-stem)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Calycoseris+parryi",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -3745,6 +3928,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "CAPA7",
       "usda_name": "Calycoseris parryi",
@@ -3796,6 +3981,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Calyptridium-monandrum-(Pussy-Paws)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Calyptridium+monandrum",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Pink",
         "Red"
@@ -3831,6 +4019,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "CIMO4",
       "usda_name": "Cistanthe monandra",
@@ -3882,6 +4072,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Camissonia-campestris-(Field-Primrose)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Camissonia+campestris",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Yellow",
         "Orange",
@@ -3909,6 +4102,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "CACA33",
       "usda_name": "Camissonia campestris",
@@ -3960,6 +4155,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Camissoniopsis-bistorta-(California-Sun-Cup)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Camissoniopsis+bistorta",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Yellow",
         "Red"
@@ -3997,6 +4195,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "CABI12",
       "usda_name": "Camissonia bistorta",
@@ -4049,6 +4249,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Camissoniopsis-pallida-(Paleyellow-Suncup)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Camissoniopsis+pallida",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -4078,6 +4281,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "CAPA36",
       "usda_name": "Camissonia pallida",
@@ -4126,6 +4331,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "CATI",
       "usda_name": "Carthamus tinctorius",
@@ -4164,6 +4371,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "subshrub / herb",
       "manual_note": null,
       "usda_symbol": "CAAND",
       "usda_name": "Castilleja angustifolia var. dubia",
@@ -4216,6 +4425,9 @@
       "matched_via": "subspecies/variety row",
       "calscape_url": "https://calscape.org/Castilleja-exserta-ssp.-exserta-(Pale-Purple-Owlclover)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Castilleja+exserta+subsp.+exserta",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Lavender",
         "Purple"
@@ -4237,6 +4449,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "CAEX14",
       "usda_name": "Castilleja exserta",
@@ -4310,6 +4524,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "subshrub / herb",
       "manual_note": null,
       "usda_symbol": "CAFO2",
       "usda_name": "Castilleja foliolosa",
@@ -4362,6 +4578,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Caulanthus-lasiophyllus-(California-Mustard)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Caulanthus+lasiophyllus",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "White",
         "Green"
@@ -4387,6 +4606,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "GULA4",
       "usda_name": "Guillenia lasiophylla",
@@ -4435,6 +4656,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "grass",
       "manual_note": null,
       "usda_symbol": "PESE3",
       "usda_name": "Pennisetum setaceum",
@@ -4483,6 +4706,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "CECY2",
       "usda_name": "Centaurea cyanus",
@@ -4534,6 +4759,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Centrostegia-thurberi-(Red-Triangles)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Centrostegia+thurberi",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Red"
       ],
@@ -4559,6 +4787,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "CETH3",
       "usda_name": "Centrostegia thurberi",
@@ -4580,7 +4810,7 @@
   {
     "scientific_name": "Cercocarpus betuloides",
     "common_name": "Birchleaf Mountain Mahogany",
-    "plant_category": "tree / shrub",
+    "plant_category": "shrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -4610,6 +4840,9 @@
       "matched_via": "subspecies/variety row",
       "calscape_url": "https://calscape.org/Cercocarpus-betuloides-var.-betuloides-(Mountain-Mahogany)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Cercocarpus+betuloides+var.+betuloides",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Cream",
         "White"
@@ -4645,6 +4878,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "tree / shrub",
       "manual_note": null,
       "usda_symbol": "CEMOG",
       "usda_name": "Cercocarpus montanus var. glaber",
@@ -4697,6 +4932,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Chaenactis-fremontii-(Fremont-Pincushion)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Chaenactis+fremontii",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "White",
         "Cream"
@@ -4723,6 +4961,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "CHFR",
       "usda_name": "Chaenactis fremontii",
@@ -4798,6 +5038,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "CHMU2",
       "usda_name": "Chenopodium murale",
@@ -4848,6 +5090,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "CHAL7",
       "usda_name": "Chenopodium album",
@@ -4869,7 +5113,7 @@
   {
     "scientific_name": "Chilopsis linearis",
     "common_name": "desert willow",
-    "plant_category": "tree / shrub",
+    "plant_category": "shrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -4943,6 +5187,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Chilopsis-linearis-(Desert-Willow)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Chilopsis+linearis",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Purple",
         "Lavender",
@@ -4988,6 +5235,8 @@
       "rarity": "Common"
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "tree / shrub",
       "manual_note": null,
       "usda_symbol": "CHLI2",
       "usda_name": "Chilopsis linearis",
@@ -5040,6 +5289,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Chorizanthe-brevicornu-(Brittle-Spineflower)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Chorizanthe+brevicornu",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Yellow",
         "White",
@@ -5067,6 +5319,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "CHBR",
       "usda_name": "Chorizanthe brevicornu",
@@ -5117,6 +5371,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "shrub",
       "manual_note": null,
       "usda_symbol": "CHVI8",
       "usda_name": "Chrysothamnus viscidiflorus",
@@ -5193,6 +5449,10 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Chylismia-claviformis-(Browneyes)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Chylismia+claviformis",
+      "plant_type": [
+        "Annual herb",
+        "Perennial herb"
+      ],
       "flower_colors": [
         "Yellow",
         "White"
@@ -5216,6 +5476,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "CACL4",
       "usda_name": "Camissonia claviformis",
@@ -5264,6 +5526,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "CIOC",
       "usda_name": "Cirsium occidentale",
@@ -5313,6 +5577,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "CIVU",
       "usda_name": "Cirsium vulgare",
@@ -5364,6 +5630,9 @@
       "matched_via": "subspecies/variety row",
       "calscape_url": "https://calscape.org/Claytonia-parviflora-ssp.-utahensis-(Streambank-Springbeauty)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Claytonia+parviflora+subsp.+utahensis",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [],
       "flowering_season": [],
       "height_in": null,
@@ -5381,6 +5650,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "CLPA5",
       "usda_name": "Claytonia parviflora",
@@ -5429,6 +5700,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "vine",
       "manual_note": null,
       "usda_symbol": "CLLI2",
       "usda_name": "Clematis ligusticifolia",
@@ -5477,6 +5750,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "vine",
       "manual_note": null,
       "usda_symbol": "CLPA2",
       "usda_name": "Clematis pauciflora",
@@ -5498,7 +5773,7 @@
   {
     "scientific_name": "Cleomella arborea",
     "common_name": "Bladderpod",
-    "plant_category": "shrub / subshrub",
+    "plant_category": "shrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -5529,6 +5804,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Peritoma-arborea-(Bladderpod)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Cleomella+arborea",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -5569,6 +5847,8 @@
       "rarity": "Common"
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub / subshrub",
       "manual_note": null,
       "usda_symbol": "CLIS",
       "usda_name": "Cleome isomeris",
@@ -5621,6 +5901,10 @@
       "matched_via": "iNat synonym Mammillaria tetrancistra",
       "calscape_url": "https://calscape.org/Mammillaria-tetrancistra-(Common-Fishhook-Cactus)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Mammillaria+tetrancistra",
+      "plant_type": [
+        "Shrub",
+        "Succulent"
+      ],
       "flower_colors": [
         "Pink",
         "White",
@@ -5649,6 +5933,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "genus rule",
+      "usda_category": "cactus",
       "manual_note": null,
       "usda_symbol": "MATE4",
       "usda_name": "Mammillaria tetrancistra",
@@ -5700,6 +5986,10 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Crassula-connata-(Pygmy-weed)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Crassula+connata",
+      "plant_type": [
+        "Annual herb",
+        "Succulent"
+      ],
       "flower_colors": [],
       "flowering_season": [
         "Spring"
@@ -5730,6 +6020,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "genus rule",
+      "usda_category": "succulent",
       "manual_note": null,
       "usda_symbol": "CRCO34",
       "usda_name": "Crassula connata",
@@ -5781,6 +6073,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Crossosoma-bigelovii-(Rock-Crossosoma)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Crossosoma+bigelovii",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "White",
         "Purple"
@@ -5811,6 +6106,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub",
       "manual_note": null,
       "usda_symbol": "CRBI2",
       "usda_name": "Crossosoma bigelovii",
@@ -5832,7 +6129,7 @@
   {
     "scientific_name": "Croton californicus",
     "common_name": "California croton",
-    "plant_category": "subshrub / herb",
+    "plant_category": "subshrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -5892,6 +6189,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Croton-californicus-(California-Croton)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Croton+californicus",
+      "plant_type": [
+        "Perennial herb"
+      ],
       "flower_colors": [
         "Green"
       ],
@@ -5929,6 +6229,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape + usda",
+      "usda_category": "subshrub / herb",
       "manual_note": null,
       "usda_symbol": "CRCA5",
       "usda_name": "Croton californicus",
@@ -5982,6 +6284,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Cryptantha-barbigera-(Bearded-Cryptantha)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Cryptantha+barbigera",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "White"
       ],
@@ -6009,6 +6314,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "CRBA5",
       "usda_name": "Cryptantha barbigera",
@@ -6060,6 +6367,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Cryptantha-intermedia-(Common-Cryptantha)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Cryptantha+intermedia",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "White",
         "Yellow"
@@ -6092,6 +6402,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "CRIN8",
       "usda_name": "Cryptantha intermedia",
@@ -6143,6 +6455,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Cryptantha-muricata-(Prickly-Popcorn-Flower)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Cryptantha+muricata",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "White"
       ],
@@ -6178,6 +6493,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "CRMU2",
       "usda_name": "Cryptantha muricata",
@@ -6229,6 +6546,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Cryptantha-pterocarya-(Wingnut-Cryptantha)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Cryptantha+pterocarya",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "White"
       ],
@@ -6257,6 +6577,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "CRPT",
       "usda_name": "Cryptantha pterocarya",
@@ -6356,6 +6678,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "vine / herb",
       "manual_note": null,
       "usda_symbol": "CUFO",
       "usda_name": "Cucurbita foetidissima",
@@ -6378,7 +6702,7 @@
   {
     "scientific_name": "Cucurbita palmata",
     "common_name": "coyote melon",
-    "plant_category": "vine / herb",
+    "plant_category": "herb",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -6410,6 +6734,10 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Cucurbita-palmata-(Coyote-Melon)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Cucurbita+palmata",
+      "plant_type": [
+        "Annual herb",
+        "Perennial herb"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -6438,6 +6766,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "vine / herb",
       "manual_note": null,
       "usda_symbol": "CUPA",
       "usda_name": "Cucurbita palmata",
@@ -6525,6 +6855,10 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Cylindropuntia-acanthocarpa-(Buck-Horn-Cholla)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Cylindropuntia+acanthocarpa",
+      "plant_type": [
+        "Shrub",
+        "Succulent"
+      ],
       "flower_colors": [
         "Orange"
       ],
@@ -6544,6 +6878,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "genus rule",
+      "usda_category": "cactus",
       "manual_note": null,
       "usda_symbol": "CYAC8",
       "usda_name": "Cylindropuntia acanthocarpa",
@@ -6617,6 +6953,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "genus rule",
+      "usda_category": "cactus",
       "manual_note": null,
       "usda_symbol": "CYCAP5",
       "usda_name": "Cylindropuntia californica var. parkeri",
@@ -6697,6 +7035,10 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Cylindropuntia-bigelovii-(Jumping-Cholla)-2",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Cylindropuntia+bigelovii",
+      "plant_type": [
+        "Shrub",
+        "Succulent"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -6726,6 +7068,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "genus rule",
+      "usda_category": "cactus",
       "manual_note": null,
       "usda_symbol": "CYBI9",
       "usda_name": "Cylindropuntia bigelovii",
@@ -6780,6 +7124,10 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Cylindropuntia-echinocarpa-(Golden-Cholla)-2",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Cylindropuntia+echinocarpa",
+      "plant_type": [
+        "Shrub",
+        "Succulent"
+      ],
       "flower_colors": [
         "Yellow",
         "Pink",
@@ -6813,6 +7161,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "genus rule",
+      "usda_category": "cactus",
       "manual_note": null,
       "usda_symbol": "CYEC3",
       "usda_name": "Cylindropuntia echinocarpa",
@@ -6862,6 +7212,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "genus rule",
+      "usda_category": "cactus",
       "manual_note": null,
       "usda_symbol": "CYGA5",
       "usda_name": "Cylindropuntia ganderi",
@@ -6945,6 +7297,10 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Cylindropuntia-ramosissima-(Pencil-Cholla)-2",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Cylindropuntia+ramosissima",
+      "plant_type": [
+        "Shrub",
+        "Succulent"
+      ],
       "flower_colors": [
         "Orange",
         "Pink",
@@ -6981,6 +7337,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "genus rule",
+      "usda_category": "cactus",
       "manual_note": null,
       "usda_symbol": "CYRA9",
       "usda_name": "Cylindropuntia ramosissima",
@@ -7029,6 +7387,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "grass",
       "manual_note": null,
       "usda_symbol": "CYER",
       "usda_name": "Cyperus eragrostis",
@@ -7050,7 +7410,7 @@
   {
     "scientific_name": "Datura wrightii",
     "common_name": "Sacred Datura",
-    "plant_category": "subshrub / herb",
+    "plant_category": "subshrub",
     "duration": "annual / perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -7141,6 +7501,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Datura-wrightii-(Sacred-Datura)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Datura+wrightii",
+      "plant_type": [
+        "Perennial herb"
+      ],
       "flower_colors": [
         "Purple",
         "White"
@@ -7184,6 +7547,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape + usda",
+      "usda_category": "subshrub / herb",
       "manual_note": null,
       "usda_symbol": "DAWR2",
       "usda_name": "Datura wrightii",
@@ -7237,6 +7602,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Delphinium-parishii-(Desert-Larkspur)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Delphinium+parishii",
+      "plant_type": [
+        "Perennial herb"
+      ],
       "flower_colors": [
         "Blue",
         "Purple"
@@ -7271,6 +7639,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "DEPA",
       "usda_name": "Delphinium parishii",
@@ -7353,6 +7723,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Descurainia-pinnata-(Western-Tansymustard)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Descurainia+pinnata",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -7381,6 +7754,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "DEPI",
       "usda_name": "Descurainia pinnata",
@@ -7431,6 +7806,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "DISI4",
       "usda_name": "Dimorphotheca sinuata",
@@ -7508,6 +7885,10 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Dipterostemon-capitatus-(Blue-Dicks)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Dipterostemon+capitatus",
+      "plant_type": [
+        "Perennial herb",
+        "Geophyte"
+      ],
       "flower_colors": [
         "Blue",
         "Lavender"
@@ -7550,6 +7931,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "DICAC5",
       "usda_name": "Dichelostemma capitatum subsp. capitatum",
@@ -7631,6 +8014,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Distichlis-spicata-(Saltgrass)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Distichlis+spicata",
+      "plant_type": [
+        "Grass"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -7673,6 +8059,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "grass",
       "manual_note": null,
       "usda_symbol": "DISP",
       "usda_name": "Distichlis spicata",
@@ -7743,6 +8131,8 @@
     },
     "calscape": null,
     "trait_sources": {
+      "category_source": "genus rule",
+      "usda_category": "succulent",
       "manual_note": null,
       "usda_symbol": "DULA",
       "usda_name": "Dudleya lanceolata",
@@ -7816,6 +8206,10 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Dudleya-saxosa-(Cooper's-Dyssodia)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Dudleya+saxosa",
+      "plant_type": [
+        "Perennial herb",
+        "Succulent"
+      ],
       "flower_colors": [
         "Red",
         "Yellow",
@@ -7853,6 +8247,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "genus rule",
+      "usda_category": "succulent",
       "manual_note": null,
       "usda_symbol": "DUSA",
       "usda_name": "Dudleya saxosa",
@@ -7904,6 +8300,10 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Echinocereus-engelmannii-(Calico-Cactus)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Echinocereus+engelmannii",
+      "plant_type": [
+        "Shrub",
+        "Succulent"
+      ],
       "flower_colors": [
         "Purple"
       ],
@@ -7941,6 +8341,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "genus rule",
+      "usda_category": "cactus",
       "manual_note": null,
       "usda_symbol": "ECEN",
       "usda_name": "Echinocereus engelmannii",
@@ -7992,6 +8394,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Emmenanthe-penduliflora-(Whispering-Bells)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Emmenanthe+penduliflora",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Yellow",
         "Pink"
@@ -8026,6 +8431,8 @@
       "rarity": "Common"
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "EMPE",
       "usda_name": "Emmenanthe penduliflora",
@@ -8077,6 +8484,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Encelia-actoni-(Acton-Encelia)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Encelia+actoni",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -8110,6 +8520,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub",
       "manual_note": null,
       "usda_symbol": "ENAC",
       "usda_name": "Encelia actonii",
@@ -8131,7 +8543,7 @@
   {
     "scientific_name": "Encelia farinosa",
     "common_name": "Brittlebush",
-    "plant_category": "shrub / subshrub",
+    "plant_category": "shrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -8189,6 +8601,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Encelia-farinosa-(Brittlebush)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Encelia+farinosa",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Yellow",
         "Brown"
@@ -8228,6 +8643,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub / subshrub",
       "manual_note": null,
       "usda_symbol": "ENFA",
       "usda_name": "Encelia farinosa",
@@ -8250,7 +8667,7 @@
   {
     "scientific_name": "Ephedra aspera",
     "common_name": "rough jointfir",
-    "plant_category": "shrub / subshrub",
+    "plant_category": "shrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -8280,6 +8697,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Ephedra-aspera-(Boundary-Ephedra)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Ephedra+aspera",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [],
       "flowering_season": [],
       "height_in": {
@@ -8302,6 +8722,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub / subshrub",
       "manual_note": null,
       "usda_symbol": "EPAS",
       "usda_name": "Ephedra aspera",
@@ -8328,8 +8750,10 @@
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
-    "in_garden": false,
-    "origin": [],
+    "in_garden": true,
+    "origin": [
+      "wild"
+    ],
     "description": "",
     "image": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/18248302/medium.jpeg",
@@ -8354,6 +8778,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Ephedra-californica-(California-Jointfir)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Ephedra+californica",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -8384,6 +8811,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub",
       "manual_note": null,
       "usda_symbol": "EPCA2",
       "usda_name": "Ephedra californica",
@@ -8405,7 +8834,7 @@
   {
     "scientific_name": "Epilobium canum",
     "common_name": "California fuchsia",
-    "plant_category": "subshrub / herb",
+    "plant_category": "subshrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -8436,6 +8865,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Epilobium-canum-(California-Fuchsia)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Epilobium+canum",
+      "plant_type": [
+        "Perennial herb"
+      ],
       "flower_colors": [
         "Red"
       ],
@@ -8482,6 +8914,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape + usda",
+      "usda_category": "subshrub / herb",
       "manual_note": null,
       "usda_symbol": "EPCA3",
       "usda_name": "Epilobium canum",
@@ -8534,6 +8968,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Epipactis-gigantea-(Stream-Orchid)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Epipactis+gigantea",
+      "plant_type": [
+        "Perennial herb"
+      ],
       "flower_colors": [
         "Orange",
         "Red",
@@ -8576,6 +9013,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "EPGI",
       "usda_name": "Epipactis gigantea",
@@ -8597,7 +9036,7 @@
   {
     "scientific_name": "Equisetum laevigatum",
     "common_name": "smooth horsetail",
-    "plant_category": "herb",
+    "plant_category": "fern",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -8649,6 +9088,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Equisetum-laevigatum-(Horsetail)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Equisetum+laevigatum",
+      "plant_type": [
+        "Fern"
+      ],
       "flower_colors": [],
       "flowering_season": [
         "Spring",
@@ -8685,6 +9127,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "EQLA",
       "usda_name": "Equisetum laevigatum",
@@ -8736,6 +9180,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Eremalche-exilis-(White-Mallow)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Eremalche+exilis",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "White",
         "Purple"
@@ -8763,6 +9210,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "EREX3",
       "usda_name": "Eremalche exilis",
@@ -8814,6 +9263,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Eremothera-boothii-(Booth's-Evening-Primrose)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Eremothera+boothii",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Yellow",
         "White",
@@ -8842,6 +9294,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "CABO7",
       "usda_name": "Camissonia boothii",
@@ -8863,7 +9317,7 @@
   {
     "scientific_name": "Eriastrum densifolium",
     "common_name": "giant woollystar",
-    "plant_category": "subshrub / herb",
+    "plant_category": "subshrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -8893,6 +9347,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Eriastrum-densifolium-(Shrubby-Eriastrum)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Eriastrum+densifolium",
+      "plant_type": [
+        "Perennial herb"
+      ],
       "flower_colors": [
         "Purple",
         "Lavender"
@@ -8930,6 +9387,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape + usda",
+      "usda_category": "subshrub / herb",
       "manual_note": null,
       "usda_symbol": "ERDE2",
       "usda_name": "Eriastrum densifolium",
@@ -8983,6 +9442,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Eriastrum-eremicum-(Desert-Woolstar)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Eriastrum+eremicum",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [],
       "flowering_season": [
         "Spring",
@@ -9006,6 +9468,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "ERER2",
       "usda_name": "Eriastrum eremicum",
@@ -9057,6 +9521,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Ericameria-linearifolia-(Linear-Leaved-Goldenbush)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Ericameria+linearifolia",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -9092,6 +9559,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub",
       "manual_note": null,
       "usda_symbol": "ERLI6",
       "usda_name": "Ericameria linearifolia",
@@ -9143,6 +9612,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Ericameria-paniculata-(Punctate-Rabbitbrush)-2",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Ericameria+paniculata",
+      "plant_type": [
+        "Perennial herb"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -9177,6 +9649,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "manual",
+      "usda_category": "shrub",
       "manual_note": null,
       "usda_symbol": "ERPA29",
       "usda_name": "Ericameria paniculata",
@@ -9228,6 +9702,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Ericameria-teretifolia-(Green)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Ericameria+teretifolia",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -9257,6 +9734,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub",
       "manual_note": null,
       "usda_symbol": "ERTE18",
       "usda_name": "Ericameria teretifolia",
@@ -9333,6 +9812,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Erigeron-canadensis-(Horseweed)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Erigeron+canadensis",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "White",
         "Yellow"
@@ -9363,6 +9845,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "COCAC3",
       "usda_name": "Conyza canadensis var. canadensis",
@@ -9412,6 +9896,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "ERFO2",
       "usda_name": "Erigeron foliosus",
@@ -9463,6 +9949,9 @@
       "matched_via": "iNat synonym Stipa hymenoides",
       "calscape_url": "https://calscape.org/Stipa-hymenoides-(Indian-Ricegrass)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Stipa+hymenoides",
+      "plant_type": [
+        "Grass"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -9498,6 +9987,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "grass",
       "manual_note": null,
       "usda_symbol": "ACHY",
       "usda_name": "Achnatherum hymenoides",
@@ -9598,6 +10089,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Eriodictyon-trichocalyx-(Hairy-Yerba-Santa)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Eriodictyon+trichocalyx",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "White",
         "Purple"
@@ -9638,6 +10132,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub",
       "manual_note": null,
       "usda_symbol": "ERTR7",
       "usda_name": "Eriodictyon trichocalyx",
@@ -9721,6 +10217,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Eriogonum-baileyi-(Bailey's-Buckwheat)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Eriogonum+baileyi",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Cream",
         "Pink",
@@ -9757,6 +10256,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "ERBA7",
       "usda_name": "Eriogonum baileyi",
@@ -9840,6 +10341,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Eriogonum-davidsonii-(Davidson-Buckwheat)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Eriogonum+davidsonii",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Cream",
         "Pink",
@@ -9879,6 +10383,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "ERDA4",
       "usda_name": "Eriogonum davidsonii",
@@ -9962,6 +10468,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Eriogonum-deflexum-(Flatcrown-Buckwheat)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Eriogonum+deflexum",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Cream",
         "Pink",
@@ -9998,6 +10507,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "ERDE6",
       "usda_name": "Eriogonum deflexum",
@@ -10019,7 +10530,7 @@
   {
     "scientific_name": "Eriogonum elongatum",
     "common_name": "Long-stemmed Buckwheat",
-    "plant_category": "subshrub / herb",
+    "plant_category": "subshrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -10081,6 +10592,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Eriogonum-elongatum-(Longstem-Buckwheat)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Eriogonum+elongatum",
+      "plant_type": [
+        "Perennial herb"
+      ],
       "flower_colors": [
         "Cream",
         "Pink",
@@ -10119,6 +10633,8 @@
       "rarity": "Common"
     },
     "trait_sources": {
+      "category_source": "calscape + usda",
+      "usda_category": "subshrub / herb",
       "manual_note": null,
       "usda_symbol": "EREL6",
       "usda_name": "Eriogonum elongatum",
@@ -10141,7 +10657,7 @@
   {
     "scientific_name": "Eriogonum fasciculatum",
     "common_name": "California Buckwheat",
-    "plant_category": "shrub / subshrub",
+    "plant_category": "shrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -10206,6 +10722,10 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Eriogonum-fasciculatum-(California-Buckwheat)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Eriogonum+fasciculatum",
+      "plant_type": [
+        "Shrub",
+        "Perennial herb"
+      ],
       "flower_colors": [
         "Yellow",
         "Pink",
@@ -10255,6 +10775,8 @@
       "rarity": "Common"
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub / subshrub",
       "manual_note": null,
       "usda_symbol": "ERFA2",
       "usda_name": "Eriogonum fasciculatum",
@@ -10339,6 +10861,9 @@
       "matched_via": "subspecies/variety row",
       "calscape_url": "https://calscape.org/Eriogonum-gracile-var.-gracile-(Slender-Woolly-Wild-Buckwheat)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Eriogonum+gracile+var.+gracile",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Cream",
         "Pink",
@@ -10371,6 +10896,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "ERGR5",
       "usda_name": "Eriogonum gracile",
@@ -10454,6 +10981,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Eriogonum-inflatum-(Desert-Trumpet)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Eriogonum+inflatum",
+      "plant_type": [
+        "Perennial herb"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -10486,6 +11016,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "ERIN4",
       "usda_name": "Eriogonum inflatum",
@@ -10570,6 +11102,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Eriogonum-maculatum-(Spotted-Wild-Buckwheat)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Eriogonum+maculatum",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Cream",
         "Pink",
@@ -10604,6 +11139,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "ERMA2",
       "usda_name": "Eriogonum maculatum",
@@ -10625,7 +11162,7 @@
   {
     "scientific_name": "Eriogonum plumatella",
     "common_name": "yucca wild buckwheat",
-    "plant_category": "shrub / subshrub / herb",
+    "plant_category": "shrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -10687,6 +11224,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Eriogonum-plumatella-(Yucca-Wild-Buckwheat)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Eriogonum+plumatella",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Cream",
         "Pink",
@@ -10722,6 +11262,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub / subshrub / herb",
       "manual_note": null,
       "usda_symbol": "ERPL3",
       "usda_name": "Eriogonum plumatella",
@@ -10807,6 +11349,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Eriogonum-pusillum-(Yellow-Turbans)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Eriogonum+pusillum",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -10838,6 +11383,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "ERPU6",
       "usda_name": "Eriogonum pusillum",
@@ -10921,6 +11468,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Eriogonum-reniforme-(Kidney-leaf-Wild-Buckwheat)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Eriogonum+reniforme",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Cream",
         "Pink",
@@ -10956,6 +11506,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "ERRE3",
       "usda_name": "Eriogonum reniforme",
@@ -11039,6 +11591,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Eriogonum-thurberi-(Thurber's-Wild-Buckwheat)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Eriogonum+thurberi",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Cream",
         "Pink",
@@ -11074,6 +11629,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "ERTH3",
       "usda_name": "Eriogonum thurberi",
@@ -11095,7 +11652,7 @@
   {
     "scientific_name": "Eriogonum wrightii",
     "common_name": "Wright's buckwheat",
-    "plant_category": "shrub / subshrub / herb",
+    "plant_category": "shrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -11158,6 +11715,10 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Eriogonum-wrightii-(Bastardsage)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Eriogonum+wrightii",
+      "plant_type": [
+        "Shrub",
+        "Perennial herb"
+      ],
       "flower_colors": [
         "White",
         "Cream",
@@ -11200,6 +11761,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub / subshrub / herb",
       "manual_note": null,
       "usda_symbol": "ERWR",
       "usda_name": "Eriogonum wrightii",
@@ -11275,6 +11838,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "shrub / subshrub",
       "manual_note": null,
       "usda_symbol": "ERCO25",
       "usda_name": "Eriophyllum confertiflorum",
@@ -11327,6 +11892,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Eriophyllum-wallacei-(Wallace's-Woolly-Daisy)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Eriophyllum+wallacei",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Yellow",
         "White",
@@ -11357,6 +11925,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "ANWA",
       "usda_name": "Antheropeas wallacei",
@@ -11428,6 +11998,8 @@
     },
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "ERBO",
       "usda_name": "Erodium botrys",
@@ -11500,6 +12072,8 @@
     },
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "ERCI6",
       "usda_name": "Erodium cicutarium",
@@ -11549,6 +12123,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "MICA3",
       "usda_name": "Mimulus cardinalis",
@@ -11597,6 +12173,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "MIGU",
       "usda_name": "Mimulus guttatus",
@@ -11649,6 +12227,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Erythranthe-parishii-(Parish's-Monkeyflower)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Erythranthe+parishii",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Pink"
       ],
@@ -11687,6 +12268,8 @@
       "rarity": "Uncommon"
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "MIPA3",
       "usda_name": "Mimulus parishii",
@@ -11735,6 +12318,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "tree / shrub / vine",
       "manual_note": null,
       "usda_symbol": "CAGI",
       "usda_name": "Caesalpinia gilliesii",
@@ -11815,6 +12400,7 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/eschscholzia-androuxii",
       "jepson_url": null,
+      "plant_type": [],
       "flower_colors": [],
       "flowering_season": [
         "Spring"
@@ -11831,6 +12417,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "ESMI",
       "usda_name": "Eschscholzia minutiflora",
@@ -11906,6 +12494,8 @@
     },
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "ESCA2",
       "usda_name": "Eschscholzia californica",
@@ -11985,6 +12575,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Eschscholzia-minutiflora-(Pygmy-Poppy)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Eschscholzia+minutiflora",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -12013,6 +12606,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "ESMI",
       "usda_name": "Eschscholzia minutiflora",
@@ -12091,6 +12686,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Eschscholzia-parishii-(Parish's-Poppy)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Eschscholzia+parishii",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -12119,6 +12717,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "ESPA",
       "usda_name": "Eschscholzia parishii",
@@ -12189,6 +12789,8 @@
     },
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "tree",
       "manual_note": null,
       "usda_symbol": "EUCA2",
       "usda_name": "Eucalyptus camaldulensis",
@@ -12240,6 +12842,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Eucrypta-chrysanthemifolia-(Spotted-Hideseed)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Eucrypta+chrysanthemifolia",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Lavender",
         "White"
@@ -12271,6 +12876,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "EUCH",
       "usda_name": "Eucrypta chrysanthemifolia",
@@ -12322,6 +12929,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Eulobus-californicus-(California-Sun-Cup)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Eulobus+californicus",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Yellow",
         "Red"
@@ -12355,6 +12965,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "CACA32",
       "usda_name": "Camissonia californica",
@@ -12433,6 +13045,10 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Euphorbia-albomarginata-(Rattlesnake-Sandmat)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Euphorbia+albomarginata",
+      "plant_type": [
+        "Perennial herb",
+        "Succulent"
+      ],
       "flower_colors": [
         "White"
       ],
@@ -12464,6 +13080,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "CHAL11",
       "usda_name": "Chamaesyce albomarginata",
@@ -12541,6 +13159,10 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Euphorbia-micromera-(Sonoran-Sandmat)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Euphorbia+micromera",
+      "plant_type": [
+        "Annual herb",
+        "Succulent"
+      ],
       "flower_colors": [],
       "flowering_season": [
         "Winter",
@@ -12567,6 +13189,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "CHMI7",
       "usda_name": "Chamaesyce micromera",
@@ -12644,6 +13268,10 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Euphorbia-polycarpa-(Smallseed-Sandmat)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Euphorbia+polycarpa",
+      "plant_type": [
+        "Perennial herb",
+        "Succulent"
+      ],
       "flower_colors": [
         "White"
       ],
@@ -12675,6 +13303,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "CHPO12",
       "usda_name": "Chamaesyce polycarpa",
@@ -12753,6 +13383,10 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Euphorbia-setiloba-(Yuma-Sandmat)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Euphorbia+setiloba",
+      "plant_type": [
+        "Annual herb",
+        "Succulent"
+      ],
       "flower_colors": [
         "White"
       ],
@@ -12782,6 +13416,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "CHSE8",
       "usda_name": "Chamaesyce setiloba",
@@ -12833,6 +13469,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Euthamia-occidentalis-(Western-Goldenrod)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Euthamia+occidentalis",
+      "plant_type": [
+        "Perennial herb"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -12877,6 +13516,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "EUOC4",
       "usda_name": "Euthamia occidentalis",
@@ -12965,6 +13606,10 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Ferocactus-cylindraceus-(California-Barrel-Cactus)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Ferocactus+cylindraceus",
+      "plant_type": [
+        "Shrub",
+        "Succulent"
+      ],
       "flower_colors": [
         "Red",
         "Yellow"
@@ -13000,6 +13645,8 @@
       "rarity": "Uncommon"
     },
     "trait_sources": {
+      "category_source": "genus rule",
+      "usda_category": "cactus",
       "manual_note": null,
       "usda_symbol": "FECY",
       "usda_name": "Ferocactus cylindraceus",
@@ -13051,6 +13698,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Fraxinus-velutina-(Velvet-Ash)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Fraxinus+velutina",
+      "plant_type": [
+        "Tree"
+      ],
       "flower_colors": [
         "Yellow",
         "Green"
@@ -13092,6 +13742,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "tree",
       "manual_note": null,
       "usda_symbol": "FRVE2",
       "usda_name": "Fraxinus velutina",
@@ -13113,7 +13765,7 @@
   {
     "scientific_name": "Galium angustifolium",
     "common_name": "Narrow-leaved Bedstraw",
-    "plant_category": "subshrub / herb",
+    "plant_category": "subshrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -13143,6 +13795,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Galium-angustifolium-(Narrow-Leaved-Bedstraw)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Galium+angustifolium",
+      "plant_type": [
+        "Perennial herb"
+      ],
       "flower_colors": [
         "Cream"
       ],
@@ -13169,6 +13824,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape + usda",
+      "usda_category": "subshrub / herb",
       "manual_note": null,
       "usda_symbol": "GAAN2",
       "usda_name": "Galium angustifolium",
@@ -13221,6 +13878,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Gilia-sinuata-(Rosy-Gilia)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Gilia+sinuata",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Pink",
         "Orange",
@@ -13250,6 +13910,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "GISI",
       "usda_name": "Gilia sinuata",
@@ -13301,6 +13963,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Gilia-stellata-(Star-Gilia)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Gilia+stellata",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [],
       "flowering_season": [
         "Spring"
@@ -13325,6 +13990,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "GIST",
       "usda_name": "Gilia stellata",
@@ -13376,6 +14043,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Glycyrrhiza-lepidota-(Wild-Licorice)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Glycyrrhiza+lepidota",
+      "plant_type": [
+        "Perennial herb"
+      ],
       "flower_colors": [
         "White"
       ],
@@ -13416,6 +14086,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "GLLE3",
       "usda_name": "Glycyrrhiza lepidota",
@@ -13464,6 +14136,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "shrub / subshrub",
       "manual_note": null,
       "usda_symbol": "GRSP",
       "usda_name": "Grayia spinosa",
@@ -13486,7 +14160,7 @@
   {
     "scientific_name": "Gutierrezia microcephala",
     "common_name": "sticky snakeweed",
-    "plant_category": "shrub / subshrub",
+    "plant_category": "shrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -13541,6 +14215,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Gutierrezia-microcephala-(Sticky-Snakeweed)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Gutierrezia+microcephala",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -13567,6 +14244,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub / subshrub",
       "manual_note": null,
       "usda_symbol": "GUMI",
       "usda_name": "Gutierrezia microcephala",
@@ -13589,7 +14268,7 @@
   {
     "scientific_name": "Gutierrezia sarothrae",
     "common_name": "Broom Snakeweed",
-    "plant_category": "shrub / subshrub / herb",
+    "plant_category": "shrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -13619,6 +14298,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Gutierrezia-sarothrae-(Matchweed)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Gutierrezia+sarothrae",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Yellow",
         "Brown"
@@ -13654,6 +14336,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub / subshrub / herb",
       "manual_note": null,
       "usda_symbol": "GUSA2",
       "usda_name": "Gutierrezia sarothrae",
@@ -13729,6 +14413,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "HEAN3",
       "usda_name": "Helianthus annuus",
@@ -13777,6 +14463,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "HEGR3",
       "usda_name": "Helianthus gracilentus",
@@ -13859,6 +14547,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Hesperoyucca-whipplei-(Chaparral-Yucca)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Hesperoyucca+whipplei",
+      "plant_type": [
+        "Succulent"
+      ],
       "flower_colors": [
         "Purple",
         "Pink",
@@ -13901,6 +14592,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "genus rule",
+      "usda_category": "succulent",
       "manual_note": null,
       "usda_symbol": "HEWH",
       "usda_name": "Hesperoyucca whipplei",
@@ -13951,6 +14644,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "HEGR7",
       "usda_name": "Heterotheca grandiflora",
@@ -14004,6 +14699,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Hilaria-rigida-(Big-Galleta)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Hilaria+rigida",
+      "plant_type": [
+        "Grass"
+      ],
       "flower_colors": [
         "Brown"
       ],
@@ -14039,6 +14737,8 @@
       "rarity": "Common"
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "grass",
       "manual_note": null,
       "usda_symbol": "PLRI3",
       "usda_name": "Pleuraphis rigida",
@@ -14087,6 +14787,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "grass",
       "manual_note": null,
       "usda_symbol": "HOBR2",
       "usda_name": "Hordeum brachyantherum",
@@ -14160,6 +14862,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "grass",
       "manual_note": null,
       "usda_symbol": "HOMU",
       "usda_name": "Hordeum murinum",
@@ -14208,6 +14912,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "manual",
+      "usda_category": "herb",
       "manual_note": "USDA files it under Mollugo cerviana (MOCE): introduced annual forb",
       "usda_symbol": null,
       "usda_name": null,
@@ -14252,6 +14958,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "vine / herb",
       "manual_note": null,
       "usda_symbol": "IPPU2",
       "usda_name": "Ipomoea purpurea",
@@ -14336,6 +15044,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Isocoma-acradenia-(Alkali-Goldenbush)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Isocoma+acradenia",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -14368,6 +15079,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape + usda",
+      "usda_category": "subshrub",
       "manual_note": null,
       "usda_symbol": "ISAC2",
       "usda_name": "Isocoma acradenia",
@@ -14416,6 +15129,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "subshrub / herb",
       "manual_note": null,
       "usda_symbol": "IVAX",
       "usda_name": "Iva axillaris",
@@ -14468,6 +15183,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Juncus-xiphioides-(Irisleaf-Rush)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Juncus+xiphioides",
+      "plant_type": [
+        "Grass"
+      ],
       "flower_colors": [
         "Brown",
         "Yellow",
@@ -14514,6 +15232,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "grass",
       "manual_note": null,
       "usda_symbol": "JUXI",
       "usda_name": "Juncus xiphioides",
@@ -14535,7 +15255,7 @@
   {
     "scientific_name": "Juniperus californica",
     "common_name": "California juniper",
-    "plant_category": "tree / shrub",
+    "plant_category": "tree",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -14596,6 +15316,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Juniperus-californica-(California-Juniper)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Juniperus+californica",
+      "plant_type": [
+        "Tree"
+      ],
       "flower_colors": [],
       "flowering_season": [],
       "height_in": {
@@ -14630,6 +15353,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "tree / shrub",
       "manual_note": null,
       "usda_symbol": "JUCA7",
       "usda_name": "Juniperus californica",
@@ -14672,6 +15397,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Justicia-californica-(Chuparosa)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Justicia+californica",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Red",
         "Orange",
@@ -14710,6 +15438,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub",
       "manual_note": null,
       "usda_symbol": "JUCA8",
       "usda_name": "Justicia californica",
@@ -14731,7 +15461,7 @@
   {
     "scientific_name": "Keckiella antirrhinoides",
     "common_name": "chaparral beardtongue",
-    "plant_category": "shrub / subshrub",
+    "plant_category": "shrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -14761,6 +15491,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Keckiella-antirrhinoides-(Yellow-Bush-Penstemon)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Keckiella+antirrhinoides",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -14803,6 +15536,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub / subshrub",
       "manual_note": null,
       "usda_symbol": "KEAN",
       "usda_name": "Keckiella antirrhinoides",
@@ -14825,7 +15560,7 @@
   {
     "scientific_name": "Krameria bicolor",
     "common_name": "White Rhatany",
-    "plant_category": "shrub / subshrub",
+    "plant_category": "shrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -14855,6 +15590,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Krameria-bicolor-(White-Rhatany)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Krameria+bicolor",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [],
       "flowering_season": [
         "Spring",
@@ -14880,6 +15618,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub / subshrub",
       "manual_note": null,
       "usda_symbol": "KRGR",
       "usda_name": "Krameria grayi",
@@ -14902,7 +15642,7 @@
   {
     "scientific_name": "Krascheninnikovia lanata",
     "common_name": "Winterfat",
-    "plant_category": "shrub / subshrub",
+    "plant_category": "shrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -14932,6 +15672,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Krascheninnikovia-lanata-(Winterfat)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Krascheninnikovia+lanata",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Yellow",
         "White",
@@ -14967,6 +15710,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub / subshrub",
       "manual_note": null,
       "usda_symbol": "KRLA2",
       "usda_name": "Krascheninnikovia lanata",
@@ -15016,6 +15761,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "LASE",
       "usda_name": "Lactuca serriola",
@@ -15058,6 +15805,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Laennecia-coulteri-(Coulter's-Horseweed)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Laennecia+coulteri",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [],
       "flowering_season": [
         "Winter",
@@ -15082,6 +15832,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "LACO13",
       "usda_name": "Laennecia coulteri",
@@ -15182,6 +15934,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Larrea-tridentata-(Creosote-Bush)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Larrea+tridentata",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -15219,6 +15974,8 @@
       "rarity": "Common"
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub",
       "manual_note": null,
       "usda_symbol": "LATR2",
       "usda_name": "Larrea tridentata",
@@ -15270,6 +16027,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Lasthenia-gracilis-(Common-Goldfields)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Lasthenia+gracilis",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -15291,6 +16051,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "LAGR10",
       "usda_name": "Lasthenia gracilis",
@@ -15367,6 +16129,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Layia-glandulosa-(Yellow-Rayed-Layia)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Layia+glandulosa",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "White",
         "Yellow"
@@ -15405,6 +16170,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "LAGL5",
       "usda_name": "Layia glandulosa",
@@ -15456,6 +16223,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Lepidium-lasiocarpum-(Shaggyfruit-Pepperweed)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Lepidium+lasiocarpum",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [],
       "flowering_season": [
         "Spring"
@@ -15479,6 +16249,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "LELA",
       "usda_name": "Lepidium lasiocarpum",
@@ -15501,7 +16273,7 @@
   {
     "scientific_name": "Lepidospartum squamatum",
     "common_name": "California Broomsage",
-    "plant_category": "tree / shrub",
+    "plant_category": "shrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -15531,6 +16303,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Lepidospartum-squamatum-(Scale-Broom)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Lepidospartum+squamatum",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Cream"
       ],
@@ -15569,6 +16344,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "tree / shrub",
       "manual_note": null,
       "usda_symbol": "LESQ",
       "usda_name": "Lepidospartum squamatum",
@@ -15621,6 +16398,10 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Leptosyne-bigelovii-(Bigelow's-Coreopsis)-2",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Leptosyne+bigelovii",
+      "plant_type": [
+        "Annual herb",
+        "Succulent"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -15654,6 +16435,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "COBI",
       "usda_name": "Coreopsis bigelovii",
@@ -15705,6 +16488,10 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Leptosyne-californica-(California-Coreopsis)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Leptosyne+californica",
+      "plant_type": [
+        "Annual herb",
+        "Succulent"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -15733,6 +16520,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "COCAC4",
       "usda_name": "Coreopsis californica var. californica",
@@ -15784,6 +16573,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Loeflingia-squarrosa-(Spreading-Pygmyleaf)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Loeflingia+squarrosa",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [],
       "flowering_season": [
         "Spring",
@@ -15805,6 +16597,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "LOSQ",
       "usda_name": "Loeflingia squarrosa",
@@ -15856,6 +16650,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Loeseliastrum-matthewsii-(Desert-Calico)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Loeseliastrum+matthewsii",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "White",
         "Purple",
@@ -15883,6 +16680,8 @@
       "rarity": "Common"
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "LOMA10",
       "usda_name": "Loeseliastrum matthewsii",
@@ -15934,6 +16733,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Loeseliastrum-schottii-(Schott's-Calico)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Loeseliastrum+schottii",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [],
       "flowering_season": [
         "Spring",
@@ -15953,6 +16755,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "LOSC6",
       "usda_name": "Loeseliastrum schottii",
@@ -16004,6 +16808,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Logfia-depressa-(Hierba-Limpia)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Logfia+depressa",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [],
       "flowering_season": [
         "Spring"
@@ -16022,6 +16829,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "LODE9",
       "usda_name": "Logfia depressa",
@@ -16073,6 +16882,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Logfia-filaginoides-(California-Cottonrose)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Logfia+filaginoides",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [],
       "flowering_season": [
         "Spring",
@@ -16095,6 +16907,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "LOCA19",
       "usda_name": "Logfia californica",
@@ -16143,6 +16957,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "LUBI",
       "usda_name": "Lupinus bicolor",
@@ -16194,6 +17010,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Lupinus-concinnus-(Elegant-Lupine)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Lupinus+concinnus",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Purple"
       ],
@@ -16229,6 +17048,8 @@
       "rarity": "Common"
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "LUCO",
       "usda_name": "Lupinus concinnus",
@@ -16250,7 +17071,7 @@
   {
     "scientific_name": "Lupinus excubitus",
     "common_name": "Grape Soda Lupine",
-    "plant_category": "shrub / subshrub",
+    "plant_category": "shrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -16280,6 +17101,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Lupinus-excubitus-(Grape-Soda-Lupine)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Lupinus+excubitus",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Purple",
         "White",
@@ -16325,6 +17149,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub / subshrub",
       "manual_note": null,
       "usda_symbol": "LUEX",
       "usda_name": "Lupinus excubitus",
@@ -16377,6 +17203,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Lupinus-sparsiflorus-(Coulter's-Lupine)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Lupinus+sparsiflorus",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Blue",
         "Purple"
@@ -16416,6 +17245,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "LUSP2",
       "usda_name": "Lupinus sparsiflorus",
@@ -16494,6 +17325,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Lycium-andersonii-(Water-Jacket)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Lycium+andersonii",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Purple",
         "Lavender",
@@ -16533,6 +17367,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub",
       "manual_note": null,
       "usda_symbol": "LYAN",
       "usda_name": "Lycium andersonii",
@@ -16584,6 +17420,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Lycium-cooperi-(Peach-Thorn)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Lycium+cooperi",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Lavender"
       ],
@@ -16616,6 +17455,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub",
       "manual_note": null,
       "usda_symbol": "LYCO2",
       "usda_name": "Lycium cooperi",
@@ -16637,7 +17478,7 @@
   {
     "scientific_name": "Lythrum californicum",
     "common_name": "California loosestrife",
-    "plant_category": "subshrub / herb",
+    "plant_category": "subshrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -16667,6 +17508,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Lythrum-californicum-(Common-Loosestrife)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Lythrum+californicum",
+      "plant_type": [
+        "Perennial herb"
+      ],
       "flower_colors": [
         "Purple"
       ],
@@ -16703,6 +17547,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape + usda",
+      "usda_category": "subshrub / herb",
       "manual_note": null,
       "usda_symbol": "LYCA4",
       "usda_name": "Lythrum californicum",
@@ -16725,7 +17571,7 @@
   {
     "scientific_name": "Malacothamnus fasciculatus",
     "common_name": "southern coastal bushmallow",
-    "plant_category": "shrub / subshrub",
+    "plant_category": "shrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -16756,6 +17602,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Malacothamnus-fasciculatus-(Chaparral-Mallow)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Malacothamnus+fasciculatus",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Pink"
       ],
@@ -16800,6 +17649,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub / subshrub",
       "manual_note": null,
       "usda_symbol": "MAFA",
       "usda_name": "Malacothamnus fasciculatus",
@@ -16852,6 +17703,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Malacothrix-glabrata-(Smooth-Desertdandelion)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Malacothrix+glabrata",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Yellow",
         "White"
@@ -16883,6 +17737,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "MAGL3",
       "usda_name": "Malacothrix glabrata",
@@ -16953,6 +17809,8 @@
     },
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "MAPA5",
       "usda_name": "Malva parviflora",
@@ -17003,6 +17861,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "vine / herb",
       "manual_note": null,
       "usda_symbol": "MAMA8",
       "usda_name": "Marah macrocarpus",
@@ -17054,6 +17914,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "tree / shrub",
       "manual_note": null,
       "usda_symbol": "MEAZ",
       "usda_name": "Melia azedarach",
@@ -17103,6 +17965,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "MEOF",
       "usda_name": "Melilotus officinalis",
@@ -17153,6 +18017,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "MEIN2",
       "usda_name": "Melilotus indicus",
@@ -17219,6 +18085,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Mentzelia-albicaulis-(Small-Flowered-Blazing-Star)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Mentzelia+albicaulis",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -17255,6 +18124,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "MEAL6",
       "usda_name": "Mentzelia albicaulis",
@@ -17331,6 +18202,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Mentzelia-involucrata-(Sand-Blazing-Star)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Mentzelia+involucrata",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Yellow",
         "Cream",
@@ -17360,6 +18234,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "MEIN5",
       "usda_name": "Mentzelia involucrata",
@@ -17381,7 +18257,7 @@
   {
     "scientific_name": "Mirabilis laevis",
     "common_name": "Wishbone Bush",
-    "plant_category": "subshrub / herb",
+    "plant_category": "subshrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -17412,6 +18288,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Mirabilis-laevis-(Desert-Wishbone-bush)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Mirabilis+laevis",
+      "plant_type": [
+        "Perennial herb"
+      ],
       "flower_colors": [
         "Purple",
         "Lavender",
@@ -17453,6 +18332,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape + usda",
+      "usda_category": "subshrub / herb",
       "manual_note": null,
       "usda_symbol": "MILA6",
       "usda_name": "Mirabilis laevis",
@@ -17475,7 +18356,7 @@
   {
     "scientific_name": "Monardella linoides",
     "common_name": "Flaxleaf Monardella",
-    "plant_category": "subshrub / herb",
+    "plant_category": "subshrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -17505,6 +18386,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Monardella-linoides-(Willowy-Monardella)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Monardella+linoides",
+      "plant_type": [
+        "Perennial herb"
+      ],
       "flower_colors": [
         "Lavender",
         "Pink",
@@ -17550,6 +18434,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape + usda",
+      "usda_category": "subshrub / herb",
       "manual_note": null,
       "usda_symbol": "MOLI3",
       "usda_name": "Monardella linoides",
@@ -17572,7 +18458,7 @@
   {
     "scientific_name": "Myriopteris covillei",
     "common_name": "Coville's lip fern",
-    "plant_category": "herb",
+    "plant_category": "fern",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -17602,6 +18488,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Myriopteris-covillei-(Coville's-Lipfern)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Myriopteris+covillei",
+      "plant_type": [
+        "Fern"
+      ],
       "flower_colors": [],
       "flowering_season": [
         "Winter",
@@ -17631,6 +18520,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "CHCO4",
       "usda_name": "Cheilanthes covillei",
@@ -17652,7 +18543,7 @@
   {
     "scientific_name": "Myriopteris parryi",
     "common_name": "Parry's lip fern",
-    "plant_category": "herb",
+    "plant_category": "fern",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -17682,6 +18573,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Myriopteris-parryi-(Parry's-Lip-Fern)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Myriopteris+parryi",
+      "plant_type": [
+        "Fern"
+      ],
       "flower_colors": [],
       "flowering_season": [
         "Winter",
@@ -17703,6 +18597,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "CHPA4",
       "usda_name": "Cheilanthes parryi",
@@ -17724,7 +18620,7 @@
   {
     "scientific_name": "Myriopteris viscida",
     "common_name": "viscid lip fern",
-    "plant_category": "herb",
+    "plant_category": "fern",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -17754,6 +18650,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Myriopteris-viscida-(Viscid-Lace-Fern)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Myriopteris+viscida",
+      "plant_type": [
+        "Fern"
+      ],
       "flower_colors": [],
       "flowering_season": [
         "Winter",
@@ -17775,6 +18674,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "CHVI2",
       "usda_name": "Cheilanthes viscida",
@@ -17827,6 +18728,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Nama-demissa-()",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Nama+demissa",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [],
       "flowering_season": [
         "Spring"
@@ -17846,6 +18750,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "NADE",
       "usda_name": "Nama demissum",
@@ -17919,6 +18825,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "NAOF",
       "usda_name": "Nasturtium officinale",
@@ -17971,6 +18879,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "manual",
+      "usda_category": "tree",
       "manual_note": "USDA lists it (as Prosopis chilensis, PRCH2) with no traits; South American tree",
       "usda_symbol": "PRCH2",
       "usda_name": "Prosopis chilensis",
@@ -18015,6 +18925,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "tree / shrub",
       "manual_note": null,
       "usda_symbol": "PRGL2",
       "usda_name": "Prosopis glandulosa",
@@ -18037,7 +18949,7 @@
   {
     "scientific_name": "Neltuma odorata",
     "common_name": "western honey mesquite",
-    "plant_category": "tree / shrub",
+    "plant_category": "tree",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -18137,6 +19049,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Neltuma-odorata-(Honey-Mesquite)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Neltuma+odorata",
+      "plant_type": [
+        "Tree"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -18174,6 +19089,8 @@
       "rarity": "Common"
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "tree / shrub",
       "manual_note": null,
       "usda_symbol": "PRGLT",
       "usda_name": "Prosopis glandulosa var. torreyana",
@@ -18226,6 +19143,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Nicotiana-attenuata-(Coyote-Tobacco)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Nicotiana+attenuata",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Pink",
         "White"
@@ -18261,6 +19181,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "NIAT",
       "usda_name": "Nicotiana attenuata",
@@ -18353,6 +19275,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "tree / shrub",
       "manual_note": null,
       "usda_symbol": "NIGL",
       "usda_name": "Nicotiana glauca",
@@ -18402,6 +19326,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "NIQU",
       "usda_name": "Nicotiana quadrivalvis",
@@ -18423,7 +19349,7 @@
   {
     "scientific_name": "Nolina parryi",
     "common_name": "Parry's nolina",
-    "plant_category": "tree / shrub / subshrub",
+    "plant_category": "succulent",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -18455,6 +19381,10 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Nolina-parryi-(Parry's-Nolina)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Nolina+parryi",
+      "plant_type": [
+        "Perennial herb",
+        "Succulent"
+      ],
       "flower_colors": [
         "Cream",
         "White"
@@ -18495,6 +19425,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "genus rule",
+      "usda_category": "succulent",
       "manual_note": null,
       "usda_symbol": "NOPA",
       "usda_name": "Nolina parryi",
@@ -18548,6 +19480,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Oenothera-avita-(California-Primrose)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Oenothera+avita",
+      "plant_type": [
+        "Perennial herb"
+      ],
       "flower_colors": [
         "White",
         "Pink"
@@ -18590,6 +19525,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "OECAA2",
       "usda_name": "Oenothera californica subsp. avita",
@@ -18638,6 +19575,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "ONPI",
       "usda_name": "Oncosiphon piluliferum",
@@ -18686,6 +19625,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "manual",
+      "usda_category": "cactus",
       "manual_note": "not in USDA; Chihuahuan Desert species, not native to California (cultivated here)",
       "usda_symbol": null,
       "usda_name": null,
@@ -18767,6 +19708,10 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Opuntia-basilaris-(Beavertail-Pricklypear)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Opuntia+basilaris",
+      "plant_type": [
+        "Shrub",
+        "Succulent"
+      ],
       "flower_colors": [
         "Pink",
         "Purple",
@@ -18811,6 +19756,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "genus rule",
+      "usda_category": "cactus",
       "manual_note": null,
       "usda_symbol": "OPBA2",
       "usda_name": "Opuntia basilaris",
@@ -18853,6 +19800,10 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Opuntia-chlorotica-(Pancake-Prickly-pear)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Opuntia+chlorotica",
+      "plant_type": [
+        "Shrub",
+        "Succulent"
+      ],
       "flower_colors": [
         "Orange",
         "Yellow"
@@ -18883,6 +19834,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "genus rule",
+      "usda_category": "cactus",
       "manual_note": null,
       "usda_symbol": "OPCH",
       "usda_name": "Opuntia chlorotica",
@@ -18934,6 +19887,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Opuntia-phaeacantha-(Tulip-Pricklypear)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Opuntia+phaeacantha",
+      "plant_type": [
+        "Succulent"
+      ],
       "flower_colors": [
         "Orange",
         "Pink",
@@ -18970,6 +19926,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "genus rule",
+      "usda_category": "cactus",
       "manual_note": null,
       "usda_symbol": "OPPH",
       "usda_name": "Opuntia phaeacantha",
@@ -19019,6 +19977,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "genus rule",
+      "usda_category": "cactus",
       "manual_note": null,
       "usda_symbol": "OPPO",
       "usda_name": "Opuntia polyacantha",
@@ -19067,6 +20027,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "genus rule",
+      "usda_category": "cactus",
       "manual_note": null,
       "usda_symbol": "OPVA4",
       "usda_name": "Opuntia × vaseyi",
@@ -19118,6 +20080,9 @@
       "matched_via": "iNat synonym Stipa speciosa",
       "calscape_url": "https://calscape.org/Stipa-speciosa-(Desert-Stipa)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Stipa+speciosa",
+      "plant_type": [
+        "Grass"
+      ],
       "flower_colors": [
         "Brown"
       ],
@@ -19152,6 +20117,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "grass",
       "manual_note": null,
       "usda_symbol": "ACSP12",
       "usda_name": "Achnatherum speciosum",
@@ -19202,6 +20169,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "tree / shrub",
       "manual_note": null,
       "usda_symbol": "PAAC3",
       "usda_name": "Parkinsonia aculeata",
@@ -19224,7 +20193,7 @@
   {
     "scientific_name": "Parkinsonia florida",
     "common_name": "blue palo verde",
-    "plant_category": "tree / shrub",
+    "plant_category": "tree",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -19283,6 +20252,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Parkinsonia-florida-(Blue-Palo-Verde)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Parkinsonia+florida",
+      "plant_type": [
+        "Tree"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -19320,6 +20292,8 @@
       "rarity": "Uncommon"
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "tree / shrub",
       "manual_note": null,
       "usda_symbol": "PAFL6",
       "usda_name": "Parkinsonia florida",
@@ -19373,6 +20347,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Pectis-papposa-(Manybristle-Chinchweed)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Pectis+papposa",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [],
       "flowering_season": [
         "Winter",
@@ -19396,6 +20373,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "PEPA2",
       "usda_name": "Pectis papposa",
@@ -19447,6 +20426,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Pectocarya-linearis-(Sagebrush-Combseed)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Pectocarya+linearis",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [],
       "flowering_season": [
         "Spring"
@@ -19468,6 +20450,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "PELI",
       "usda_name": "Pectocarya linearis",
@@ -19519,6 +20503,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Pectocarya-penicillata-(Northern-Pectocarya)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Pectocarya+penicillata",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "White",
         "Green"
@@ -19546,6 +20533,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "PEPE26",
       "usda_name": "Pectocarya penicillata",
@@ -19597,6 +20586,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Pectocarya-recurvata-(Arched-nut-Pectocarya)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Pectocarya+recurvata",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Green"
       ],
@@ -19620,6 +20612,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "PERE",
       "usda_name": "Pectocarya recurvata",
@@ -19641,7 +20635,7 @@
   {
     "scientific_name": "Pellaea andromedifolia",
     "common_name": "Coffee Fern",
-    "plant_category": "herb",
+    "plant_category": "fern",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -19671,6 +20665,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Pellaea-andromedifolia-(Coffee-Fern)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Pellaea+andromedifolia",
+      "plant_type": [
+        "Fern"
+      ],
       "flower_colors": [],
       "flowering_season": [
         "Winter",
@@ -19708,6 +20705,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "PEAN2",
       "usda_name": "Pellaea andromedifolia",
@@ -19729,7 +20728,7 @@
   {
     "scientific_name": "Pellaea mucronata",
     "common_name": "bird's foot cliffbrake",
-    "plant_category": "herb",
+    "plant_category": "fern",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -19759,6 +20758,9 @@
       "matched_via": "subspecies/variety row",
       "calscape_url": "https://calscape.org/Pellaea-mucronata-var.-mucronata-(Bird's-foot-Fern)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Pellaea+mucronata+var.+mucronata",
+      "plant_type": [
+        "Fern"
+      ],
       "flower_colors": [],
       "flowering_season": [],
       "height_in": null,
@@ -19779,6 +20781,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "PEMU",
       "usda_name": "Pellaea mucronata",
@@ -19852,6 +20856,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "subshrub / herb",
       "manual_note": null,
       "usda_symbol": "PECE2",
       "usda_name": "Penstemon centranthifolius",
@@ -19860,6 +20866,90 @@
       "usda_growth_habits": [
         "Forb/herb",
         "Subshrub"
+      ],
+      "usda_durations": [
+        "Perennial"
+      ],
+      "usda_l48_status": "native",
+      "inat_ca_establishment": "native",
+      "calipc_rating": null,
+      "calipc_name": null,
+      "status_conflict": false
+    }
+  },
+  {
+    "scientific_name": "Penstemon eatonii",
+    "common_name": "firecracker penstemon",
+    "plant_category": "herb",
+    "duration": "perennial",
+    "native_status": "native",
+    "calipc_rating": null,
+    "in_garden": true,
+    "origin": [
+      "planted"
+    ],
+    "description": "",
+    "image": {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/493929002/medium.jpeg",
+      "photographer": "Colin Schindler",
+      "license": "CC-BY-NC",
+      "license_label": "CC BY-NC 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "credit": "Photo: Colin Schindler, CC BY-NC 4.0, via iNaturalist",
+      "inat_attribution": "(c) Colin Schindler, some rights reserved (CC BY-NC), uploaded by Colin Schindler",
+      "photo_page": "https://www.inaturalist.org/photos/493929002",
+      "source": "inat_default_photo"
+    },
+    "observation_url": "https://www.inaturalist.org/taxa/68537",
+    "inat_taxa": [
+      "Penstemon eatonii"
+    ],
+    "observation_count": 0,
+    "note": "Added by hand: planted in the garden; not in the Morongo Valley iNaturalist export (only recorded wild nearby, e.g. Sand to Snow National Monument near Whitewater). Photo is iNaturalist's default photo for the species, not taken on the property.",
+    "source": "manual",
+    "cahuilla": null,
+    "cahuilla_genus_level": null,
+    "calscape": {
+      "calscape_name": "Penstemon eatonii var. eatonii",
+      "matched_via": "subspecies/variety row",
+      "calscape_url": "https://calscape.org/Penstemon-eatonii-var.-eatonii-(Eaton's-Penstemon)",
+      "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Penstemon+eatonii+var.+eatonii",
+      "plant_type": [
+        "Perennial herb"
+      ],
+      "flower_colors": [
+        "Red"
+      ],
+      "flowering_season": [],
+      "height_in": {
+        "min": 12,
+        "max": 36
+      },
+      "pollinators_supported": 197,
+      "attracts_wildlife": [
+        "Bees",
+        "Butterflies",
+        "Hummingbirds",
+        "Caterpillars"
+      ],
+      "communities": [],
+      "sun": [],
+      "water": [],
+      "soil_drainage": [],
+      "summer_irrigation": [],
+      "ease_of_care": null,
+      "rarity": null
+    },
+    "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
+      "manual_note": null,
+      "usda_symbol": "PEEA",
+      "usda_name": "Penstemon eatonii",
+      "usda_matched_via": "name",
+      "usda_family": "Scrophulariaceae",
+      "usda_growth_habits": [
+        "Forb/herb"
       ],
       "usda_durations": [
         "Perennial"
@@ -19904,6 +20994,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Perityle-emoryi-(Emory's-Rockdaisy)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Perityle+emoryi",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "White",
         "Yellow"
@@ -19938,6 +21031,8 @@
       "rarity": "Common"
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "PEEM",
       "usda_name": "Perityle emoryi",
@@ -19959,7 +21054,7 @@
   {
     "scientific_name": "Peucephyllum schottii",
     "common_name": "Schott's Pygmycedar",
-    "plant_category": "tree / shrub",
+    "plant_category": "shrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -19979,6 +21074,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Peucephyllum-schottii-(Pygmy-Cedar)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Peucephyllum+schottii",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -20000,6 +21098,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "tree / shrub",
       "manual_note": null,
       "usda_symbol": "PESC4",
       "usda_name": "Peucephyllum schottii",
@@ -20053,6 +21153,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Phacelia-campanularia-(Desertbells)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Phacelia+campanularia",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Blue",
         "Purple"
@@ -20092,6 +21195,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "PHCA3",
       "usda_name": "Phacelia campanularia",
@@ -20143,6 +21248,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Phacelia-distans-(Wild-Heliotrope)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Phacelia+distans",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Purple",
         "Lavender"
@@ -20184,6 +21292,8 @@
       "rarity": "Common"
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "PHDI",
       "usda_name": "Phacelia distans",
@@ -20236,6 +21346,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Phacelia-minor-(California-Bluebell)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Phacelia+minor",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Blue",
         "Lavender"
@@ -20275,6 +21388,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "PHMI",
       "usda_name": "Phacelia minor",
@@ -20326,6 +21441,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Pholistoma-membranaceum-(White-Fiesta-Flower)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Pholistoma+membranaceum",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "White"
       ],
@@ -20352,6 +21470,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "PHME3",
       "usda_name": "Pholistoma membranaceum",
@@ -20373,7 +21493,7 @@
   {
     "scientific_name": "Phoradendron californicum",
     "common_name": "Mesquite Mistletoe",
-    "plant_category": "shrub / subshrub",
+    "plant_category": "shrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -20440,6 +21560,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Phoradendron-californicum-(Desert-Mistletoe)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Phoradendron+californicum",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [],
       "flowering_season": [
         "Winter",
@@ -20464,6 +21587,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub / subshrub",
       "manual_note": null,
       "usda_symbol": "PHCA8",
       "usda_name": "Phoradendron californicum",
@@ -20548,6 +21673,8 @@
     },
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "shrub / subshrub",
       "manual_note": null,
       "usda_symbol": "PHDE14",
       "usda_name": "Phoradendron densum",
@@ -20632,6 +21759,8 @@
     },
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "shrub / subshrub",
       "manual_note": null,
       "usda_symbol": "PHMA18",
       "usda_name": "Phoradendron macrophyllum",
@@ -20654,7 +21783,7 @@
   {
     "scientific_name": "Physalis crassifolia",
     "common_name": "Thickleaf Groundcherry",
-    "plant_category": "subshrub / herb",
+    "plant_category": "subshrub",
     "duration": "annual / perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -20685,6 +21814,10 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Physalis-crassifolia-(Thick-leaf-Ground-cherry)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Physalis+crassifolia",
+      "plant_type": [
+        "Annual herb",
+        "Perennial herb"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -20711,6 +21844,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape + usda",
+      "usda_category": "subshrub / herb",
       "manual_note": null,
       "usda_symbol": "PHCR4",
       "usda_name": "Physalis crassifolia",
@@ -20761,6 +21896,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "tree",
       "manual_note": null,
       "usda_symbol": "PIHA7",
       "usda_name": "Pinus halepensis",
@@ -20809,6 +21946,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "PLMA2",
       "usda_name": "Plantago major",
@@ -20885,6 +22024,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Platanus-racemosa-(Western-Sycamore)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Platanus+racemosa",
+      "plant_type": [
+        "Tree"
+      ],
       "flower_colors": [
         "Orange",
         "Yellow",
@@ -20932,6 +22074,8 @@
       "rarity": "Common"
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "tree",
       "manual_note": null,
       "usda_symbol": "PLRA",
       "usda_name": "Platanus racemosa",
@@ -21018,6 +22162,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Pluchea-sericea-(Arrow-Weed)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Pluchea+sericea",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Pink"
       ],
@@ -21054,6 +22201,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub",
       "manual_note": null,
       "usda_symbol": "PLSE",
       "usda_name": "Pluchea sericea",
@@ -21102,6 +22251,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "grass",
       "manual_note": null,
       "usda_symbol": "POSE",
       "usda_name": "Poa secunda",
@@ -21150,6 +22301,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "grass",
       "manual_note": null,
       "usda_symbol": "POMO5",
       "usda_name": "Polypogon monspeliensis",
@@ -21236,6 +22389,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Populus-fremontii-(Fremont-Cottonwood)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Populus+fremontii",
+      "plant_type": [
+        "Tree"
+      ],
       "flower_colors": [
         "Cream",
         "White"
@@ -21279,6 +22435,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "tree",
       "manual_note": null,
       "usda_symbol": "POFR2",
       "usda_name": "Populus fremontii",
@@ -21327,6 +22485,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "POOL",
       "usda_name": "Portulaca oleracea",
@@ -21348,7 +22508,7 @@
   {
     "scientific_name": "Prunus fasciculata",
     "common_name": "Desert Almond",
-    "plant_category": "shrub",
+    "plant_category": "tree / shrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -21404,6 +22564,10 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Prunus-fasciculata-(Desert-Range-Almond)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Prunus+fasciculata",
+      "plant_type": [
+        "Tree",
+        "Shrub"
+      ],
       "flower_colors": [
         "White",
         "Cream"
@@ -21441,6 +22605,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub",
       "manual_note": null,
       "usda_symbol": "PRFA",
       "usda_name": "Prunus fasciculata",
@@ -21517,6 +22683,10 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Prunus-ilicifolia-(Hollyleaf-Cherry)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Prunus+ilicifolia",
+      "plant_type": [
+        "Tree",
+        "Shrub"
+      ],
       "flower_colors": [
         "Cream",
         "White"
@@ -21559,6 +22729,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "tree / shrub",
       "manual_note": null,
       "usda_symbol": "PRIL",
       "usda_name": "Prunus ilicifolia",
@@ -21640,6 +22812,9 @@
       "matched_via": "iNat synonym Ziziphus parryi",
       "calscape_url": "https://calscape.org/Ziziphus-parryi-(Parry's-Jujube)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Ziziphus+parryi",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Yellow",
         "Green"
@@ -21665,6 +22840,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub",
       "manual_note": null,
       "usda_symbol": "ZIPA",
       "usda_name": "Ziziphus parryi",
@@ -21716,6 +22893,9 @@
       "matched_via": "iNat synonym Psorothamnus arborescens",
       "calscape_url": "https://calscape.org/Psorothamnus-arborescens-(California-Dalea)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Psorothamnus+arborescens",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Green",
         "Purple",
@@ -21745,6 +22925,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub",
       "manual_note": null,
       "usda_symbol": "PSAR4",
       "usda_name": "Psorothamnus arborescens",
@@ -21796,6 +22978,9 @@
       "matched_via": "iNat synonym Psorothamnus schottii",
       "calscape_url": "https://calscape.org/Psorothamnus-schottii-(Schott-Indigobush)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Psorothamnus+schottii",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Purple",
         "Blue"
@@ -21827,6 +23012,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub",
       "manual_note": null,
       "usda_symbol": "PSSC5",
       "usda_name": "Psorothamnus schottii",
@@ -21878,6 +23065,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Pterostegia-drymarioides-(Woodland-Threadstem)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Pterostegia+drymarioides",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Pink"
       ],
@@ -21902,6 +23092,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "PTDR",
       "usda_name": "Pterostegia drymarioides",
@@ -21950,6 +23142,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "PUPA6",
       "usda_name": "Pulicaria paludosa",
@@ -21972,7 +23166,7 @@
   {
     "scientific_name": "Quercus cornelius-mulleri",
     "common_name": "Muller's oak",
-    "plant_category": "tree",
+    "plant_category": "shrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -22002,6 +23196,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Quercus-cornelius-mulleri-(Muller-Oak)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Quercus+cornelius-mulleri",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Cream",
         "Green"
@@ -22041,6 +23238,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "tree",
       "manual_note": null,
       "usda_symbol": "QUCO7",
       "usda_name": "Quercus cornelius-mulleri",
@@ -22092,6 +23291,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Rafinesquia-californica-(California-Plumseed)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Rafinesquia+californica",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Pink",
         "White",
@@ -22125,6 +23327,8 @@
       "rarity": "Common"
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "RACA",
       "usda_name": "Rafinesquia californica",
@@ -22176,6 +23380,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Rafinesquia-neomexicana-(New-Mexico-Plumseed)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Rafinesquia+neomexicana",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "White"
       ],
@@ -22206,6 +23413,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "RANE",
       "usda_name": "Rafinesquia neomexicana",
@@ -22227,7 +23436,7 @@
   {
     "scientific_name": "Rhus ovata",
     "common_name": "sugar bush",
-    "plant_category": "tree / shrub",
+    "plant_category": "shrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -22294,6 +23503,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Rhus-ovata-(Sugar-Bush)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Rhus+ovata",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Pink",
         "White"
@@ -22336,6 +23548,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "tree / shrub",
       "manual_note": null,
       "usda_symbol": "RHOV",
       "usda_name": "Rhus ovata",
@@ -22402,6 +23616,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "tree / shrub / subshrub / herb",
       "manual_note": null,
       "usda_symbol": "RICO3",
       "usda_name": "Ricinus communis",
@@ -22454,6 +23670,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "tree",
       "manual_note": null,
       "usda_symbol": "ROPS",
       "usda_name": "Robinia pseudoacacia",
@@ -22534,6 +23752,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Rumex-hymenosepalus-(Canaigre)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Rumex+hymenosepalus",
+      "plant_type": [
+        "Perennial herb"
+      ],
       "flower_colors": [],
       "flowering_season": [
         "Spring"
@@ -22561,6 +23782,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "RUHY",
       "usda_name": "Rumex hymenosepalus",
@@ -22582,7 +23805,7 @@
   {
     "scientific_name": "Sairocarpus coulterianus",
     "common_name": "Coulter's snapdragon",
-    "plant_category": "vine / herb",
+    "plant_category": "herb",
     "duration": "annual",
     "native_status": "native",
     "calipc_rating": null,
@@ -22612,6 +23835,9 @@
       "matched_via": "iNat synonym Antirrhinum coulterianum",
       "calscape_url": "https://calscape.org/Antirrhinum-coulterianum-(Coulter-Snapdragon)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Antirrhinum+coulterianum",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "White"
       ],
@@ -22649,6 +23875,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "vine / herb",
       "manual_note": null,
       "usda_symbol": "SACO13",
       "usda_name": "Sairocarpus coulterianus",
@@ -22701,6 +23929,10 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Salix-exigua-(Sandbar-Willow)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Salix+exigua",
+      "plant_type": [
+        "Tree",
+        "Shrub"
+      ],
       "flower_colors": [
         "Yellow",
         "White"
@@ -22746,6 +23978,8 @@
       "rarity": "Common"
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "tree / shrub",
       "manual_note": null,
       "usda_symbol": "SAEX",
       "usda_name": "Salix exigua",
@@ -22768,7 +24002,7 @@
   {
     "scientific_name": "Salix laevigata",
     "common_name": "red willow",
-    "plant_category": "shrub",
+    "plant_category": "tree",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -22798,6 +24032,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Salix-laevigata-(Red-Willow)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Salix+laevigata",
+      "plant_type": [
+        "Tree"
+      ],
       "flower_colors": [
         "Red",
         "Yellow",
@@ -22846,6 +24083,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub",
       "manual_note": null,
       "usda_symbol": "SALA3",
       "usda_name": "Salix laevigata",
@@ -22897,6 +24136,10 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Salix-lasiolepis-(Arroyo-Willow)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Salix+lasiolepis",
+      "plant_type": [
+        "Tree",
+        "Shrub"
+      ],
       "flower_colors": [
         "Cream",
         "Yellow"
@@ -22940,6 +24183,8 @@
       "rarity": "Abundant"
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "tree / shrub",
       "manual_note": null,
       "usda_symbol": "SALA6",
       "usda_name": "Salix lasiolepis",
@@ -22989,6 +24234,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "SATR12",
       "usda_name": "Salsola tragus",
@@ -23041,6 +24288,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Saltugilia-splendens-(Splendid-Woodland-gilia)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Saltugilia+splendens",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [],
       "flowering_season": [
         "Spring",
@@ -23065,6 +24315,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "SASP12",
       "usda_name": "Saltugilia splendens",
@@ -23160,6 +24412,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Salvia-apiana-(White-Sage)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Salvia+apiana",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "White"
       ],
@@ -23202,6 +24457,8 @@
       "rarity": "Common"
     },
     "trait_sources": {
+      "category_source": "calscape + usda",
+      "usda_category": "subshrub",
       "manual_note": null,
       "usda_symbol": "SAAP2",
       "usda_name": "Salvia apiana",
@@ -23288,6 +24545,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Salvia-columbariae-(Chia)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Salvia+columbariae",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "Blue",
         "Purple"
@@ -23333,6 +24593,8 @@
       "rarity": "Common"
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "SACO6",
       "usda_name": "Salvia columbariae",
@@ -23384,6 +24646,10 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Salvia-vaseyi-(Scallopleaf-Sage)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Salvia+vaseyi",
+      "plant_type": [
+        "Shrub",
+        "Perennial herb"
+      ],
       "flower_colors": [
         "White"
       ],
@@ -23413,6 +24679,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape + usda",
+      "usda_category": "subshrub",
       "manual_note": null,
       "usda_symbol": "SAVA",
       "usda_name": "Salvia vaseyi",
@@ -23522,6 +24790,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "tree / shrub",
       "manual_note": null,
       "usda_symbol": "SANIC5",
       "usda_name": "Sambucus nigra subsp. cerulea",
@@ -23571,6 +24841,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "tree",
       "manual_note": null,
       "usda_symbol": "SCMO",
       "usda_name": "Schinus molle",
@@ -23611,6 +24883,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "grass",
       "manual_note": null,
       "usda_symbol": "SCBA",
       "usda_name": "Schismus barbatus",
@@ -23662,6 +24936,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Schoenoplectus-americanus-(Olney's-Bulrush)-2",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Schoenoplectus+americanus",
+      "plant_type": [
+        "Grass"
+      ],
       "flower_colors": [
         "Orange",
         "Purple",
@@ -23703,6 +24980,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "grass",
       "manual_note": null,
       "usda_symbol": "SCAM6",
       "usda_name": "Schoenoplectus americanus",
@@ -23756,6 +25035,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Scutellaria-mexicana-(Mexican-Bladdersage)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Scutellaria+mexicana",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "White",
         "Purple"
@@ -23786,6 +25068,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "shrub",
       "manual_note": null,
       "usda_symbol": "SAME",
       "usda_name": "Salazaria mexicana",
@@ -23824,6 +25108,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "manual",
+      "usda_category": "tree",
       "manual_note": "USDA lists it as 'excluded' with no traits; South African tree",
       "usda_symbol": "SELA10",
       "usda_name": "Searsia lancea",
@@ -23841,7 +25127,7 @@
   {
     "scientific_name": "Selaginella bigelovii",
     "common_name": "Bigelow's Spikemoss",
-    "plant_category": "herb",
+    "plant_category": "fern",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -23871,6 +25157,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Selaginella-bigelovii-(Spike-Moss)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Selaginella+bigelovii",
+      "plant_type": [
+        "Fern"
+      ],
       "flower_colors": [],
       "flowering_season": [
         "Winter",
@@ -23904,6 +25193,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "SEBI",
       "usda_name": "Selaginella bigelovii",
@@ -23925,7 +25216,7 @@
   {
     "scientific_name": "Senecio flaccidus",
     "common_name": "threadleaf groundsel",
-    "plant_category": "subshrub / herb",
+    "plant_category": "subshrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -23955,6 +25246,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Senecio-flaccidus-(Threadleaf-Ragwort)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Senecio+flaccidus",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -23989,6 +25283,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape + usda",
+      "usda_category": "subshrub / herb",
       "manual_note": null,
       "usda_symbol": "SEFL3",
       "usda_name": "Senecio flaccidus",
@@ -24011,7 +25307,7 @@
   {
     "scientific_name": "Senegalia greggii",
     "common_name": "Catclaw Acacia",
-    "plant_category": "tree / shrub",
+    "plant_category": "shrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -24077,6 +25373,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Senegalia-greggii-(Catclaw)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Senegalia+greggii",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Yellow",
         "Cream"
@@ -24115,6 +25414,8 @@
       "rarity": "Uncommon"
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "tree / shrub",
       "manual_note": null,
       "usda_symbol": "SEGR4",
       "usda_name": "Senegalia greggii",
@@ -24164,6 +25465,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "SIAL2",
       "usda_name": "Sisymbrium altissimum",
@@ -24238,6 +25541,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "SIIR",
       "usda_name": "Sisymbrium irio",
@@ -24286,6 +25591,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "SIOR4",
       "usda_name": "Sisymbrium orientale",
@@ -24307,7 +25614,7 @@
   {
     "scientific_name": "Solanum americanum",
     "common_name": "American black nightshade",
-    "plant_category": "subshrub / herb",
+    "plant_category": "subshrub",
     "duration": "annual / perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -24337,6 +25644,11 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Solanum-americanum-(American-Black-Nightshade)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Solanum+americanum",
+      "plant_type": [
+        "Shrub",
+        "Annual herb",
+        "Perennial herb"
+      ],
       "flower_colors": [
         "Yellow",
         "Purple",
@@ -24374,6 +25686,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape + usda",
+      "usda_category": "subshrub / herb",
       "manual_note": null,
       "usda_symbol": "SOAM",
       "usda_name": "Solanum americanum",
@@ -24397,7 +25711,7 @@
   {
     "scientific_name": "Solanum douglasii",
     "common_name": "greenspot nightshade",
-    "plant_category": "subshrub / herb",
+    "plant_category": "subshrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -24459,6 +25773,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Solanum-douglasii-(Douglas'-Nightshade)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Solanum+douglasii",
+      "plant_type": [
+        "Perennial herb"
+      ],
       "flower_colors": [
         "White",
         "Lavender"
@@ -24499,6 +25816,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape + usda",
+      "usda_category": "subshrub / herb",
       "manual_note": null,
       "usda_symbol": "SODO",
       "usda_name": "Solanum douglasii",
@@ -24521,7 +25840,7 @@
   {
     "scientific_name": "Solidago velutina",
     "common_name": "velvety goldenrod",
-    "plant_category": "subshrub / herb",
+    "plant_category": "subshrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -24578,6 +25897,9 @@
       "matched_via": "subspecies/variety row",
       "calscape_url": "https://calscape.org/Solidago-velutina-ssp.-californica-(California-Goldenrod)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Solidago+velutina+subsp.+californica",
+      "plant_type": [
+        "Perennial herb"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -24622,6 +25944,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape + usda",
+      "usda_category": "subshrub / herb",
       "manual_note": null,
       "usda_symbol": "SOVE6",
       "usda_name": "Solidago velutina",
@@ -24671,6 +25995,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "SOAS",
       "usda_name": "Sonchus asper",
@@ -24719,6 +26045,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "grass",
       "manual_note": null,
       "usda_symbol": "SOBI2",
       "usda_name": "Sorghum bicolor",
@@ -24740,7 +26068,7 @@
   {
     "scientific_name": "Sphaeralcea ambigua",
     "common_name": "apricot globemallow",
-    "plant_category": "subshrub / herb",
+    "plant_category": "subshrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -24774,6 +26102,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Sphaeralcea-ambigua-(Desert-Globemallow)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Sphaeralcea+ambigua",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Red",
         "Orange",
@@ -24816,6 +26147,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape + usda",
+      "usda_category": "subshrub / herb",
       "manual_note": null,
       "usda_symbol": "SPAM2",
       "usda_name": "Sphaeralcea ambigua",
@@ -24868,6 +26201,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Stachys-albens-(White-Hedge-Nettle)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Stachys+albens",
+      "plant_type": [
+        "Perennial herb"
+      ],
       "flower_colors": [
         "White"
       ],
@@ -24913,6 +26249,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "STAL",
       "usda_name": "Stachys albens",
@@ -24964,6 +26302,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Stephanomeria-exigua-(Small-Wirelettuce)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Stephanomeria+exigua",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [],
       "flowering_season": [
         "Winter",
@@ -24991,6 +26332,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "STEX",
       "usda_name": "Stephanomeria exigua",
@@ -25014,7 +26357,7 @@
   {
     "scientific_name": "Stephanomeria pauciflora",
     "common_name": "Brownplume Wirelettuce",
-    "plant_category": "subshrub / herb",
+    "plant_category": "subshrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -25044,6 +26387,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Stephanomeria-pauciflora-(Parish's-Wire-Lettuce)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Stephanomeria+pauciflora",
+      "plant_type": [
+        "Perennial herb"
+      ],
       "flower_colors": [],
       "flowering_season": [
         "Winter",
@@ -25074,6 +26420,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape + usda",
+      "usda_category": "subshrub / herb",
       "manual_note": null,
       "usda_symbol": "STPA4",
       "usda_name": "Stephanomeria pauciflora",
@@ -25096,7 +26444,7 @@
   {
     "scientific_name": "Stillingia linearifolia",
     "common_name": "Narrow-leaved Stillingia",
-    "plant_category": "subshrub / herb",
+    "plant_category": "subshrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -25126,6 +26474,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Stillingia-linearifolia-(Queen's-root)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Stillingia+linearifolia",
+      "plant_type": [
+        "Perennial herb"
+      ],
       "flower_colors": [
         "Green"
       ],
@@ -25156,6 +26507,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape + usda",
+      "usda_category": "subshrub / herb",
       "manual_note": null,
       "usda_symbol": "STLI3",
       "usda_name": "Stillingia linearifolia",
@@ -25177,8 +26530,9 @@
   },
   {
     "scientific_name": "Strombocarpa pubescens",
-    "common_name": "screwbean",
-    "plant_category": "tree / shrub",
+    "common_name": "screwbean mesquite",
+    "inat_common_name": "screwbean",
+    "plant_category": "tree",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -25255,6 +26609,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Strombocarpa-pubescens-(Screwbean-Mesquite)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Strombocarpa+pubescens",
+      "plant_type": [
+        "Tree"
+      ],
       "flower_colors": [
         "Yellow"
       ],
@@ -25293,6 +26650,8 @@
       "rarity": "Uncommon"
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "tree / shrub",
       "manual_note": null,
       "usda_symbol": "PRPU",
       "usda_name": "Prosopis pubescens",
@@ -25344,6 +26703,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "tree / shrub",
       "manual_note": null,
       "usda_symbol": "TAAP",
       "usda_name": "Tamarix aphylla",
@@ -25393,6 +26754,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "tree / shrub",
       "manual_note": null,
       "usda_symbol": "TACH2",
       "usda_name": "Tamarix chinensis",
@@ -25442,6 +26805,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "tree / shrub",
       "manual_note": null,
       "usda_symbol": "TARA",
       "usda_name": "Tamarix ramosissima",
@@ -25494,6 +26859,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Thamnosma-montana-(Turpentinebroom)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Thamnosma+montana",
+      "plant_type": [
+        "Shrub"
+      ],
       "flower_colors": [
         "Purple"
       ],
@@ -25524,6 +26892,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape + usda",
+      "usda_category": "subshrub",
       "manual_note": null,
       "usda_symbol": "THMO",
       "usda_name": "Thamnosma montana",
@@ -25575,6 +26945,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Thysanocarpus-curvipes-(Hairy-Lacepod)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Thysanocarpus+curvipes",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [
         "White",
         "Purple"
@@ -25611,6 +26984,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "THCU",
       "usda_name": "Thysanocarpus curvipes",
@@ -25632,7 +27007,7 @@
   {
     "scientific_name": "Tiquilia plicata",
     "common_name": "fan-leaved tiquilia",
-    "plant_category": "subshrub / herb",
+    "plant_category": "subshrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -25662,6 +27037,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Tiquilia-plicata-(Fan-leaved-Tiquilia)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Tiquilia+plicata",
+      "plant_type": [
+        "Perennial herb"
+      ],
       "flower_colors": [
         "Purple",
         "Lavender"
@@ -25687,6 +27065,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape + usda",
+      "usda_category": "subshrub / herb",
       "manual_note": null,
       "usda_symbol": "TIPL2",
       "usda_name": "Tiquilia plicata",
@@ -25736,6 +27116,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "TRTE",
       "usda_name": "Tribulus terrestris",
@@ -25784,6 +27166,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "TRGR5",
       "usda_name": "Tropidocarpum gracile",
@@ -25835,6 +27219,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Typha-domingensis-(Southern-Cattail)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Typha+domingensis",
+      "plant_type": [
+        "Perennial herb"
+      ],
       "flower_colors": [],
       "flowering_season": [
         "Spring",
@@ -25868,6 +27255,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "TYDO",
       "usda_name": "Typha domingensis",
@@ -25919,6 +27308,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Uropappus-lindleyi-(Uropappus)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Uropappus+lindleyi",
+      "plant_type": [
+        "Annual herb"
+      ],
       "flower_colors": [],
       "flowering_season": [
         "Spring",
@@ -25946,6 +27338,8 @@
       "rarity": "Common"
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "MILI5",
       "usda_name": "Microseris lindleyi",
@@ -26032,6 +27426,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "URDIG",
       "usda_name": "Urtica dioica subsp. gracilis",
@@ -26070,6 +27466,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "VEEN",
       "usda_name": "Verbesina encelioides",
@@ -26118,6 +27516,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "herb",
       "manual_note": null,
       "usda_symbol": "VEAN2",
       "usda_name": "Veronica anagallis-aquatica",
@@ -26201,6 +27601,10 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Vitis-girdiana-(Desert-Wild-Grape)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Vitis+girdiana",
+      "plant_type": [
+        "Shrub",
+        "Vine"
+      ],
       "flower_colors": [
         "Green"
       ],
@@ -26242,6 +27646,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "vine",
       "manual_note": null,
       "usda_symbol": "VIGI2",
       "usda_name": "Vitis girdiana",
@@ -26344,6 +27750,9 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Washingtonia-filifera-(Fan-Palm)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Washingtonia+filifera",
+      "plant_type": [
+        "Tree"
+      ],
       "flower_colors": [
         "White",
         "Yellow"
@@ -26386,6 +27795,8 @@
       "rarity": "Uncommon"
     },
     "trait_sources": {
+      "category_source": "calscape",
+      "usda_category": "tree",
       "manual_note": null,
       "usda_symbol": "WAFI",
       "usda_name": "Washingtonia filifera",
@@ -26434,6 +27845,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "usda",
+      "usda_category": "tree",
       "manual_note": null,
       "usda_symbol": "WARO",
       "usda_name": "Washingtonia robusta",
@@ -26482,6 +27895,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "manual",
+      "usda_category": "tree",
       "manual_note": "not in USDA; garden hybrid of W. filifera × W. robusta (both palms are trees)",
       "usda_symbol": null,
       "usda_name": null,
@@ -26499,7 +27914,7 @@
   {
     "scientific_name": "Xylorhiza tortifolia",
     "common_name": "Mojave Woodyaster",
-    "plant_category": "subshrub / herb",
+    "plant_category": "subshrub",
     "duration": "perennial",
     "native_status": "native",
     "calipc_rating": null,
@@ -26529,6 +27944,9 @@
       "matched_via": "subspecies/variety row",
       "calscape_url": "https://calscape.org/Xylorhiza-tortifolia-var.-tortifolia-(Mojave-aster)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Xylorhiza+tortifolia+var.+tortifolia",
+      "plant_type": [
+        "Perennial herb"
+      ],
       "flower_colors": [],
       "flowering_season": [],
       "height_in": null,
@@ -26549,6 +27967,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "calscape + usda",
+      "usda_category": "subshrub / herb",
       "manual_note": null,
       "usda_symbol": "XYTO2",
       "usda_name": "Xylorhiza tortifolia",
@@ -26629,6 +28049,8 @@
     "cahuilla_genus_level": null,
     "calscape": null,
     "trait_sources": {
+      "category_source": "genus rule",
+      "usda_category": "succulent",
       "manual_note": null,
       "usda_symbol": "YUBR",
       "usda_name": "Yucca brevifolia",
@@ -26720,6 +28142,10 @@
       "matched_via": "name",
       "calscape_url": "https://calscape.org/Yucca-schidigera-(Mojave-Yucca)",
       "jepson_url": "https://ucjeps.berkeley.edu/eflora/eflora_display.php?name=Yucca+schidigera",
+      "plant_type": [
+        "Shrub",
+        "Succulent"
+      ],
       "flower_colors": [
         "Cream",
         "White"
@@ -26757,6 +28183,8 @@
       "rarity": null
     },
     "trait_sources": {
+      "category_source": "genus rule",
+      "usda_category": "succulent",
       "manual_note": null,
       "usda_symbol": "YUSC2",
       "usda_name": "Yucca schidigera",

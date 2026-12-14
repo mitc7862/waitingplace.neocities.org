@@ -116,7 +116,7 @@ def calipc_lookup(n, usda_name):
 
 
 # --- Derive the three fields ---------------------------------------------
-SUCCULENT_GENERA = {"Agave", "Yucca", "Hesperoyucca", "Dudleya", "Crassula", "Sedum"}
+SUCCULENT_GENERA = {"Agave", "Yucca", "Hesperoyucca", "Nolina", "Dudleya", "Crassula", "Sedum"}
 HABIT = {"Tree": "tree", "Shrub": "shrub", "Subshrub": "subshrub", "Forb/herb": "herb",
          "Graminoid": "grass", "Vine": "vine", "Lichenous": "lichen", "Nonvascular": "nonvascular"}
 ORDER = ["tree", "shrub", "subshrub", "vine", "herb", "grass"]

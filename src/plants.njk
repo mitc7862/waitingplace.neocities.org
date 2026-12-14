@@ -1,0 +1,133 @@
+---
+layout: layouts/base.njk
+title: Plant Index
+permalink: /plants/
+---
+{#- STUB: checks that every part of src/_data/plants.json reaches the page.
+    The final design is still to come; see data/README.md for the fields. -#}
+{%- set inGarden = plants | selectattr("in_garden") -%}
+<article class="page">
+  <h1>{{ title }}</h1>
+  <p class="dek">{{ plants.length }} plants seen around Morongo Valley, {{ inGarden.length }} of them in the garden.</p>
+
+  {#- Filters need JavaScript; without it the panel stays hidden and every plant shows.
+      The panel starts collapsed; add "open" to <details> to start it expanded.
+      Each group's name matches a data- attribute on the cards. Within a group, any
+      ticked option matches; across groups, a plant must match every group in use. #}
+  {%- set filterGroups = [
+    { name: "type", legend: "Type", options: ["tree", "shrub", "subshrub", "herb", "grass", "vine", "fern", "cactus", "succulent"] },
+    { name: "status", legend: "Status", options: ["native", "non-native", "invasive"] },
+    { name: "seasons", legend: "Blooms in", options: ["Winter", "Spring", "Summer", "Fall"] },
+    { name: "origin", legend: "In the garden", options: ["planted", "inherited", "wild"] },
+    { name: "uses", legend: "Cahuilla uses", options: ["food", "drug", "fiber", "dye", "other"] }
+  ] %}
+  <details class="filter-panel" hidden>
+  <summary>Filters<span class="filter-active"></span> · <span class="filter-count" aria-live="polite"></span></summary>
+  <form class="plant-filters">
+    {%- for g in filterGroups %}
+    <fieldset>
+      <legend>{{ g.legend }}</legend>
+      {%- for o in g.options %}
+      <label><input type="checkbox" name="{{ g.name }}" value="{{ o }}"> {{ o }}</label>
+      {%- endfor %}
+    </fieldset>
+    {%- endfor %}
+    <div class="filter-footer">
+      <button class="button" type="reset">Reset</button>
+    </div>
+  </form>
+  </details>
+
+  <ul class="plant-cards">
+    {%- for p in plants | sort(false, false, "scientific_name") %}
+    {%- set uses = ((p.cahuilla.use_categories if p.cahuilla else []).concat(p.cahuilla_genus_level.use_categories if p.cahuilla_genus_level else [])) %}
+    <li class="plant-card"
+        data-type="{{ p.plant_category | replace(' / ', ' ') }}"
+        data-status="{{ p.native_status }}"
+        data-seasons="{{ p.calscape.flowering_season | join(' ') if p.calscape else '' }}"
+        data-origin="{{ p.origin | join(' ') if p.in_garden else '' }}"
+        data-uses="{{ uses | join(' ') }}">
+      <figure class="plant-photo">
+        {%- if p.image %}
+        <img src="{{ p.image.url }}" alt="{{ p.common_name or p.scientific_name }}" loading="lazy">
+        <button class="photo-info" type="button" popovertarget="credit-{{ loop.index }}" aria-label="Photo credit">i</button>
+        <div class="photo-credit" id="credit-{{ loop.index }}" popover>
+          <a href="{{ p.image.photo_page }}">{{ p.image.credit }}</a>
+          {%- if p.image.source == "inat_default_photo" %}<br>Not taken locally.{% endif %}
+        </div>
+        {%- else %}
+        <div class="plant-photo-empty">No photo yet</div>
+        {%- endif %}
+      </figure>
+
+      <h2>{{ p.common_name or p.scientific_name }}</h2>
+      <p class="plant-sci"><i>{{ p.scientific_name }}</i></p>
+
+      <p class="plant-tags">
+        <span class="tag tag-{{ p.native_status }}">{{ p.native_status }}</span>
+        {%- if p.in_garden %}<span class="tag tag-garden">in the garden{% if p.origin.length %}: {{ p.origin | join(", ") }}{% endif %}</span>{% endif %}
+      </p>
+
+      <dl class="plant-facts">
+        <dt>Type</dt><dd>{{ p.plant_category }}, {{ p.duration }}</dd>
+        {%- if p.calipc_rating %}<dt>Cal-IPC</dt><dd>{{ p.calipc_rating }}</dd>{% endif %}
+        {%- if p.calscape %}
+        {%- if p.calscape.flowering_season.length %}<dt>Blooms</dt><dd>{{ p.calscape.flowering_season | join(", ") }}{% if p.calscape.flower_colors.length %} ({{ p.calscape.flower_colors | join(", ") | lower }}){% endif %}</dd>{% endif %}
+        {%- if p.calscape.height_in %}<dt>Height</dt><dd>{{ p.calscape.height_in | heightRange }}</dd>{% endif %}
+        {%- if p.calscape.water.length %}<dt>Water</dt><dd>{{ p.calscape.water | join(", ") }}</dd>{% endif %}
+        {%- if p.calscape.sun.length %}<dt>Sun</dt><dd>{{ p.calscape.sun | join(", ") }}</dd>{% endif %}
+        {%- if p.calscape.attracts_wildlife.length %}<dt>Wildlife</dt><dd>{{ p.calscape.attracts_wildlife | join(", ") }}</dd>{% endif %}
+        {%- endif %}
+        {%- if p.cahuilla %}<dt>Cahuilla uses</dt><dd>{{ p.cahuilla.use_categories | join(", ") }}</dd>
+        {%- elif p.cahuilla_genus_level %}<dt>Cahuilla uses</dt><dd>{{ p.cahuilla_genus_level.use_categories | join(", ") }} (genus)</dd>{% endif %}
+      </dl>
+
+      <p class="plant-links">
+        <a href="{{ p.observation_url }}">iNaturalist</a>
+        {%- if p.calscape %} · <a href="{{ p.calscape.calscape_url }}">Calscape</a>{% endif %}
+      </p>
+    </li>
+    {%- endfor %}
+  </ul>
+  <p class="filter-empty" hidden>No plants match these filters.</p>
+</article>
+
+<script>
+  // Show only the cards that match every filter.
+  (() => {
+    const form = document.querySelector(".plant-filters");
+    const cards = [...document.querySelectorAll(".plant-card")];
+    const panel = document.querySelector(".filter-panel");
+    const count = panel.querySelector(".filter-count");
+    const active = panel.querySelector(".filter-active");
+    const empty = document.querySelector(".filter-empty");
+    panel.hidden = false;
+
+    const groups = [...new Set([...form.querySelectorAll("input[type=checkbox]")].map((i) => i.name))];
+
+    function apply() {
+      const f = new FormData(form);
+      const wanted = groups.map((g) => [g, f.getAll(g)]).filter(([, v]) => v.length);
+      let shown = 0;
+      for (const card of cards) {
+        const match = wanted.every(([g, values]) => {
+          const have = card.dataset[g].split(" ");
+          return values.some((v) => have.includes(v));
+        });
+        card.hidden = !match;
+        if (match) shown++;
+      }
+      const ticked = form.querySelectorAll("input:checked").length;
+      active.textContent = ticked ? ` (${ticked})` : "";
+      count.textContent = shown === cards.length
+        ? `Showing all ${cards.length} plants`
+        : `Showing ${shown} of ${cards.length} plants`;
+      empty.hidden = shown > 0;
+    }
+
+    form.addEventListener("input", apply);
+    // "reset" fires before the fields clear, so apply after it
+    form.addEventListener("reset", () => setTimeout(apply));
+    apply();
+  })();
+</script>
