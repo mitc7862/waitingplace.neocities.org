@@ -1,0 +1,293 @@
+---
+title: Field sheet components
+permalink: /components/
+---
+{#- Showcase for css/components.css. Not in the site menu.
+    Each example is written once, inside a "demo" block; the same HTML is shown
+    live and as copyable code. -#}
+{%- from "partials/fs-wheel.njk" import bloomWheel -%}
+{%- from "partials/fs-emblem.njk" import emblem -%}
+{%- macro demo(id, name, use) -%}
+<section class="ds-item" id="{{ id }}">
+  <header>
+    <h2>{{ name }}</h2>
+    <p>{{ use }}</p>
+  </header>
+  <div>
+    <div class="ds-live">{{ caller() }}</div>
+    <details>
+      <summary>HTML</summary>
+      <button class="ds-copy" type="button">Copy</button>
+      <pre tabindex="0"><code>{{ caller() | trim | forceescape }}</code></pre>
+    </details>
+  </div>
+</section>
+{%- endmacro -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{{ title }} · {{ site.title }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;700&family=Reenie+Beanie&display=swap">
+  <link rel="stylesheet" href="/css/components.css?v={{ buildTime }}">
+  <link rel="stylesheet" href="/css/style.css?v={{ buildTime }}">
+  <style>
+    /* Only for this showcase page */
+    html { background: #c9ccc6; scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { padding: 40px 24px 80px; font: 14px/1.55 var(--mono); color: var(--fs-black); }
+    body::before { display: none; }
+    .ds-page { max-width: 1000px; margin: 0 auto; }
+    .ds-page a { color: inherit; }
+    .ds-intro { max-width: 40em; margin: 0 0 32px; }
+    .ds-intro h1 { margin: 20px 0 10px; font: 700 34px/1.2 var(--serif); }
+    .ds-item {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      gap: 36px;
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--fs-black);
+    }
+    .ds-item h2 { margin: 0 0 6px; font: 700 19px/1.3 var(--serif); }
+    .ds-item header p { margin: 0; font-size: 13px; }
+    .ds-item details { position: relative; margin-top: 10px; }
+    .ds-item summary { width: max-content; cursor: pointer; font-size: 13px; }
+    .ds-item pre { max-height: 360px; overflow: auto; margin: 8px 0 0; padding: 14px; background: var(--fs-black); color: var(--fs-white); font: 12px/1.55 var(--mono); }
+    .ds-copy { position: absolute; top: 0; right: 0; padding: 0; background: none; border: 0; font: 13px/1.55 var(--mono); color: inherit; text-decoration: underline; cursor: pointer; }
+    .ds-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
+    .ds-swatch { min-height: 104px; padding: 10px; font-size: 12px; }
+    @media (max-width: 760px) {
+      body { padding: 24px 12px 60px; }
+      .ds-item { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+      .ds-intro h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+{% include "partials/fs-symbols.njk" %}
+<div class="ds-page">
+<header class="ds-intro">
+  <a href="/">{{ site.title }}</a>
+  <h1>{{ title }}</h1>
+  <p>Parts for building pages that look like filled-in field records. Pick a paper, pick one ink, and put everything on a sheet. Open “HTML” under any example to copy it. Dates and notes in the examples are samples.</p>
+</header>
+
+<section class="ds-item" id="papers">
+  <header><h2>Papers and inks</h2><p>One paper and one printed ink per sheet. Blue and red double as pen and stamp colors.</p></header>
+  <div class="ds-grid">
+    {%- for c in [["White", "fs-white", "default"], ["Manila", "fs-manila", "fs-manila"], ["Pink", "fs-pink", "fs-pink"], ["Grey", "fs-grey", "fs-grey"]] %}
+    <div class="ds-swatch" style="background: var(--{{ c[1] }})"><b>{{ c[0] }}</b><br>{{ c[2] }}</div>
+    {%- endfor %}
+    {%- for c in [["Black", "fs-black", "default"], ["Blue", "fs-blue", "fs-ink-blue"], ["Red", "fs-red", "fs-ink-red"]] %}
+    <div class="ds-swatch" style="background: var(--{{ c[1] }}); color: var(--fs-white)"><b>{{ c[0] }}</b><br>{{ c[2] }}</div>
+    {%- endfor %}
+  </div>
+</section>
+
+{% call demo("sheet", "Sheet", "The paper everything else sits on. Add one edge: fs-spiral, fs-punched or fs-clipped.") %}
+<div class="ds-grid">
+<div class="fs-sheet fs-pink fs-spiral">
+  <h3 class="fs-title">Spiral</h3>
+  <p>For notes and observations.</p>
+</div>
+<div class="fs-sheet fs-punched">
+  <h3 class="fs-title">Punched</h3>
+  <p>For logs and plans.</p>
+</div>
+<div class="fs-sheet fs-manila fs-clipped">
+  <h3 class="fs-title">Clipped</h3>
+  <p>For single records.</p>
+</div>
+</div>
+{% endcall %}
+
+{% call demo("record", "Specimen record", "A full plant entry, made from a title, fields, a plate and the bloom wheel. Suits a page per plant.") %}
+<article class="fs-sheet fs-manila">
+  <div class="fs-form">
+    <h3 class="fs-title">Brittlebush</h3>
+    <dl class="fs-fields fs-fields-4">
+      <div class="fs-field"><dt>Type</dt><dd>shrub</dd></div>
+      <div class="fs-field"><dt>Duration</dt><dd>perennial</dd></div>
+      <div class="fs-field"><dt>Status</dt><dd>native</dd></div>
+      <div class="fs-field"><dt>In the garden</dt><dd>planted, wild</dd></div>
+    </dl>
+    <div class="fs-split">
+      <figure class="fs-plate">
+        <div class="fs-plate-frame"><img src="https://inaturalist-open-data.s3.amazonaws.com/photos/242030703/medium.jpeg" alt="Brittlebush"></div>
+        <figcaption><a href="https://www.inaturalist.org/photos/242030703">Photo: Vasily Reinkymov, CC0, via iNaturalist</a></figcaption>
+      </figure>
+      {{ bloomWheel(["Winter", "Spring"], "Brittlebush") }}
+    </div>
+    <dl class="fs-fields">
+      <div class="fs-field"><dt>Scientific name</dt><dd><i>Encelia farinosa</i></dd></div>
+      <div class="fs-field"><dt>Family</dt><dd>Asteraceae</dd></div>
+      <div class="fs-field"><dt>Height</dt><dd>1–5 ft</dd></div>
+      <div class="fs-field"><dt>Flowers</dt><dd>yellow, brown</dd></div>
+      <div class="fs-field"><dt>Water</dt><dd>very low, low</dd></div>
+      <div class="fs-field"><dt>Sun</dt><dd>full sun</dd></div>
+      <div class="fs-field fs-wide"><dt>Notes</dt><dd><span class="fs-note">came up on its own by the gate</span></dd></div>
+    </dl>
+  </div>
+</article>
+{% endcall %}
+
+{% call demo("fields", "Fields", "Boxed facts with a small printed label. Two across, or four with fs-fields-4. Use fs-wide for a full row.") %}
+<div class="fs-sheet">
+  <dl class="fs-fields fs-fields-4">
+    <div class="fs-field"><dt>Place</dt><dd>Palm Wells</dd></div>
+    <div class="fs-field"><dt>Elevation</dt><dd>2,750 ft</dd></div>
+    <div class="fs-field"><dt>USDA zone</dt><dd>9a</dd></div>
+    <div class="fs-field"><dt>Observer</dt><dd>M. Cox</dd></div>
+    <div class="fs-field fs-wide"><dt>Remarks</dt><dd></dd></div>
+  </dl>
+</div>
+{% endcall %}
+
+{% call demo("ledger", "Ledger", "Lists you compare row by row. Pen marks work well on top.") %}
+<div class="fs-sheet">
+  <div class="fs-scroll">
+    <table class="fs-ledger">
+      <caption>Garden shrubs and cacti</caption>
+      <thead>
+        <tr><th scope="col">Plant</th><th scope="col">Blooms</th><th scope="col">Water</th><th scope="col" class="fs-number">Max height</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Big saltbush</th><td>all year</td><td>low</td><td class="fs-number">10 ft</td></tr>
+        <tr><th scope="row"><span class="fs-circled">Creosote bush</span></th><td>winter to summer</td><td>very low, low</td><td class="fs-number">12 ft</td></tr>
+        <tr><th scope="row">White sage</th><td>spring, summer</td><td>very low, low</td><td class="fs-number">5 ft</td></tr>
+        <tr><th scope="row">Beavertail pricklypear</th><td>spring, summer</td><td>extremely low, very low</td><td class="fs-number">2 ft</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endcall %}
+
+{% call demo("cover", "Report cover", "Opens a long post or a section. fs-duotone prints any photo in the sheet’s ink.") %}
+<header class="fs-sheet fs-grey fs-ink-blue">
+  <div class="fs-cover">
+    <div class="fs-cover-meta">The Place That Waits<br><br>Palm Wells, CA<br>Elev. 2,750 ft</div>
+    <h3 class="fs-cover-title">Field Notes on Native Plants and Desert Stewardship</h3>
+    {{ emblem("/images/JoshuaTreesLandscape.png", "Lithograph of riders crossing a valley of Joshua trees") }}
+  </div>
+</header>
+{% endcall %}
+
+{% call demo("plate", "Plate", "A mounted photo with cut corners. Put fs-duotone around the image for a one-ink print.") %}
+<div class="fs-sheet fs-manila">
+  <figure class="fs-plate">
+    <div class="fs-plate-frame"><img src="/images/about-garden-path.jpg" alt="Gravel path through a desert garden, with hills behind"></div>
+    <figcaption>Garden path, looking toward the hills</figcaption>
+  </figure>
+</div>
+{% endcall %}
+
+{% call demo("log", "Log strip", "Things in time order: garden work, sightings, a list of posts. Box the entries that matter with fs-log-key.") %}
+<div class="fs-sheet fs-punched">
+  <ol class="fs-log">
+    <li><time datetime="2026-10-18">Oct 18</time><div>Cleared the north bed. Left the creosote.</div></li>
+    <li class="fs-log-key"><time datetime="2026-11-09">Nov 9</time><div><b>First rain of the season</b><br>Enough to darken the gravel.</div></li>
+    <li><time datetime="2026-11-22">Nov 22</time><div>Planted two white sage near the gate.</div></li>
+  </ol>
+</div>
+{% endcall %}
+
+{% call demo("pocket", "Library card", "A link to another record. The card slides up when you point at it.") %}
+<a class="fs-pocket" href="/plants/">
+  <span class="fs-pocket-card"><b>Plant Index</b>Morongo Valley</span>
+  <span class="fs-pocket-front">321 plants, with bloom times, water and sun</span>
+</a>
+{% endcall %}
+
+{% call demo("slip", "Date slip", "A running tally of visits, waterings or first blooms. Empty boxes are fine.") %}
+<div class="fs-sheet fs-manila">
+  <p class="fs-label">Watered</p>
+  <ul class="fs-slip">
+    <li><time datetime="2026-10-04">Oct 4</time></li>
+    <li><time datetime="2026-10-18">Oct 18</time></li>
+    <li><time datetime="2026-11-01">Nov 1</time></li>
+    <li><time datetime="2026-11-22">Nov 22</time></li>
+    <li><time datetime="2026-12-06">Dec 6</time></li>
+    <li></li><li></li><li></li><li></li><li></li>
+  </ul>
+</div>
+{% endcall %}
+
+{% call demo("wheel", "Bloom wheel", "Shades the months a plant flowers. In a template, call bloomWheel() and it draws itself from your plant data.") %}
+<div class="fs-sheet fs-grey fs-ink-blue">
+  {{ bloomWheel(["Spring", "Summer", "Fall"], "Desert willow") }}
+</div>
+{% endcall %}
+
+{% call demo("symbols", "Plant symbols", "One shape for each plant type in the index. Always show the name beside it, or include this key.") %}
+<div class="fs-sheet">
+  <ul class="fs-key">
+    {%- for t in ["tree", "shrub", "subshrub", "herb", "grass", "vine", "fern", "cactus", "succulent"] %}
+    <li><svg class="fs-symbol" aria-hidden="true"><use href="#fs-{{ t }}"/></svg> {{ t }}</li>
+    {%- endfor %}
+  </ul>
+</div>
+{% endcall %}
+
+{% call demo("pen", "Pen marks", "Handwriting over print, for asides and second thoughts. Keep it short, and never the only place a fact appears.") %}
+<div class="fs-sheet">
+  <p>Plant in <span class="fs-circled">November</span> &nbsp; <span class="fs-note">after the first rain!</span></p>
+  <p>Water <span class="fs-struck">weekly</span> <span class="fs-underlined">every other week</span> the first year.</p>
+  <p style="--fs-pen: var(--fs-red)">Red pen: <span class="fs-note">check this name</span></p>
+</div>
+{% endcall %}
+
+{% call demo("stamps", "Stamps and tags", "Stamp the one status that matters. Use tags for anything that repeats.") %}
+<div class="fs-sheet">
+  <p><span class="fs-stamp">Invasive</span> &nbsp; <span class="fs-stamp fs-stamp-blue">In the garden</span></p>
+  <ul class="fs-tags">
+    <li class="fs-tag fs-tag-solid">native</li>
+    <li class="fs-tag">shrub</li>
+    <li class="fs-tag">full sun</li>
+  </ul>
+</div>
+{% endcall %}
+
+{% call demo("form", "Observation form", "Inputs, checkboxes and buttons. What people type appears in blue pen.") %}
+<form class="fs-sheet fs-pink fs-spiral">
+  <div class="fs-form">
+    <h3 class="fs-title">Field Observations</h3>
+    <div class="fs-fields">
+      <div class="fs-field"><label class="fs-label" for="ob-where">Where sighted</label><input class="fs-input" id="ob-where" name="where"></div>
+      <div class="fs-field"><label class="fs-label" for="ob-date">Date sighted</label><input class="fs-input" id="ob-date" name="date" type="date"></div>
+      <div class="fs-field fs-wide" role="group" aria-labelledby="ob-state">
+        <span class="fs-label" id="ob-state">Condition</span>
+        <label class="fs-check"><input type="checkbox" name="state" value="flower" checked> In flower</label>
+        <label class="fs-check"><input type="checkbox" name="state" value="seed"> Gone to seed</label>
+      </div>
+      <div class="fs-field fs-wide"><label class="fs-label" for="ob-notes">Description and notes</label><textarea class="fs-input" id="ob-notes" name="notes"></textarea></div>
+      <div class="fs-field fs-wide fs-actions">
+        <button class="fs-button fs-button-solid" type="button">Save observation</button>
+        <button class="fs-button" type="reset">Clear</button>
+      </div>
+    </div>
+  </div>
+</form>
+{% endcall %}
+</div>
+<script>
+  document.addEventListener("click", async (e) => {
+    const button = e.target.closest(".ds-copy");
+    if (!button) return;
+    const code = button.parentElement.querySelector("code");
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      button.textContent = "Copied";
+    } catch {
+      getSelection().selectAllChildren(code);
+      button.textContent = "Selected, press Cmd+C";
+    }
+    setTimeout(() => (button.textContent = "Copy"), 2000);
+  });
+</script>
+</body>
+</html>

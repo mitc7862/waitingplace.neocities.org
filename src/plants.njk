@@ -3,12 +3,16 @@ layout: layouts/base.njk
 title: Plant Index
 permalink: /plants/
 ---
-{#- STUB: checks that every part of src/_data/plants.json reaches the page.
-    The final design is still to come; see data/README.md for the fields. -#}
+{#- One index card per plant in src/_data/plants.json; see data/README.md for the fields.
+    Invasive plants are on pink paper. -#}
 {%- set inGarden = plants | selectattr("in_garden") -%}
-<article class="page">
-  <h1>{{ title }}</h1>
-  <p class="dek">{{ plants.length }} plants seen around Morongo Valley, {{ inGarden.length }} of them in the garden.</p>
+{% include "partials/fs-symbols.njk" %}
+<header class="fs-sheet">
+  <div class="fs-form">
+  <div class="page-title">
+    <h1>{{ title }}</h1>
+    <p class="dek">{{ plants.length }} plants seen around Morongo Valley, {{ inGarden.length }} of them in the garden.</p>
+  </div>
 
   {#- Filters need JavaScript; without it the panel stays hidden and every plant shows.
       The panel starts collapsed; add "open" to <details> to start it expanded.
@@ -28,28 +32,38 @@ permalink: /plants/
     <fieldset>
       <legend>{{ g.legend }}</legend>
       {%- for o in g.options %}
-      <label><input type="checkbox" name="{{ g.name }}" value="{{ o }}"> {{ o }}</label>
+      <label class="fs-check"><input type="checkbox" name="{{ g.name }}" value="{{ o }}">{% if g.name == "type" %}<svg class="fs-symbol" aria-hidden="true"><use href="#fs-{{ o }}"/></svg>{% endif %} {{ o }}</label>
       {%- endfor %}
     </fieldset>
     {%- endfor %}
-    <div class="filter-footer">
-      <button class="button" type="reset">Reset</button>
+    <div class="fs-actions">
+      <button class="fs-button" type="reset">Reset</button>
     </div>
   </form>
   </details>
+  </div>
+</header>
 
   <ul class="plant-cards">
     {%- for p in plants | sort(false, false, "scientific_name") %}
     {%- set uses = ((p.cahuilla.use_categories if p.cahuilla else []).concat(p.cahuilla_genus_level.use_categories if p.cahuilla_genus_level else [])) %}
-    <li class="plant-card"
+    <li class="plant-card fs-sheet fs-clipped {{ 'fs-pink' if p.native_status == 'invasive' else 'fs-manila' }}"
         data-type="{{ p.plant_category | replace(' / ', ' ') }}"
         data-status="{{ p.native_status }}"
         data-seasons="{{ p.calscape.flowering_season | join(' ') if p.calscape else '' }}"
         data-origin="{{ p.origin | join(' ') if p.in_garden else '' }}"
         data-uses="{{ uses | join(' ') }}">
-      <figure class="plant-photo">
+      <div class="plant-name">
+        <svg class="fs-symbol" aria-hidden="true"><use href="#fs-{{ p.plant_category.split(' / ')[0] }}"/></svg>
+        <div>
+          <h2>{{ p.common_name or p.scientific_name }}</h2>
+          <p><i>{{ p.scientific_name }}</i></p>
+        </div>
+      </div>
+
+      <figure class="plant-photo fs-plate">
         {%- if p.image %}
-        <img src="{{ p.image.url }}" alt="{{ p.common_name or p.scientific_name }}" loading="lazy">
+        <div class="fs-plate-frame"><img src="{{ p.image.url }}" alt="{{ p.common_name or p.scientific_name }}" loading="lazy"></div>
         <button class="photo-info" type="button" popovertarget="credit-{{ loop.index }}" aria-label="Photo credit">i</button>
         <div class="photo-credit" id="credit-{{ loop.index }}" popover>
           <a href="{{ p.image.photo_page }}">{{ p.image.credit }}</a>
@@ -58,39 +72,42 @@ permalink: /plants/
         {%- else %}
         <div class="plant-photo-empty">No photo yet</div>
         {%- endif %}
+        {%- if p.in_garden or p.native_status == "invasive" %}
+        <div class="plant-stamps">
+          {%- if p.native_status == "invasive" %}<span class="fs-stamp">Invasive</span>{% endif %}
+          {%- if p.in_garden %}<span class="fs-stamp fs-stamp-blue">In the garden</span>{% endif %}
+        </div>
+        {%- endif %}
       </figure>
 
-      <h2>{{ p.common_name or p.scientific_name }}</h2>
-      <p class="plant-sci"><i>{{ p.scientific_name }}</i></p>
-
-      <p class="plant-tags">
-        <span class="tag tag-{{ p.native_status }}">{{ p.native_status }}</span>
-        {%- if p.in_garden %}<span class="tag tag-garden">in the garden{% if p.origin.length %}: {{ p.origin | join(", ") }}{% endif %}</span>{% endif %}
-      </p>
-
       <dl class="plant-facts">
-        <dt>Type</dt><dd>{{ p.plant_category }}, {{ p.duration }}</dd>
-        {%- if p.calipc_rating %}<dt>Cal-IPC</dt><dd>{{ p.calipc_rating }}</dd>{% endif %}
+        <div><dt>Type</dt><dd>{{ p.plant_category }}, {{ p.duration }}</dd></div>
+        <div><dt>Status</dt><dd>{{ p.native_status }}{% if p.calipc_rating %} (Cal-IPC: {{ p.calipc_rating }}){% endif %}</dd></div>
+        {%- if p.in_garden and p.origin.length %}<div><dt>Garden</dt><dd>{{ p.origin | join(", ") }}</dd></div>{% endif %}
         {%- if p.calscape %}
-        {%- if p.calscape.flowering_season.length %}<dt>Blooms</dt><dd>{{ p.calscape.flowering_season | join(", ") }}{% if p.calscape.flower_colors.length %} ({{ p.calscape.flower_colors | join(", ") | lower }}){% endif %}</dd>{% endif %}
-        {%- if p.calscape.height_in %}<dt>Height</dt><dd>{{ p.calscape.height_in | heightRange }}</dd>{% endif %}
-        {%- if p.calscape.water.length %}<dt>Water</dt><dd>{{ p.calscape.water | join(", ") }}</dd>{% endif %}
-        {%- if p.calscape.sun.length %}<dt>Sun</dt><dd>{{ p.calscape.sun | join(", ") }}</dd>{% endif %}
-        {%- if p.calscape.attracts_wildlife.length %}<dt>Wildlife</dt><dd>{{ p.calscape.attracts_wildlife | join(", ") }}</dd>{% endif %}
+        {%- if p.calscape.flowering_season.length %}
+        <div><dt>Blooms</dt><dd class="plant-blooms">
+          <span>{{ p.calscape.flowering_season | join(", ") | lower }}{% if p.calscape.flower_colors.length %} ({{ p.calscape.flower_colors | join(", ") | lower }}){% endif %}</span>
+          <svg class="fs-wheel" viewBox="-72 -72 144 144" aria-hidden="true"><use href="#fs-bloom" x="-72" y="-72" width="144" height="144"/>{% for s in p.calscape.flowering_season %}<use href="#fs-bloom-{{ s }}" x="-72" y="-72" width="144" height="144"/>{% endfor %}</svg>
+        </dd></div>
         {%- endif %}
-        {%- if p.cahuilla %}<dt>Cahuilla uses</dt><dd>{{ p.cahuilla.use_categories | join(", ") }}</dd>
-        {%- elif p.cahuilla_genus_level %}<dt>Cahuilla uses</dt><dd>{{ p.cahuilla_genus_level.use_categories | join(", ") }} (genus)</dd>{% endif %}
+        {%- if p.calscape.height_in %}<div><dt>Height</dt><dd>{{ p.calscape.height_in | heightRange }}</dd></div>{% endif %}
+        {%- if p.calscape.water.length %}<div><dt>Water</dt><dd>{{ p.calscape.water | join(", ") | lower }}</dd></div>{% endif %}
+        {%- if p.calscape.sun.length %}<div><dt>Sun</dt><dd>{{ p.calscape.sun | join(", ") | lower }}</dd></div>{% endif %}
+        {%- if p.calscape.attracts_wildlife.length %}<div><dt>Wildlife</dt><dd>{{ p.calscape.attracts_wildlife | join(", ") | lower }}</dd></div>{% endif %}
+        {%- endif %}
+        {%- if p.cahuilla %}<div><dt>Cahuilla uses</dt><dd>{{ p.cahuilla.use_categories | join(", ") }}</dd></div>
+        {%- elif p.cahuilla_genus_level %}<div><dt>Cahuilla uses</dt><dd>{{ p.cahuilla_genus_level.use_categories | join(", ") }} (genus)</dd></div>{% endif %}
       </dl>
 
       <p class="plant-links">
         <a href="{{ p.observation_url }}">iNaturalist</a>
-        {%- if p.calscape %} · <a href="{{ p.calscape.calscape_url }}">Calscape</a>{% endif %}
+        {%- if p.calscape %} <a href="{{ p.calscape.calscape_url }}">Calscape</a>{% endif %}
       </p>
     </li>
     {%- endfor %}
   </ul>
   <p class="filter-empty" hidden>No plants match these filters.</p>
-</article>
 
 <script>
   // Show only the cards that match every filter.

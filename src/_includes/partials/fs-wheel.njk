@@ -1,0 +1,19 @@
+{#- Bloom wheel: shades the months of each season a plant flowers in.
+      {% from "partials/fs-wheel.njk" import bloomWheel %}
+      {{ bloomWheel(p.calscape.flowering_season, p.common_name) }}
+    Winter is December to February, spring March to May, and so on. -#}
+{%- macro bloomWheel(seasons, name) -%}
+{%- set months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] -%}
+{%- set seasonOf = ["Winter", "Winter", "Spring", "Spring", "Spring", "Summer", "Summer", "Summer", "Fall", "Fall", "Fall", "Winter"] -%}
+<svg class="fs-wheel" viewBox="-104 -104 208 208" role="img" aria-label="{{ name }} blooms in {{ seasons | join(', ') | lower }}">
+{%- for m in months %}
+{%- set a = loop.index0 * 30 %}
+{%- if seasonOf[loop.index0] in seasons %}
+<path transform="rotate({{ a }})" d="M0-22V-70A70 70 0 0 1 35-60.62L11-19.05A22 22 0 0 0 0-22Z"/>
+{%- endif %}
+<line transform="rotate({{ a }})" y1="-22" y2="-100"/>
+<text transform="rotate({{ a + 15 }}) translate(0 -85) rotate({{ -a - 15 }})">{{ m }}</text>
+{%- endfor %}
+<circle r="22"/><circle r="70"/><circle r="100"/>
+</svg>
+{%- endmacro -%}

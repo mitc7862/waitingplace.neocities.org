@@ -26,9 +26,11 @@ In a post:
 | `src/plants.md` | Plant Index page (placeholder) |
 | `src/_data/plants.json` | Plant data for the Plant Index (generated; see `data/README.md`) |
 | `data/` | Plant data sources and scripts; rebuild with `sh data/build.sh` (not published to Neocities) |
-| `src/_data/site.json` | Site title, tagline, author, top-bar text, menu (add new pages above About, which stays last), contact link |
+| `src/_data/site.json` | Site title, tagline, author, place facts in the header, menu (add new pages above About, which stays last), contact link |
 | `src/_includes/layouts/` | Page templates |
 | `src/_includes/partials/` | Pieces shared by the templates (top photo, dither filter) |
-| `src/css/style.css` | Styles, in numbered sections (contents list at the top) |
+| `src/css/style.css` | Page layout, in numbered sections (contents list at the top); uses the parts in `components.css` |
+| `src/css/components.css` | Field sheet components (paper forms, ledgers, stamps); see them with HTML to copy at `/components/` |
+| `src/components.njk` | The `/components/` showcase page (not in the menu) |
 | `src/images/` | Photos (copied as-is) |
 | `.github/workflows/deploy.yml` | Build and deploy to Neocities |

@@ -1,26 +1,24 @@
 ---
 layout: layouts/base.njk
 ---
-<article class="post">
-  <div class="post-top">
-    <a class="back-link" href="/">← Back to journal</a>
-  </div>
-
-  <div class="entry-meta">
-    <span>
-      {%- if category %}{{ category }}<span class="sep">/</span>{% endif -%}
-      <time datetime="{{ page.date | isoDate }}">{{ page.date | shortDate }}</time>
-    </span>
-    <span class="read-time">{{ content | readingTime }} min read</span>
-  </div>
-
-  <h1>{{ title }}</h1>
-  {% if summary %}<p class="dek">{{ summary }}</p>{% endif %}
-  <p class="byline">By {{ author or site.author }}</p>
-
-  {% include "partials/hero.njk" %}
-
-  <div class="prose">
-    {{ content | safe }}
+<a class="back-link" href="/">← Back to journal</a>
+<article class="fs-sheet fs-punched">
+  <div class="fs-form">
+    <header class="page-title">
+      <h1>{{ title }}</h1>
+      {% if summary %}<p class="dek">{{ summary }}</p>{% endif %}
+    </header>
+    <dl class="fs-fields fs-fields-4">
+      <div class="fs-field"><dt>Date</dt><dd><time datetime="{{ page.date | isoDate }}">{{ page.date | shortDate }}</time></dd></div>
+      <div class="fs-field"><dt>Category</dt><dd>{{ category or "Journal" }}</dd></div>
+      <div class="fs-field"><dt>Written by</dt><dd>{{ author or site.author }}</dd></div>
+      <div class="fs-field"><dt>Reading time</dt><dd>{{ content | readingTime }} min</dd></div>
+    </dl>
+    <div class="page-body">
+      {% include "partials/hero.njk" %}
+      <div class="prose">
+        {{ content | safe }}
+      </div>
+    </div>
   </div>
 </article>

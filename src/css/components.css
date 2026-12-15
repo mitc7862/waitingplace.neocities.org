@@ -1,0 +1,419 @@
+/* ==========================================================
+   Field sheet components
+   ----------------------------------------------------------
+   Paper forms, typewriter labels, one ink at a time.
+   See them all, with HTML to copy, at /components/
+
+   Every class starts with "fs-". Loads before style.css, which
+   uses these parts to lay out the site.
+
+   1. Papers, inks and type
+   2. Sheet (the paper everything sits on)
+   3. Title block and fields
+   4. Ledger table
+   5. Plate (photos) and report cover
+   6. Pen marks
+   7. Stamps and tags
+   8. Library card and date slip
+   9. Log strip
+   10. Bloom wheel and plant symbols
+   11. Form controls and buttons
+   ========================================================== */
+
+
+/* ---------- 1. Papers, inks and type ---------- */
+
+:root {
+  /* Papers */
+  --fs-white: #f5f3ec;
+  --fs-manila: #ecdcae;
+  --fs-pink: #dfc8c0;
+  --fs-grey: #dcdedb;
+
+  /* Inks */
+  --fs-black: #26231f;
+  --fs-blue: #2b3fae;
+  --fs-red: #a82a1e;
+
+  /* Type: the site's own two fonts, plus handwriting for pen marks */
+  --fs-type: var(--mono, "IBM Plex Mono", Menlo, Consolas, monospace);
+  --fs-title: var(--serif, "Libre Baskerville", Georgia, serif);
+  --fs-hand: "Reenie Beanie", "Bradley Hand", "Segoe Print", cursive;
+}
+
+
+/* ---------- 2. Sheet ---------- */
+
+/* --fs-paper and --fs-ink can be set on any sheet; everything inside follows.
+   Lines are the ink color, thinned out. */
+.fs-sheet {
+  --fs-paper: var(--fs-white);
+  --fs-ink: var(--fs-black);
+  --fs-line: color-mix(in srgb, var(--fs-ink) 55%, var(--fs-paper));
+  container-type: inline-size;
+  padding: 20px;
+  background: var(--fs-paper);
+  color: var(--fs-ink);
+  font: 14px/1.5 var(--fs-type);
+}
+.fs-sheet p { margin: 0 0 1em; }
+.fs-sheet p:last-child { margin-bottom: 0; }
+.fs-sheet a { color: inherit; }
+
+/* Paper */
+.fs-manila { --fs-paper: var(--fs-manila); }
+.fs-pink { --fs-paper: var(--fs-pink); }
+.fs-grey { --fs-paper: var(--fs-grey); }
+
+/* Ink */
+.fs-ink-blue { --fs-ink: var(--fs-blue); }
+.fs-ink-red { --fs-ink: var(--fs-red); }
+
+/* Torn out of a spiral notebook */
+.fs-spiral {
+  padding-left: 34px;
+  -webkit-mask: radial-gradient(circle at 9px 11px, transparent 5px, #000 5.5px) 0 0 / 100% 22px;
+  mask: radial-gradient(circle at 9px 11px, transparent 5px, #000 5.5px) 0 0 / 100% 22px;
+}
+
+/* Three binder holes along the bottom */
+.fs-punched {
+  padding-bottom: 48px;
+  --hole: transparent 8px, #000 8.5px;
+  mask:
+    radial-gradient(circle at 15% calc(100% - 20px), var(--hole)),
+    radial-gradient(circle at 50% calc(100% - 20px), var(--hole)),
+    radial-gradient(circle at 85% calc(100% - 20px), var(--hole));
+  mask-composite: intersect;
+}
+
+/* Corner cut off, like a punch card */
+.fs-clipped { clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 0 100%); }
+
+
+/* ---------- 3. Title block and fields ---------- */
+
+.fs-title {
+  margin: 0;
+  font: 700 24px/1.25 var(--fs-title);
+  color: inherit;
+}
+
+/* Printed box around a whole form */
+.fs-form { border: 1px solid var(--fs-line); outline: 1px solid var(--fs-line); outline-offset: 2px; }
+.fs-form > .fs-title { padding: 12px; text-align: center; }
+
+/* Boxed label-and-answer pairs. Boxes sit side by side and share their lines.
+   Add fs-wide to one that should take a full row. */
+.fs-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  background: var(--fs-line);
+  border: 1px solid var(--fs-line);
+}
+.fs-form > .fs-fields { border-width: 1px 0 0; }
+.fs-field { padding: 5px 8px 7px; background: var(--fs-paper); }
+.fs-wide { grid-column: 1 / -1; }
+.fs-field dt,
+.fs-label {
+  display: block;
+  font: 11px/1.5 var(--fs-type);
+  color: color-mix(in srgb, var(--fs-ink) 82%, var(--fs-paper));
+}
+.fs-field dd { margin: 0; min-height: 1.5em; overflow-wrap: anywhere; }
+@container (min-width: 520px) {
+  .fs-fields-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Photo on one side, fields on the other */
+.fs-split { display: grid; gap: 16px; padding: 12px; border-top: 1px solid var(--fs-line); }
+.fs-split > * { min-width: 0; }
+@container (min-width: 520px) {
+  .fs-split { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+
+
+/* ---------- 4. Ledger table ---------- */
+
+.fs-scroll { overflow-x: auto; }
+.fs-ledger { width: 100%; border-collapse: collapse; font: inherit; }
+.fs-ledger caption { padding-bottom: 8px; text-align: left; font: 700 18px/1.3 var(--fs-title); }
+.fs-ledger th,
+.fs-ledger td {
+  padding: 8px 12px;
+  border-bottom: 1px dotted var(--fs-line);
+  text-align: left;
+  vertical-align: top;
+  font-weight: 400;
+}
+.fs-ledger th:first-child,
+.fs-ledger td:first-child { padding-left: 0; }
+.fs-ledger thead th {
+  padding-block: 5px;
+  border-block: 1px solid var(--fs-ink);
+  font-size: 11px;
+}
+.fs-ledger tbody tr:last-child > * { border-bottom: 1px solid var(--fs-ink); }
+.fs-ledger :is(th, td) + :is(th, td) { border-left: 1px solid var(--fs-line); }
+.fs-ledger tbody th { font-weight: 700; }
+.fs-number { text-align: right !important; font-variant-numeric: tabular-nums; }
+
+
+/* ---------- 5. Plate and report cover ---------- */
+
+.fs-plate { margin: 0; }
+.fs-plate img,
+.fs-duotone img {
+  width: 100%;
+  border: 0;
+  mix-blend-mode: normal;
+}
+/* Mounted photo with cut corners */
+.fs-plate-frame { padding: 6px; border: 1px solid var(--fs-line); }
+.fs-plate-frame img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  clip-path: polygon(7% 0, 93% 0, 100% 9%, 100% 91%, 93% 100%, 7% 100%, 0 91%, 0 9%);
+}
+.fs-plate figcaption { margin-top: 6px; font: 11px/1.5 var(--fs-type); }
+
+/* Prints any photo in the sheet's ink: darks take the ink, lights the paper */
+.fs-duotone { display: block; position: relative; isolation: isolate; background: var(--fs-paper); }
+.fs-duotone img { filter: grayscale(1) contrast(1.25); mix-blend-mode: multiply; }
+.fs-duotone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--fs-ink);
+  mix-blend-mode: lighten;
+  pointer-events: none;
+}
+
+/* Report cover */
+.fs-cover { display: grid; gap: 28px; padding: 24px; }
+.fs-cover-title { margin: 0; max-width: 16em; font: 700 28px/1.15 Helvetica, Arial, sans-serif; letter-spacing: -0.01em; color: inherit; }
+.fs-cover-meta { font: 12px/1.45 Helvetica, Arial, sans-serif; }
+.fs-emblem { display: grid; gap: 7px; width: 100%; max-width: 320px; margin: 0 auto; }
+.fs-emblem svg { display: block; width: 76%; margin: 0 auto; fill: none; stroke: var(--fs-ink); stroke-width: 1.2; }
+@container (min-width: 520px) {
+  .fs-cover { grid-template-columns: 130px 1fr; }
+  .fs-cover .fs-emblem { grid-column: 1 / -1; }
+}
+
+
+/* ---------- 6. Pen marks ---------- */
+
+/* Handwriting over the printed form. --fs-pen sets the pen color. */
+.fs-note,
+.fs-circled,
+.fs-underlined,
+.fs-struck { --pen: var(--fs-pen, var(--fs-blue)); }
+
+.fs-note {
+  display: inline-block;
+  font: 25px/0.9 var(--fs-hand);
+  color: var(--pen);
+  transform: rotate(-3deg);
+}
+.fs-circled { position: relative; display: inline-block; margin: 0 10px; }
+.fs-circled::after {
+  content: "";
+  position: absolute;
+  inset: -4px -9px;
+  border: 1.5px solid var(--pen);
+  border-radius: 52% 48% 55% 45% / 60% 48% 52% 40%;
+  transform: rotate(-2deg);
+  pointer-events: none;
+}
+.fs-underlined { text-decoration: underline 1.5px var(--pen); text-underline-offset: 4px; }
+.fs-struck { text-decoration: line-through 1.5px var(--pen); }
+
+
+/* ---------- 7. Stamps and tags ---------- */
+
+/* Rubber stamp: for a status that matters. One per sheet. */
+.fs-stamp {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 2px solid;
+  border-radius: 3px;
+  font: 700 15px/1.4 var(--fs-type);
+  color: var(--fs-red);
+  transform: rotate(-4deg);
+}
+.fs-stamp-blue { color: var(--fs-blue); }
+
+/* Small typed tags, for anything that repeats */
+.fs-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.fs-tag { padding: 0 7px; border: 1px solid currentColor; font: 12px/1.7 var(--fs-type); }
+.fs-tag-solid { background: var(--fs-ink, var(--fs-black)); border-color: transparent; color: var(--fs-paper, var(--fs-white)); }
+
+
+/* ---------- 8. Library card and date slip ---------- */
+
+/* A card in a pocket. It slides up when pointed at or focused. */
+.fs-pocket {
+  --fs-line: color-mix(in srgb, var(--fs-black) 55%, var(--fs-manila));
+  display: block;
+  max-width: 260px;
+  padding-top: 14px;
+  overflow: hidden;
+  color: var(--fs-black);
+  font: 14px/1.45 var(--fs-type);
+  text-decoration: none;
+}
+.fs-pocket:is(:hover, :visited) { color: var(--fs-black); }
+.fs-pocket-card {
+  display: block;
+  margin: 0 12px -26px;
+  padding: 10px 12px 38px;
+  background: var(--fs-white);
+  border: 1px solid var(--fs-line);
+  transition: transform 0.2s ease-out;
+}
+.fs-pocket-card b { display: block; }
+.fs-pocket-front {
+  display: block;
+  position: relative;
+  min-height: 112px;
+  padding: 16px 14px;
+  background: var(--fs-manila);
+  border: 1px solid var(--fs-line);
+}
+.fs-pocket:is(:hover, :focus-visible) .fs-pocket-card { transform: translateY(-12px); }
+@media (prefers-reduced-motion: reduce) { .fs-pocket-card { transition: none; } }
+
+/* Date slip: a ruled grid that fills up with stamped dates */
+.fs-slip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: solid var(--fs-line);
+  border-width: 1px 0 0 1px;
+}
+.fs-slip li {
+  min-height: 36px;
+  padding: 7px 4px;
+  border: solid var(--fs-line);
+  border-width: 0 1px 1px 0;
+  text-align: center;
+  font: 700 13px/1.5 var(--fs-type);
+  color: var(--fs-blue);
+}
+.fs-slip li:nth-child(3n + 1) time { display: inline-block; transform: rotate(-3deg); }
+.fs-slip li:nth-child(4n + 2) time { display: inline-block; transform: rotate(2deg) translateY(2px); }
+
+
+/* ---------- 9. Log strip ---------- */
+
+/* Entries in time order beside a ruled gauge */
+.fs-log { margin: 0; padding: 0; list-style: none; border-block: 1px solid var(--fs-ink); }
+.fs-log li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 34px;
+  padding: 10px 0 18px;
+}
+.fs-log li::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 72px;
+  width: 9px;
+  border: solid var(--fs-ink);
+  border-width: 0 1px;
+  background: repeating-linear-gradient(var(--fs-ink) 0 6px, transparent 6px 12px);
+}
+.fs-log time { font-size: 12px; line-height: 21px; }
+.fs-log-key > div { padding: 8px 10px; border: 1px solid var(--fs-ink); }
+
+
+/* ---------- 10. Bloom wheel and plant symbols ---------- */
+
+/* Drawn by _includes/partials/fs-wheel.njk */
+.fs-wheel { display: block; width: 100%; max-width: 300px; margin: 0 auto; overflow: visible; }
+.fs-wheel :is(circle, line) { fill: none; stroke: var(--fs-ink, var(--fs-black)); stroke-width: 0.6; }
+.fs-wheel path { fill: var(--fs-ink, var(--fs-black)); }
+.fs-wheel text { font: 8px var(--fs-type); fill: var(--fs-ink, var(--fs-black)); text-anchor: middle; dominant-baseline: central; }
+
+/* Shapes are in _includes/partials/fs-symbols.njk */
+.fs-symbol {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  vertical-align: middle;
+}
+.fs-key {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fs-key li { display: flex; align-items: center; gap: 10px; }
+
+
+/* ---------- 11. Form controls and buttons ---------- */
+
+.fs-input {
+  display: block;
+  width: 100%;
+  padding: 2px 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  font: 16px/1.5 var(--fs-type);   /* 16px keeps iPhones from zooming in */
+  color: var(--fs-blue);
+}
+textarea.fs-input {
+  min-height: 112px;
+  padding: 0;
+  line-height: 28px;
+  resize: vertical;
+  background: repeating-linear-gradient(transparent 0 27px, var(--fs-line) 27px 28px) local;
+}
+.fs-field:focus-within { box-shadow: inset 0 0 0 2px var(--fs-blue); }
+.fs-field .fs-input:focus { outline: 0; }
+
+/* Checkbox filled in with a typed X */
+.fs-check { display: flex; align-items: center; gap: 8px; padding: 3px 0; cursor: pointer; }
+.fs-check input {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex: none;
+  border: 1px solid currentColor;
+  border-radius: 0;
+  cursor: pointer;
+}
+.fs-check input:checked::before { content: "X"; font: 700 15px/1 var(--fs-type); color: var(--fs-blue); }
+
+.fs-button {
+  display: inline-block;
+  padding: 8px 18px;
+  background: transparent;
+  border: 1px solid var(--fs-ink, var(--fs-black));
+  border-radius: 0;
+  font: 700 14px/1.4 var(--fs-type);
+  color: var(--fs-ink, var(--fs-black));
+  text-decoration: none;
+  cursor: pointer;
+}
+.fs-button:hover,
+.fs-button-solid { background: var(--fs-ink, var(--fs-black)); color: var(--fs-paper, var(--fs-white)); }
+.fs-button-solid:hover { background: transparent; color: var(--fs-ink, var(--fs-black)); }
+.fs-sheet a.fs-button:hover,
+.fs-sheet a.fs-button-solid:not(:hover) { color: var(--fs-paper); }
+.fs-button:active { transform: translateY(1px); }
+.fs-actions { display: flex; flex-wrap: wrap; gap: 10px; }

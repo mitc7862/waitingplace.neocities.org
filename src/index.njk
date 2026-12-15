@@ -2,26 +2,25 @@
 layout: layouts/base.njk
 title: Journal
 ---
+{%- from "partials/fs-emblem.njk" import emblem -%}
 <h1 class="visually-hidden">Journal</h1>
 
 {% set featured = collections.posts[0] %}
 {% if featured %}
-<article class="featured">
-  <div class="entry-meta">
-    <span>
-      {%- if featured.data.category %}{{ featured.data.category }}<span class="sep">/</span>{% endif -%}
-      <time datetime="{{ featured.date | isoDate }}">{{ featured.date | shortDate }}</time>
-    </span>
-    <span class="read-time">{{ featured.content | readingTime }} min read</span>
+<article class="featured fs-sheet fs-grey fs-ink-blue">
+  <div class="fs-cover">
+    <div>
+      <div class="fs-cover-meta">
+        {% if featured.data.category %}{{ featured.data.category }}<br>{% endif %}
+        <time datetime="{{ featured.date | isoDate }}">{{ featured.date | shortDate }}</time><br>
+        {{ featured.content | readingTime }} min read
+      </div>
+      <h2 class="fs-cover-title"><a href="{{ featured.url }}">{{ featured.data.title }}</a></h2>
+      {% if featured.data.summary %}<p class="featured-summary">{{ featured.data.summary }}</p>{% endif %}
+      <a class="fs-button fs-button-solid" href="{{ featured.url }}">Read entry</a>
+    </div>
+    {{ emblem(featured.data.image, featured.data.imageAlt) }}
   </div>
-  <h2><a href="{{ featured.url }}">{{ featured.data.title }}</a></h2>
-  {% if featured.data.summary %}<p class="featured-summary">{{ featured.data.summary }}</p>{% endif %}
-  {% if featured.data.image %}
-  <a href="{{ featured.url }}" tabindex="-1" aria-hidden="true">
-    <img class="featured-image" src="{{ featured.data.image }}" alt="{{ featured.data.imageAlt }}">
-  </a>
-  {% endif %}
-  <a class="button" href="{{ featured.url }}">Read entry</a>
 </article>
 {% else %}
 <p>No entries yet.</p>
@@ -29,27 +28,24 @@ title: Journal
 
 {% set recent = collections.posts.slice(1) %}
 {% if recent.length %}
-<section class="recent" aria-labelledby="recent-heading">
-  <p class="eyebrow">Recent entries</p>
-  <h2 class="section-title" id="recent-heading">From the journal</h2>
-  <ul class="entry-list">
+<section class="recent fs-sheet fs-punched" aria-labelledby="recent-heading">
+  <h2 class="fs-title" id="recent-heading">From the journal</h2>
+  <ul class="fs-log entry-list">
     {%- for post in recent %}
     <li>
-      <a class="thumb" href="{{ post.url }}" tabindex="-1" aria-hidden="true">
-        <img src="{{ post.data.image or '/images/placeholder-thumb.svg' }}" alt="" loading="lazy">
-      </a>
-      <div>
-        <p class="entry-meta-small">
-          {%- if post.data.category %}{{ post.data.category }}<span class="sep">/</span>{% endif -%}
-          <time datetime="{{ post.date | isoDate }}">{{ post.date | shortDate }}</time>
-        </p>
-        <h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
-        {% if post.data.summary %}<p class="entry-summary">{{ post.data.summary }}</p>{% endif %}
+      <time datetime="{{ post.date | isoDate }}">{{ post.date | shortDate }}</time>
+      <div class="entry">
+        <div>
+          <h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
+          {% if post.data.summary %}<p>{{ post.data.summary }}</p>{% endif %}
+          {% if post.data.category %}<p class="fs-label">{{ post.data.category }}</p>{% endif %}
+        </div>
+        {% if post.data.image %}<img src="{{ post.data.image }}" alt="" loading="lazy">{% endif %}
       </div>
     </li>
     {%- endfor %}
   </ul>
-  <button class="button load-more" type="button" hidden>View older entries…</button>
+  <button class="fs-button load-more" type="button" hidden>View older entries…</button>
 </section>
 
 <script>
@@ -75,3 +71,19 @@ title: Journal
   })();
 </script>
 {% endif %}
+
+{%- set inGarden = plants | selectattr("in_garden") %}
+<nav class="pockets" aria-label="More on this site">
+  <a class="fs-pocket" href="/plants/">
+    <span class="fs-pocket-card"><b>Plant Index</b></span>
+    <span class="fs-pocket-front">{{ plants.length }} plants seen around Morongo Valley, {{ inGarden.length }} of them in the garden</span>
+  </a>
+  <a class="fs-pocket" href="/guestbook/">
+    <span class="fs-pocket-card"><b>Guestbook</b></span>
+    <span class="fs-pocket-front">Sign the book and say hello from wherever you are</span>
+  </a>
+  <a class="fs-pocket" href="/about/">
+    <span class="fs-pocket-card"><b>About</b></span>
+    <span class="fs-pocket-front">A native plant and stewardship journal in Palm Wells</span>
+  </a>
+</nav>

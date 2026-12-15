@@ -1,0 +1,20 @@
+{#- One symbol per plant type. Include this once near the top of a page, then:
+      <svg class="fs-symbol" aria-hidden="true"><use href="#fs-shrub"/></svg>
+    The ids match plant_category in plants.json.
+    The fs-bloom shapes make a small, unlabeled bloom wheel (see plants.njk). -#}
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="fs-tree" viewBox="0 0 24 24"><path d="M12 3 21 20H3Z" fill="currentColor"/></symbol>
+  <symbol id="fs-shrub" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor"/></symbol>
+  <symbol id="fs-subshrub" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="3 2.65"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="fs-herb" viewBox="0 0 24 24"><path d="M12 3 21 20H3Z"/></symbol>
+  <symbol id="fs-grass" viewBox="0 0 24 24"><path d="M3 21h18M6 21V10M12 21V3M18 21V10"/></symbol>
+  <symbol id="fs-vine" viewBox="0 0 24 24"><path d="M12 12a2 2 0 0 1 4 0 4 4 0 0 1-8 0 6 6 0 0 1 12 0 8 8 0 0 1-16 0V3"/></symbol>
+  <symbol id="fs-fern" viewBox="0 0 24 24"><path d="M12 3v18M5 11l7-6 7 6M5 16l7-6 7 6M5 21l7-6 7 6"/></symbol>
+  <symbol id="fs-cactus" viewBox="0 0 24 24"><path d="M4 4h16v16H4Z" fill="currentColor"/></symbol>
+  <symbol id="fs-succulent" viewBox="0 0 24 24"><path d="M12 3 21 9.6 17.6 20.5H6.4L3 9.6Z"/></symbol>
+  <symbol id="fs-bloom" viewBox="-72 -72 144 144"><g fill="none" stroke="currentColor" stroke-width="2"><circle r="22"/><circle r="70"/><line y1="-22" y2="-70" transform="rotate(0)"/><line y1="-22" y2="-70" transform="rotate(30)"/><line y1="-22" y2="-70" transform="rotate(60)"/><line y1="-22" y2="-70" transform="rotate(90)"/><line y1="-22" y2="-70" transform="rotate(120)"/><line y1="-22" y2="-70" transform="rotate(150)"/><line y1="-22" y2="-70" transform="rotate(180)"/><line y1="-22" y2="-70" transform="rotate(210)"/><line y1="-22" y2="-70" transform="rotate(240)"/><line y1="-22" y2="-70" transform="rotate(270)"/><line y1="-22" y2="-70" transform="rotate(300)"/><line y1="-22" y2="-70" transform="rotate(330)"/></g></symbol>
+  <symbol id="fs-bloom-Winter" viewBox="-72 -72 144 144"><path fill="currentColor" transform="rotate(-30)" d="M0-22V-70A70 70 0 0 1 70 0H22A22 22 0 0 0 0-22Z"/></symbol>
+  <symbol id="fs-bloom-Spring" viewBox="-72 -72 144 144"><path fill="currentColor" transform="rotate(60)" d="M0-22V-70A70 70 0 0 1 70 0H22A22 22 0 0 0 0-22Z"/></symbol>
+  <symbol id="fs-bloom-Summer" viewBox="-72 -72 144 144"><path fill="currentColor" transform="rotate(150)" d="M0-22V-70A70 70 0 0 1 70 0H22A22 22 0 0 0 0-22Z"/></symbol>
+  <symbol id="fs-bloom-Fall" viewBox="-72 -72 144 144"><path fill="currentColor" transform="rotate(240)" d="M0-22V-70A70 70 0 0 1 70 0H22A22 22 0 0 0 0-22Z"/></symbol>
+</svg>

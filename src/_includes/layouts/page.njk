@@ -1,13 +1,18 @@
 ---
 layout: layouts/base.njk
 ---
-<article class="page">
-  {% include "partials/hero.njk" %}
-
-  <h1>{{ title }}</h1>
-  {% if subtitle %}<p class="dek">{{ subtitle }}</p>{% endif %}
-
-  <div class="prose">
-    {{ content | safe }}
+{#- "paper" in a page's front matter picks its paper, e.g. paper: fs-pink fs-spiral -#}
+<article class="fs-sheet {{ paper or 'fs-punched' }}">
+  <div class="fs-form">
+    <header class="page-title">
+      <h1>{{ title }}</h1>
+      {% if subtitle %}<p class="dek">{{ subtitle }}</p>{% endif %}
+    </header>
+    <div class="page-body">
+      {% include "partials/hero.njk" %}
+      <div class="prose">
+        {{ content | safe }}
+      </div>
+    </div>
   </div>
 </article>

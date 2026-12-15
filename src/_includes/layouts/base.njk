@@ -7,47 +7,48 @@
   <meta name="description" content="{{ summary or site.description }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;700&family=Reenie+Beanie&display=swap">
+  <link rel="stylesheet" href="/css/components.css?v={{ buildTime }}">
   <link rel="stylesheet" href="/css/style.css?v={{ buildTime }}">
 </head>
 <body>
   {% include "partials/dither-filter.njk" %}
-  <div class="frame" id="top">
-    <div class="topbar">
-      <span>{{ site.topbarLeft }}</span>
-      <span>{{ site.topbarRight }}</span>
-    </div>
-
-    <header class="masthead">
-      <a class="site-title" href="/">{{ site.title }}</a>
-      <p class="tagline">{{ site.description }}</p>
+  <div class="site" id="top">
+    <header class="fs-sheet">
+      <div class="fs-form">
+        <div class="masthead">
+          <a class="site-title" href="/">{{ site.title }}</a>
+          <p class="tagline">{{ site.description }}</p>
+        </div>
+        <dl class="fs-fields fs-fields-4">
+          {%- for f in site.facts %}
+          <div class="fs-field"><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>
+          {%- endfor %}
+        </dl>
+        <nav class="site-nav" aria-label="Site">
+          <ul>
+            {%- for item in site.nav %}
+            {%- if page.url == item.url %}
+            <li><span aria-current="page">{{ item.title }}</span></li>
+            {%- else %}
+            <li><a href="{{ item.url }}">{{ item.title }}</a></li>
+            {%- endif %}
+            {%- endfor %}
+          </ul>
+        </nav>
+      </div>
     </header>
 
-    <div class="columns">
-      <nav class="sidebar" aria-label="Site">
-        <h2>On this site</h2>
-        <ul>
-          {%- for item in site.nav %}
-          {%- if page.url == item.url %}
-          <li class="current"><span aria-current="page">{{ item.title }}</span></li>
-          {%- else %}
-          <li><a href="{{ item.url }}">{{ item.title }}</a></li>
-          {%- endif %}
-          {%- endfor %}
-        </ul>
-      </nav>
-
-      <main>
-        {{ content | safe }}
-      </main>
-    </div>
+    <main>
+      {{ content | safe }}
+    </main>
 
     <footer class="site-footer">
       <span>Hosted on <a href="https://neocities.org/">Neocities</a></span>
       <span class="footer-links">
         <a href="/about/">About</a>
-        {%- if site.contactUrl %} <span aria-hidden="true">|</span> <a href="{{ site.contactUrl }}">Contact</a>{% endif %}
-        <span aria-hidden="true">|</span> <a href="#top">Top ↑</a>
+        {%- if site.contactUrl %} <a href="{{ site.contactUrl }}">Contact</a>{% endif %}
+        <a href="#top">Top ↑</a>
       </span>
     </footer>
   </div>
