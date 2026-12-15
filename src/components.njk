@@ -18,6 +18,7 @@ noindex: true
 {%- endmacro %}
 <style>
   .spec { display: grid; border-bottom: var(--fs-rule); }
+  .spec:last-child { border-bottom: 0; }
   .spec > * { min-width: 0; margin: 0; padding: var(--pad); }
   .spec header p { margin: 0.5em 0 0; }
   .spec > pre { overflow: auto; max-height: 420px; font: 13px/1.55 var(--fs-type); border-top: 1px dashed; }
@@ -31,9 +32,11 @@ noindex: true
   .inks p { margin: 0; }
 </style>
 
+<div class="fs-sheet">
+<div class="fs-form">
 <header class="page-head">
   <h1 class="headline">Field sheets</h1>
-  <p>A typed record, made of plain HTML. One typeface, flat color, 1px rules. Nothing pretends to be paper: color says what kind of record you are reading, and position does the work that decoration would.</p>
+  <p>Typed records on flat sheets of color, ruled like a form and built from plain HTML. Color says what kind of record you are reading.</p>
 </header>
 
 {% call demo("Papers", "Flat background colors. On this site each one has a meaning, so pick by what the thing is.") %}
@@ -53,17 +56,28 @@ noindex: true
 </div>
 {% endcall %}
 
-{% call demo("Headline", "The same typeface, larger and lighter. One per page. Everything else stays at one size.") %}
+{% call demo("Headline", "The serif is for titles and names. Everything else is typed.") %}
 <h3 class="headline">Desert willow in full flower</h3>
 {% endcall %}
 
-{% call demo("Links, buttons, marks", "Links go somewhere, buttons do something. A mark is a short label in reverse.") %}
+{% call demo("Links, buttons, marks", "Links go somewhere, buttons do something. A mark is a short label; in red or blue it becomes a stamp.") %}
 <p><a href="/plants/">Plant Index</a></p>
 <p><button type="button">View older entries</button></p>
 <p><mark>Note</mark> <mark class="fs-ink-blue">In the garden</mark> <mark class="fs-ink-red">Invasive</mark></p>
 {% endcall %}
 
-{% call demo("Dot leaders", "Short facts, one line each.") %}
+{% call demo("Sheet and form", "Everything sits on a sheet. Add a form inside it for the double rule.") %}
+<div class="fs-sheet fs-manila">
+  <div class="fs-form">
+    <dl class="fs-fields">
+      <div><dt>Place</dt><dd>Palm Wells, CA</dd></div>
+      <div><dt>Elevation</dt><dd>2,750 ft</dd></div>
+    </dl>
+  </div>
+</div>
+{% endcall %}
+
+{% call demo("Dot leaders", "Short facts in a narrow space, one line each.") %}
 <dl class="fs-leaders">
   <div><dt>Elevation</dt><dd>2,750 ft</dd></div>
   <div><dt>USDA zone</dt><dd>9a</dd></div>
@@ -146,3 +160,5 @@ noindex: true
   {{ emblem("/images/JoshuaTreesLandscape.png", "Lithograph of a valley of Joshua trees") }}
 </div>
 {% endcall %}
+</div>
+</div>

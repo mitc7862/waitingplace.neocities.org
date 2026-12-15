@@ -6,6 +6,8 @@ permalink: /plants/
 {#- One index card per plant in src/_data/plants.json; see data/README.md for the fields.
     The paper color shows native status: manila, grey (non-native) or pink (invasive). -#}
 {%- set inGarden = plants | selectattr("in_garden") -%}
+<div class="fs-sheet">
+<div class="fs-form">
 <header class="page-head">
   <h1 class="headline">{{ title }}</h1>
   <p>{{ plants.length }} plants seen around Morongo Valley, {{ inGarden.length }} of them in the garden.</p>
@@ -52,11 +54,13 @@ permalink: /plants/
     <div><button type="reset">Reset</button></div>
   </form>
   </details>
+</div>
+</div>
 
   <ul class="plant-cards">
     {%- for p in plants | sort(false, false, "scientific_name") %}
     {%- set uses = ((p.cahuilla.use_categories if p.cahuilla else []).concat(p.cahuilla_genus_level.use_categories if p.cahuilla_genus_level else [])) %}
-    <li class="plant-card is-{{ p.native_status }}"
+    <li class="plant-card fs-sheet is-{{ p.native_status }}"
         data-type="{{ p.plant_category | replace(' / ', ' ') }}"
         data-status="{{ p.native_status }}"
         data-seasons="{{ p.calscape.flowering_season | join(' ') if p.calscape else '' }}"
@@ -116,7 +120,7 @@ permalink: /plants/
     </li>
     {%- endfor %}
   </ul>
-  <p class="filter-empty" hidden>No plants match these filters.</p>
+  <p class="filter-empty fs-sheet" hidden>No plants match these filters.</p>
 
 <script>
   // Show only the cards that match every filter.

@@ -1,8 +1,9 @@
 ---
 layout: layouts/base.njk
 ---
-{#- Front matter: "paper" picks the page color; "embed" puts another site in the side column -#}
-<article class="split-page">
+{#- Front matter: "paper" picks the sheet color; "embed" puts another site in the side column -#}
+<article class="fs-sheet {{ paper or 'fs-white' }}">
+  <div class="fs-form">
   <header class="page-head">
     <h1 class="headline">{{ title }}</h1>
     {% if subtitle %}<p>{{ subtitle }}</p>{% endif %}
@@ -17,5 +18,6 @@ layout: layouts/base.njk
     {%- if embed %}
     <div class="side"><iframe class="guestbook-frame" title="{{ title }}" src="{{ embed }}" loading="lazy"></iframe></div>
     {%- endif %}
+  </div>
   </div>
 </article>

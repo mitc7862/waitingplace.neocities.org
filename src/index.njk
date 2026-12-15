@@ -7,7 +7,7 @@ title: Journal
 
 {% set featured = collections.posts[0] %}
 {% if featured %}
-<article class="featured fs-ink-blue cat-{{ featured.data.category | slugify }}">
+<article class="featured fs-sheet fs-ink-blue cat-{{ featured.data.category | slugify }}">
   <div>
     <time datetime="{{ featured.date | isoDate }}">{{ featured.date | isoDate }}</time><br>
     {% if featured.data.category %}<svg class="fs-symbol" aria-hidden="true"><use href="#cat-{{ featured.data.category | slugify }}"/></svg> {{ featured.data.category }}{% endif %}
@@ -22,7 +22,8 @@ title: Journal
 
 {% set recent = collections.posts.slice(1) %}
 {% if recent.length %}
-<section class="recent" aria-label="Older entries">
+<section class="recent fs-sheet" aria-label="Older entries">
+  <div class="fs-form">
   <table class="entries">
     <thead>
       <tr>
@@ -35,9 +36,9 @@ title: Journal
     <tbody class="entry-list">
       {%- for post in recent %}
       {%- set cat = post.data.category | slugify %}
-      <tr class="cat-{{ cat }}">
+      <tr>
         <td class="entry-date"><time datetime="{{ post.date | isoDate }}">{{ post.date | isoDate }}</time></td>
-        <td class="entry-cat"><svg class="fs-symbol" role="img" aria-label="{{ post.data.category }}"><use href="#cat-{{ cat }}"/></svg> <span class="cat-name" aria-hidden="true">{{ post.data.category }}</span></td>
+        <td class="entry-cat cat-{{ cat }}"><svg class="fs-symbol" role="img" aria-label="{{ post.data.category }}"><use href="#cat-{{ cat }}"/></svg> <span class="cat-name" aria-hidden="true">{{ post.data.category }}</span></td>
         <td>
           <div class="entry">
             <a href="{{ post.url }}">{{ post.data.title }}</a>
@@ -49,6 +50,7 @@ title: Journal
       {%- endfor %}
     </tbody>
   </table>
+  </div>
   <button class="load-more" type="button" hidden>View older entries</button>
 </section>
 

@@ -1,12 +1,12 @@
 /* ==========================================================
    Field sheets
    ----------------------------------------------------------
-   One typeface, flat color, 1px rules, plain HTML elements.
+   Typed text on flat sheets of color, ruled like a form.
    See every part, with its code, at /components/
 
    1. Papers, inks, type
    2. Links, buttons, marks
-   3. Facts and tables
+   3. Sheets, forms, facts and tables
    4. Form controls
    5. Symbols, tally, bloom wheel
    6. Photos in one ink, emblem
@@ -25,12 +25,16 @@
   --fs-blue: #2b3fae;
   --fs-red: #a82a1e;
 
+  --fs-desk: #c9ccc6;   /* behind the sheets */
+
   /* What is in use right now. A paper or ink class changes these
      for an element and everything inside it. */
   --fs-paper: var(--fs-white);
   --fs-ink: var(--fs-black);
 
   --fs-type: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --fs-serif: "Libre Baskerville", Georgia, serif;   /* titles */
+  --fs-sans: Helvetica, Arial, sans-serif;           /* report cover only */
   --fs-rule: 1px solid var(--fs-ink);
 }
 
@@ -66,10 +70,24 @@ button:hover { background: var(--fs-ink); color: var(--fs-paper); }
 
 /* <mark> is a label typed in reverse */
 mark { padding: 0 1ch; background: var(--fs-ink); color: var(--fs-paper); }
-mark.fs-ink-blue, mark.fs-ink-red { color: var(--fs-paper); }
+/* In red or blue it is a stamp: outlined, on the paper color */
+mark.fs-ink-blue, mark.fs-ink-red { background: var(--fs-paper); border: 2px solid; font-weight: 700; color: var(--fs-ink); }
 
 
-/* ---------- 3. Facts and tables ---------- */
+/* ---------- 3. Sheets, forms, facts and tables ---------- */
+
+/* A flat piece of color. Add a paper class to change it. */
+.fs-sheet { padding: 14px; background: var(--fs-paper); color: var(--fs-ink); }
+
+/* The printed double rule just inside a sheet's edge */
+.fs-form { border: var(--fs-rule); outline: var(--fs-rule); outline-offset: 2px; }
+
+/* Boxed facts with a small label. Boxes share their lines. */
+.fs-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 0; background: var(--fs-ink); }
+.fs-fields div { padding: 5px 1ch 7px; background: var(--fs-paper); }
+.fs-fields dt { font-size: 12px; }
+.fs-fields dd { margin: 0; }
+@container (min-width: 760px) { .fs-fields-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* Short facts with typed dot leaders. Values should fit on one line. */
 .fs-leaders { margin: 0; }
