@@ -7,20 +7,14 @@ title: Journal
 
 {% set featured = collections.posts[0] %}
 {% if featured %}
-<article class="featured fs-sheet fs-grey fs-ink-blue">
-  <div class="fs-cover">
-    <div>
-      <div class="fs-cover-meta">
-        {% if featured.data.category %}{{ featured.data.category }}<br>{% endif %}
-        <time datetime="{{ featured.date | isoDate }}">{{ featured.date | shortDate }}</time><br>
-        {{ featured.content | readingTime }} min read
-      </div>
-      <h2 class="fs-cover-title"><a href="{{ featured.url }}">{{ featured.data.title }}</a></h2>
-      {% if featured.data.summary %}<p class="featured-summary">{{ featured.data.summary }}</p>{% endif %}
-      <a class="fs-button fs-button-solid" href="{{ featured.url }}">Read entry</a>
-    </div>
-    {{ emblem(featured.data.image, featured.data.imageAlt) }}
+<article class="featured fs-ink-blue cat-{{ featured.data.category | slugify }}">
+  <div>
+    <time datetime="{{ featured.date | isoDate }}">{{ featured.date | isoDate }}</time><br>
+    {% if featured.data.category %}<svg class="fs-symbol" aria-hidden="true"><use href="#cat-{{ featured.data.category | slugify }}"/></svg> {{ featured.data.category }}{% endif %}
+    <h2 class="headline"><a href="{{ featured.url }}">{{ featured.data.title }}</a></h2>
+    {% if featured.data.summary %}<p class="featured-summary">{{ featured.data.summary }}</p>{% endif %}
   </div>
+  {{ emblem(featured.data.image, featured.data.imageAlt) }}
 </article>
 {% else %}
 <p>No entries yet.</p>
@@ -28,62 +22,56 @@ title: Journal
 
 {% set recent = collections.posts.slice(1) %}
 {% if recent.length %}
-<section class="recent fs-sheet fs-punched" aria-labelledby="recent-heading">
-  <h2 class="fs-title" id="recent-heading">From the journal</h2>
-  <ul class="fs-log entry-list">
-    {%- for post in recent %}
-    <li>
-      <time datetime="{{ post.date | isoDate }}">{{ post.date | shortDate }}</time>
-      <div class="entry">
-        <div>
-          <h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
-          {% if post.data.summary %}<p>{{ post.data.summary }}</p>{% endif %}
-          {% if post.data.category %}<p class="fs-label">{{ post.data.category }}</p>{% endif %}
-        </div>
-        {% if post.data.image %}<img src="{{ post.data.image }}" alt="" loading="lazy">{% endif %}
-      </div>
-    </li>
-    {%- endfor %}
-  </ul>
-  <button class="fs-button load-more" type="button" hidden>View older entries…</button>
+<section class="recent" aria-label="Older entries">
+  <table class="entries">
+    <thead>
+      <tr>
+        <th class="entry-date" scope="col">Date</th>
+        <th class="entry-cat" scope="col"><span class="cat-name">Category</span></th>
+        <th scope="col">Entry</th>
+        <th class="entry-photo" scope="col"><span class="visually-hidden">Photo</span></th>
+      </tr>
+    </thead>
+    <tbody class="entry-list">
+      {%- for post in recent %}
+      {%- set cat = post.data.category | slugify %}
+      <tr class="cat-{{ cat }}">
+        <td class="entry-date"><time datetime="{{ post.date | isoDate }}">{{ post.date | isoDate }}</time></td>
+        <td class="entry-cat"><svg class="fs-symbol" role="img" aria-label="{{ post.data.category }}"><use href="#cat-{{ cat }}"/></svg> <span class="cat-name" aria-hidden="true">{{ post.data.category }}</span></td>
+        <td>
+          <div class="entry">
+            <a href="{{ post.url }}">{{ post.data.title }}</a>
+            {% if post.data.summary %}<p>{{ post.data.summary }}</p>{% endif %}
+          </div>
+        </td>
+        <td class="entry-photo">{% if post.data.image %}<span class="fs-duotone"><img src="{{ post.data.image }}" alt="" loading="lazy"></span>{% endif %}</td>
+      </tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+  <button class="load-more" type="button" hidden>View older entries</button>
 </section>
 
 <script>
   // Show 12 entries at a time. Without JavaScript, every entry shows and the button stays hidden.
   (() => {
     const PAGE_SIZE = 12;
-    const items = [...document.querySelectorAll(".entry-list > li")];
+    const items = [...document.querySelectorAll(".entry-list > tr")];
     const button = document.querySelector(".load-more");
     if (!button || items.length <= PAGE_SIZE) return;
 
     let shown = PAGE_SIZE;
-    items.slice(PAGE_SIZE).forEach((li) => (li.hidden = true));
+    items.slice(PAGE_SIZE).forEach((row) => (row.hidden = true));
     button.hidden = false;
 
     button.addEventListener("click", () => {
       const next = items.slice(shown, shown + PAGE_SIZE);
-      next.forEach((li) => (li.hidden = false));
+      next.forEach((row) => (row.hidden = false));
       shown += next.length;
       if (shown >= items.length) button.hidden = true;
       // Move keyboard focus to the first newly shown entry
-      next[0]?.querySelector("h3 a")?.focus();
+      next[0]?.querySelector("a")?.focus();
     });
   })();
 </script>
 {% endif %}
-
-{%- set inGarden = plants | selectattr("in_garden") %}
-<nav class="pockets" aria-label="More on this site">
-  <a class="fs-pocket" href="/plants/">
-    <span class="fs-pocket-card"><b>Plant Index</b></span>
-    <span class="fs-pocket-front">{{ plants.length }} plants seen around Morongo Valley, {{ inGarden.length }} of them in the garden</span>
-  </a>
-  <a class="fs-pocket" href="/guestbook/">
-    <span class="fs-pocket-card"><b>Guestbook</b></span>
-    <span class="fs-pocket-front">Sign the book and say hello from wherever you are</span>
-  </a>
-  <a class="fs-pocket" href="/about/">
-    <span class="fs-pocket-card"><b>About</b></span>
-    <span class="fs-pocket-front">A native plant and stewardship journal in Palm Wells</span>
-  </a>
-</nav>

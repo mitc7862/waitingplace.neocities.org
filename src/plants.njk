@@ -4,18 +4,16 @@ title: Plant Index
 permalink: /plants/
 ---
 {#- One index card per plant in src/_data/plants.json; see data/README.md for the fields.
-    Invasive plants are on pink paper. -#}
+    The paper color shows native status: manila, grey (non-native) or pink (invasive). -#}
 {%- set inGarden = plants | selectattr("in_garden") -%}
-{% include "partials/fs-symbols.njk" %}
-<header class="fs-sheet">
-  <div class="fs-form">
-  <div class="page-title">
-    <h1>{{ title }}</h1>
-    <p class="dek">{{ plants.length }} plants seen around Morongo Valley, {{ inGarden.length }} of them in the garden.</p>
-  </div>
+<header class="page-head">
+  <h1 class="headline">{{ title }}</h1>
+  <p>{{ plants.length }} plants seen around Morongo Valley, {{ inGarden.length }} of them in the garden.</p>
+</header>
 
   {#- Filters need JavaScript; without it the panel stays hidden and every plant shows.
-      The panel starts collapsed; add "open" to <details> to start it expanded.
+      Each plant type is also a tally: one symbol per plant. A plant with two
+      types counts in both, the same way the filter matches it.
       Each group's name matches a data- attribute on the cards. Within a group, any
       ticked option matches; across groups, a plant must match every group in use. #}
   {%- set filterGroups = [
@@ -25,46 +23,49 @@ permalink: /plants/
     { name: "origin", legend: "In the garden", options: ["planted", "inherited", "wild"] },
     { name: "uses", legend: "Cahuilla uses", options: ["food", "drug", "fiber", "dye", "other"] }
   ] %}
-  <details class="filter-panel" hidden>
-  <summary>Filters<span class="filter-active"></span> · <span class="filter-count" aria-live="polite"></span></summary>
+  <details class="filter-panel" open hidden>
+  <summary><b>Filters<span class="filter-active"></span></b> <span class="filter-count" aria-live="polite"></span></summary>
   <form class="plant-filters">
     {%- for g in filterGroups %}
     <fieldset>
       <legend>{{ g.legend }}</legend>
-      {%- for o in g.options %}
-      <label class="fs-check"><input type="checkbox" name="{{ g.name }}" value="{{ o }}">{% if g.name == "type" %}<svg class="fs-symbol" aria-hidden="true"><use href="#fs-{{ o }}"/></svg>{% endif %} {{ o }}</label>
-      {%- endfor %}
+      {%- if g.name == "type" %}
+      <div>
+        {%- for o in g.options %}
+        {%- set matches = plants | ofType(o) %}
+        <div class="type-row">
+          <label class="fs-check"><input type="checkbox" name="type" value="{{ o }}"> {{ o }}</label>
+          <span class="count">{{ matches }}</span>
+          <span class="fs-tally" aria-hidden="true">{% for n in range(matches) %}<svg class="fs-symbol"><use href="#fs-{{ o }}"/></svg>{% endfor %}</span>
+        </div>
+        {%- endfor %}
+      </div>
+      {%- else %}
+      <div class="options">
+        {%- for o in g.options %}
+        <label class="fs-check{% if g.name == 'status' %} is-{{ o }}{% endif %}"><input type="checkbox" name="{{ g.name }}" value="{{ o }}"> {{ o | lower }}</label>
+        {%- endfor %}
+      </div>
+      {%- endif %}
     </fieldset>
     {%- endfor %}
-    <div class="fs-actions">
-      <button class="fs-button" type="reset">Reset</button>
-    </div>
+    <div><button type="reset">Reset</button></div>
   </form>
   </details>
-  </div>
-</header>
 
   <ul class="plant-cards">
     {%- for p in plants | sort(false, false, "scientific_name") %}
     {%- set uses = ((p.cahuilla.use_categories if p.cahuilla else []).concat(p.cahuilla_genus_level.use_categories if p.cahuilla_genus_level else [])) %}
-    <li class="plant-card fs-sheet fs-clipped {{ 'fs-pink' if p.native_status == 'invasive' else 'fs-manila' }}"
+    <li class="plant-card is-{{ p.native_status }}"
         data-type="{{ p.plant_category | replace(' / ', ' ') }}"
         data-status="{{ p.native_status }}"
         data-seasons="{{ p.calscape.flowering_season | join(' ') if p.calscape else '' }}"
         data-origin="{{ p.origin | join(' ') if p.in_garden else '' }}"
         data-uses="{{ uses | join(' ') }}">
-      <div class="plant-name">
-        <svg class="fs-symbol" aria-hidden="true"><use href="#fs-{{ p.plant_category.split(' / ')[0] }}"/></svg>
-        <div>
-          <h2>{{ p.common_name or p.scientific_name }}</h2>
-          <p><i>{{ p.scientific_name }}</i></p>
-        </div>
-      </div>
-
-      <figure class="plant-photo fs-plate">
+      <figure class="plant-photo">
         {%- if p.image %}
-        <div class="fs-plate-frame"><img src="{{ p.image.url }}" alt="{{ p.common_name or p.scientific_name }}" loading="lazy"></div>
-        <button class="photo-info" type="button" popovertarget="credit-{{ loop.index }}" aria-label="Photo credit">i</button>
+        <img src="{{ p.image.url }}" alt="{{ p.common_name or p.scientific_name }}" loading="lazy">
+        <button class="photo-info" type="button" popovertarget="credit-{{ loop.index }}" aria-label="Photo credit">(i)</button>
         <div class="photo-credit" id="credit-{{ loop.index }}" popover>
           <a href="{{ p.image.photo_page }}">{{ p.image.credit }}</a>
           {%- if p.image.source == "inat_default_photo" %}<br>Not taken locally.{% endif %}
@@ -73,14 +74,21 @@ permalink: /plants/
         <div class="plant-photo-empty">No photo yet</div>
         {%- endif %}
         {%- if p.in_garden or p.native_status == "invasive" %}
-        <div class="plant-stamps">
-          {%- if p.native_status == "invasive" %}<span class="fs-stamp">Invasive</span>{% endif %}
-          {%- if p.in_garden %}<span class="fs-stamp fs-stamp-blue">In the garden</span>{% endif %}
+        <div class="plant-marks">
+          {%- if p.native_status == "invasive" %}<mark class="fs-ink-red">Invasive</mark>{% endif %}
+          {%- if p.in_garden %}<mark class="fs-ink-blue">In the garden</mark>{% endif %}
         </div>
         {%- endif %}
       </figure>
 
-      <dl class="plant-facts">
+      <div class="plant-body">
+      <div class="plant-name">
+        <svg class="fs-symbol" aria-hidden="true"><use href="#fs-{{ p.plant_category.split(' / ')[0] }}"/></svg>
+        <h2>{{ p.common_name or p.scientific_name }}</h2>
+        <p><i>{{ p.scientific_name }}</i></p>
+      </div>
+
+      <dl class="fs-tabbed">
         <div><dt>Type</dt><dd>{{ p.plant_category }}, {{ p.duration }}</dd></div>
         <div><dt>Status</dt><dd>{{ p.native_status }}{% if p.calipc_rating %} (Cal-IPC: {{ p.calipc_rating }}){% endif %}</dd></div>
         {%- if p.in_garden and p.origin.length %}<div><dt>Garden</dt><dd>{{ p.origin | join(", ") }}</dd></div>{% endif %}
@@ -96,14 +104,15 @@ permalink: /plants/
         {%- if p.calscape.sun.length %}<div><dt>Sun</dt><dd>{{ p.calscape.sun | join(", ") | lower }}</dd></div>{% endif %}
         {%- if p.calscape.attracts_wildlife.length %}<div><dt>Wildlife</dt><dd>{{ p.calscape.attracts_wildlife | join(", ") | lower }}</dd></div>{% endif %}
         {%- endif %}
-        {%- if p.cahuilla %}<div><dt>Cahuilla uses</dt><dd>{{ p.cahuilla.use_categories | join(", ") }}</dd></div>
-        {%- elif p.cahuilla_genus_level %}<div><dt>Cahuilla uses</dt><dd>{{ p.cahuilla_genus_level.use_categories | join(", ") }} (genus)</dd></div>{% endif %}
+        {%- if p.cahuilla %}<div><dt>Cahuilla</dt><dd>{{ p.cahuilla.use_categories | join(", ") }}</dd></div>
+        {%- elif p.cahuilla_genus_level %}<div><dt>Cahuilla</dt><dd>{{ p.cahuilla_genus_level.use_categories | join(", ") }} (genus)</dd></div>{% endif %}
       </dl>
 
       <p class="plant-links">
         <a href="{{ p.observation_url }}">iNaturalist</a>
         {%- if p.calscape %} <a href="{{ p.calscape.calscape_url }}">Calscape</a>{% endif %}
       </p>
+      </div>
     </li>
     {%- endfor %}
   </ul>
@@ -119,6 +128,8 @@ permalink: /plants/
     const active = panel.querySelector(".filter-active");
     const empty = document.querySelector(".filter-empty");
     panel.hidden = false;
+    // On phones the chart fills the screen, so it starts closed
+    if (matchMedia("(max-width: 700px)").matches) panel.open = false;
 
     const groups = [...new Set([...form.querySelectorAll("input[type=checkbox]")].map((i) => i.name))];
 

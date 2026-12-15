@@ -1,268 +1,206 @@
 /* ==========================================================
    The Place That Waits
    ----------------------------------------------------------
-   Page layout. The papers, forms, stamps and other parts come
-   from components.css, which loads first; see /components/
+   Page layout. Colors, type and parts are in components.css,
+   which loads first.
 
    1. Base
-   2. Header, menu and footer
+   2. Page columns and the site column
    3. Journal (home page)
    4. Posts and pages
-   5. Post and page text (.prose)
-   6. Plant Index
-   7. Small screens
+   5. Plant Index
    ========================================================== */
 
 
 /* ---------- 1. Base ---------- */
 
-:root {
-  --desk: #c9ccc6;   /* the surface the papers lie on */
-  --serif: "Libre Baskerville", Georgia, "Times New Roman", serif;
-  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
-}
-
 * { box-sizing: border-box; }
-
-html { background: var(--desk); }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
+  --pad: 24px;
   margin: 0;
-  padding: 28px 20px 40px;
-  color: var(--fs-black);
-  font: 14px/1.55 var(--mono);
+  background: var(--fs-paper);
+  color: var(--fs-ink);
+  font: 15px/1.55 var(--fs-type);
 }
+@media (max-width: 600px) { body { --pad: 16px; } }
 
-a { color: inherit; text-underline-offset: 3px; }
+h1, h2, h3 { margin: 0; font: inherit; font-weight: 700; }
+p { margin: 0 0 1.55em; }
+img { display: block; max-width: 100%; height: auto; }
+code { font-family: inherit; }
+figure { margin: 0; }
+figcaption { margin-top: 8px; font-size: 13px; }
 
-:focus-visible { outline: 2px solid var(--fs-blue); outline-offset: 2px; }
+/* Big type is the same typeface, only larger */
+.headline { font-weight: 400; font-size: clamp(30px, 3.6vw, 60px); line-height: 1.12; letter-spacing: -0.035em; text-wrap: balance; overflow-wrap: break-word; }
 
 [hidden] { display: none !important; }
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
-img { display: block; max-width: 100%; height: auto; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Lo-fi dither, for photos with imageDither: true in their front matter.
    The filter itself is in _includes/partials/dither-filter.njk. */
 img.dither { filter: url(#dither); }
 
 
-/* ---------- 2. Header, menu and footer ---------- */
+/* ---------- 2. Page columns and the site column ---------- */
 
-.site { max-width: 940px; margin: 0 auto; }
-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin: 24px 0; }
+.site-column { padding: var(--pad); border-bottom: var(--fs-rule); }
+.site-column > * + * { margin-top: 1.55em; }
 
-.masthead { padding: 22px 16px 24px; text-align: center; }
-.site-title { font: 700 40px/1.15 var(--serif); text-decoration: none; }
-.masthead .tagline { margin: 12px 0 0; }
+/* Each word of the title starts where the last one stopped, like a
+   carriage moving across. --at is the column to start on. */
+.site-title { display: block; width: max-content; font-size: 25px; line-height: 1.2; text-decoration: none; }
+.site-title, .site-title:visited { color: var(--fs-ink); }
+.site-title:hover { background: none; color: var(--fs-blue); }
+.site-title span { display: block; margin-left: calc(var(--at) * 1ch); }
 
-/* Menu: a row of boxes on the form; the current page is inked in */
-.site-nav ul {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1px;
-  margin: 0;
-  padding: 1px 0 0;
-  list-style: none;
-  background: var(--fs-line);
+.site-nav ul { display: flex; flex-wrap: wrap; gap: 4px 2ch; margin: 0; padding: 0; list-style: none; }
+.site-nav [aria-current] { font-weight: 700; }
+.site-column small { display: block; font-size: 13px; }
+
+main { container-type: inline-size; min-width: 0; overflow-x: clip; }
+
+@media (min-width: 900px) {
+  .site { display: grid; grid-template-columns: 318px minmax(0, 1fr); min-height: 100vh; }
+  .site-column { border: 0; border-right: var(--fs-rule); }
+  .site-column-inner { position: sticky; top: var(--pad); }
+  .site-nav ul { display: block; }
+  .site-nav li::before { content: "- " / ""; }
+  .site-nav li.current::before { content: "> " / ""; font-weight: 700; }
 }
-.site-nav :is(a, span) {
-  display: block;
-  padding: 10px 8px;
-  background: var(--fs-paper);
-  text-align: center;
-  font-weight: 700;
-}
-.site-nav a { text-decoration: none; }
-.site-nav a:hover { text-decoration: underline; }
-.site-nav a:focus-visible { outline-offset: -4px; }
-.site-nav span { background: var(--fs-ink); color: var(--fs-paper); }
-
-.site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; font-size: 13px; }
-.footer-links { display: flex; gap: 18px; }
+.site-column-inner > * + * { margin-top: 1.55em; }
 
 
 /* ---------- 3. Journal (home page) ---------- */
 
-/* Newest post, as a report cover */
-.featured .fs-cover { display: flex; flex-wrap: wrap; align-items: center; gap: 32px 40px; }
-.featured .fs-cover > * { flex: 1 1 300px; min-width: 0; }
-.featured .fs-cover-meta { margin-bottom: 28px; }
-.featured .fs-cover-title { font-size: 46px; line-height: 1.05; letter-spacing: -0.02em; }
-.featured .fs-cover-title a { text-decoration: none; }
-.featured .fs-cover-title a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
-.featured-summary { max-width: 28em; margin: 14px 0 22px !important; font: 17px/1.5 Helvetica, Arial, sans-serif; }
-.featured .fs-emblem { max-width: 420px; }
-.featured .fs-duotone img { aspect-ratio: 3 / 2; object-fit: cover; }
+.featured { display: grid; gap: 32px; padding: var(--pad); border-bottom: var(--fs-rule); }
+.featured .headline { margin: 1em 0 0.5em; }
+.featured .headline a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.14em; }
+.featured .headline a:hover { color: var(--fs-paper); }
+.featured-summary { max-width: 48ch; }
+@container (min-width: 760px) {
+  .featured { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; }
+  .featured .fs-emblem { justify-self: center; max-width: clamp(460px, 26vw, 640px); }
+}
 
-/* Older posts, on the log strip */
-.recent .fs-title { margin-bottom: 16px; }
-.entry-list h3 { margin: 0 0 4px; font: 700 18px/1.35 var(--serif); }
-.entry { display: flex; justify-content: space-between; gap: 20px; }
-.entry p { margin: 0; }
-.entry img { width: 120px; aspect-ratio: 20 / 13; object-fit: cover; }
-.load-more { margin-top: 18px; }
-
-/* Library cards leading to the other pages */
-.pockets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.pockets .fs-pocket { max-width: none; }
+/* A real table, edge to edge. Each row takes its category's paper. */
+.entries { width: 100%; border-collapse: collapse; }
+.entries :is(th, td) { padding: 12px 2ch; border-bottom: var(--fs-rule); text-align: left; vertical-align: top; font-weight: 400; }
+.entries :is(th, td):first-child { padding-left: var(--pad); }
+.entries td + td, .entries th + th { border-left: var(--fs-rule); }
+.entries thead th { padding-block: 6px; }
+.entries .entry-date { width: 1%; white-space: nowrap; }
+.entries .entry-cat { width: 1%; white-space: nowrap; }
+.entries .entry-photo { width: 160px; padding: 0; }
+.entry-photo img { height: 92px; object-fit: cover; }
+.entry { display: grid; gap: 2px 4ch; }
+.entry p { max-width: 56ch; margin: 0; }
+@container (min-width: 1000px) { .entry { grid-template-columns: 1fr 1fr; } }
+@container (max-width: 760px) {
+  .entries :is(.entry-photo, .cat-name) { display: none; }
+  .entries :is(th, td) { padding-inline: 1.2ch; }
+}
+.load-more { margin: var(--pad); }
 
 
 /* ---------- 4. Posts and pages ---------- */
 
-.page-title { padding: 28px 16px 24px; border-bottom: 1px solid var(--fs-line); text-align: center; }
-.page-title h1 { margin: 0; font: 700 32px/1.25 var(--serif); text-wrap: balance; }
-.page-title .dek { max-width: 36em; margin: 10px auto 0; text-wrap: balance; }
-.page-title + .fs-fields { border-top: 0; }
-.fs-form > .fs-fields + .page-body { border-top: 1px solid var(--fs-line); }
-.page-body { padding: 28px 24px 32px; }
+.page-head { padding: var(--pad) var(--pad) calc(var(--pad) * 1.5); border-bottom: var(--fs-rule); }
+.page-head p { max-width: 64ch; margin: 1em 0 0; }
 
-/* Photos are never cropped, and tall ones stay shorter than the window */
-.hero { margin-bottom: 28px; }
-.hero .fs-plate-frame { width: fit-content; margin: 0 auto; }
-.hero .fs-plate-frame img { width: auto; max-height: 70vh; aspect-ratio: auto; }
-.hero figcaption { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 20px; }
+.side { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--pad); padding: var(--pad); border-bottom: var(--fs-rule); }
+.prose { padding: var(--pad); font-size: 16px; line-height: 1.65; counter-reset: fig 1; }
 
-.back-link { justify-self: start; }
-
-
-/* ---------- 5. Post and page text (.prose) ---------- */
-
-.prose { max-width: 620px; margin: 0 auto; font: 17px/1.7 var(--serif); counter-reset: fig 1; }
-.prose :is(p, ul, ol) { margin: 0 0 1em; }
-.prose h2 { margin: 1.6em 0 0.4em; font: 700 24px/1.3 var(--serif); }
-.prose h3 { margin: 1.4em 0 0.3em; font: 700 19px/1.35 var(--serif); }
-.prose a { color: var(--fs-blue); }
-.prose a:visited { color: var(--fs-red); }
-
-/* Markdown "> quote" becomes a page from the field notebook */
-.prose blockquote {
-  margin: 1.8em 0;
-  padding: 16px 20px 18px 36px;
-  background: var(--fs-pink);
-  -webkit-mask: radial-gradient(circle at 10px 11px, transparent 5px, #000 5.5px) 0 0 / 100% 22px;
-  mask: radial-gradient(circle at 10px 11px, transparent 5px, #000 5.5px) 0 0 / 100% 22px;
+/* Short pages still fill the window, so the column rules reach the bottom */
+@media (min-width: 900px) {
+  .split-page { display: grid; grid-template: auto 1fr / minmax(0, 1fr); min-height: 100vh; }
 }
-.prose blockquote::before { content: "From the field notebook"; font: 12px/1.5 var(--mono); }
-.prose blockquote p { margin: 4px 0 0; font-size: 19px; font-style: italic; }
+
+/* Text keeps a readable width; the photo and facts take the rest */
+@container (min-width: 900px) {
+  .split { display: grid; grid-template-columns: calc(64ch + var(--pad) * 2) minmax(0, 1fr); }
+  .split .prose { grid-area: 1 / 1; }
+  .split .side { grid-area: 1 / 2; border: 0; border-left: var(--fs-rule); }
+}
+.side img { max-height: 78vh; }
+.side figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 3ch; }
+
+.prose > * { max-width: 64ch; }
+.prose :is(p, ul, ol) { margin: 0 0 1.65em; }
+.prose :is(ul, ol) { padding-left: 4ch; }
+.prose ul { list-style: "-   "; }
+.prose h2 { margin: 2.2em 0 0.8em; }
+.prose h3 { margin: 1.65em 0 0; font-weight: 400; text-decoration: underline; text-underline-offset: 4px; }
+.prose > :first-child { margin-top: 0; }
+
+/* Markdown "> quote": indented, the way a typist would set it off */
+.prose blockquote { margin: 1.65em 0; padding-left: 8ch; }
+.prose blockquote::before { content: "From the field notebook:"; }
+.prose blockquote p { margin: 0; font-style: italic; }
+@media (max-width: 600px) { .prose blockquote { padding-left: 4ch; } }
 
 /* {% figure %} photos inside a post, numbered 02, 03 … (the top photo is 01) */
-.figure-numbered { margin: 1.8em 0; counter-increment: fig; }
-.figure-numbered img { max-height: 80vh; margin: 0 auto; padding: 6px; border: 1px solid var(--fs-line); }
-.figure-numbered figcaption { margin-top: 6px; font: 12px/1.5 var(--mono); }
+.figure-numbered { margin: 1.65em 0; counter-increment: fig; }
+.figure-numbered img { max-height: 80vh; }
 .figure-numbered figcaption::before { content: counter(fig, decimal-leading-zero) "  "; white-space: pre; font-weight: 700; }
 
-.prose pre { overflow-x: auto; padding: 12px 14px; border: 1px solid var(--fs-line); font: 13px/1.5 var(--mono); }
-.prose code { font-family: var(--mono); font-size: 0.9em; }
+.prose pre { overflow-x: auto; padding: 1em 0; border-block: 1px dashed; font: 14px/1.5 var(--fs-type); }
 
-/* About: post categories, and the handwritten sign-off */
-.categories { margin: 2em 0; }
-.categories h2 { margin: 0 0 10px; font-size: 19px; }
-.categories .fs-field { padding: 10px 12px 12px; font: 14px/1.5 var(--mono); }
-.categories .fs-field dt { margin-bottom: 2px; font: 700 14px/1.5 var(--mono); color: inherit; }
-.prose .sign-off { margin: 0; font-size: 34px; }
+/* About: categories, shown on the papers they use in the journal */
+.categories { margin: 2.2em 0; }
+.categories dl { margin: 0.8em 0 0; border: var(--fs-rule); border-bottom: 0; }
+.categories dl div { padding: 12px 2ch; border-bottom: var(--fs-rule); }
+.categories dt { display: flex; align-items: center; gap: 1ch; font-weight: 700; }
+.categories dd { margin: 0; padding-left: calc(20px + 1ch); }
 
 /* The guestbook's own look is set in its custom CSS on guestbooks.meadow.cafe.
    The frame can't grow to fit its messages, so it scrolls inside. */
-.guestbook-frame { display: block; width: 100%; height: 1000px; margin-top: 1.6em; border: 0; }
+.guestbook-frame { display: block; width: 100%; height: 1000px; border: 0; }
 
 
-/* ---------- 6. Plant Index ---------- */
+/* ---------- 5. Plant Index ---------- */
 
-/* Collapsible filters; the summary line shows how many plants match */
-.filter-panel summary { padding: 12px; cursor: pointer; font-weight: 700; }
-.filter-panel .filter-count { font-weight: 400; }
-.filter-panel[open] summary { border-bottom: 1px solid var(--fs-line); }
-.plant-filters { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 24px; padding: 16px 12px; }
-.plant-filters fieldset { margin: 0; padding: 0; border: 0; }
-.plant-filters legend { padding: 0 0 4px; font-size: 12px; }
-.plant-filters .fs-symbol { width: 18px; height: 18px; }
-.plant-filters .fs-actions { flex-basis: 100%; }
-.filter-empty { margin: 0; }
-
-.plant-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 20px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.filter-panel { border-bottom: var(--fs-rule); }
+.filter-panel summary { padding: 10px var(--pad); cursor: pointer; }
+.filter-panel summary b { font-weight: 700; }
+.plant-filters { display: grid; gap: 14px; padding: 6px var(--pad) var(--pad); }
+.plant-filters fieldset { display: grid; grid-template-columns: 16ch minmax(0, 1fr); }
+.plant-filters legend { float: left; }
+.plant-filters .options { display: flex; flex-wrap: wrap; gap: 0 3ch; }
+.plant-filters .options > [class*="is-"] { padding-right: 1ch; outline: var(--fs-rule); }
+.plant-filters .options:has([class*="is-"]) { gap: 8px 2ch; }
+/* Plant types double as a chart: one symbol for every plant */
+.type-row { display: grid; grid-template-columns: 16ch 4ch minmax(0, 1fr); align-items: start; }
+.type-row .count { text-align: right; padding-right: 1ch; }
+.type-row .fs-tally { padding: 5px 0 5px 1ch; }
+@container (max-width: 700px) {
+  .plant-filters fieldset { grid-template-columns: minmax(0, 1fr); }
+  .plant-filters legend { font-weight: 700; }
 }
-.plant-card { padding: 16px; font-size: 13px; }
-.plant-name { display: flex; gap: 10px; min-height: 62px; margin: 0 24px 10px 0; }
-.plant-name h2 { margin: 0; font: 700 17px/1.3 var(--serif); }
-.plant-name p { margin: 0; }
-.plant-name .fs-symbol { margin-top: 1px; }
+.filter-empty { margin: 0; padding: var(--pad); }
 
-.plant-photo { position: relative; margin: 0 0 12px; }
-.plant-photo-empty { display: grid; place-items: center; aspect-ratio: 4 / 3; border: 1px dashed var(--fs-line); }
-.plant-stamps { position: absolute; left: -4px; bottom: 12px; display: grid; justify-items: start; gap: 4px; }
-.plant-stamps .fs-stamp { background: var(--fs-paper); font-size: 13px; }
+/* One grid of ruled cells, edge to edge. Paper color shows native status. */
+.plant-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(258px, 1fr)); margin: 0 -1px 0 0; padding: 0; list-style: none; overflow: hidden; }
+.plant-card { display: flex; flex-direction: column; border: solid var(--fs-ink); border-width: 0 1px 1px 0; font-size: 13px; line-height: 1.5; }
+.plant-photo { position: relative; border-bottom: var(--fs-rule); }
+.plant-photo img, .plant-photo-empty { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.plant-photo-empty { display: grid; place-items: center; }
+.plant-body { display: flex; flex-direction: column; flex: 1; gap: 12px; padding: 12px; }
+.plant-name { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 1ch; }
+.plant-name h2 { font-size: 16px; line-height: 1.3; }
+.plant-name p { grid-column: 2; margin: 0; }
+.plant-marks { position: absolute; left: 0; bottom: 0; display: flex; }
+.plant-blooms { display: flex; justify-content: space-between; gap: 1ch; }
+.plant-blooms .fs-wheel { width: 60px; flex: none; }
+.plant-links { display: flex; gap: 2ch; margin: auto 0 0; }
 
-/* "i" button on the photo; opens the photo credit */
-.photo-info {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  border: 1px solid var(--fs-ink);
-  border-radius: 50%;
-  background: var(--fs-paper);
-  font: italic 700 13px/20px var(--serif);
-  color: var(--fs-ink);
-  cursor: pointer;
-}
+/* (i) on the photo opens its credit */
+.photo-info { position: absolute; top: 0; right: 0; padding: 2px 1ch; background: var(--fs-paper); border-width: 0 0 1px 1px; }
 /* Browsers without anchor positioning show the credit centered on the screen */
-.photo-credit {
-  max-width: 230px;
-  padding: 8px 10px;
-  background: var(--fs-white);
-  border: 1px solid var(--fs-black);
-  font: 12px/1.5 var(--mono);
-  color: var(--fs-black);
-}
+.photo-credit { max-width: 30ch; padding: 8px 1ch; background: var(--fs-white); border: 1px solid var(--fs-black); font-size: 13px; color: var(--fs-black); }
 @supports (position-area: bottom) {
-  .photo-credit { margin: 4px 0 0; position-area: bottom span-left; position-try-fallbacks: flip-block; }
-}
-
-.plant-facts { margin: 0 0 12px; border-top: 1px solid var(--fs-line); }
-.plant-facts > div {
-  display: grid;
-  grid-template-columns: 74px minmax(0, 1fr);
-  gap: 10px;
-  padding: 4px 0;
-  border-bottom: 1px dotted var(--fs-line);
-}
-.plant-facts dt { font-size: 11px; line-height: 20px; }
-.plant-facts dd { margin: 0; }
-.plant-facts .plant-blooms { display: flex; justify-content: space-between; gap: 8px; }
-.plant-blooms .fs-wheel { width: 54px; margin: 0; flex: none; }
-.plant-links { display: flex; gap: 16px; }
-
-
-/* ---------- 7. Small screens ---------- */
-
-@media (max-width: 680px) {
-  body { padding: 12px 10px 28px; }
-  main { gap: 16px; margin: 16px 0; }
-  .site .fs-sheet:not(.plant-card, .fs-spiral) { padding-inline: 12px; }
-  .site-title { font-size: 30px; }
-  .site-nav ul { grid-template-columns: 1fr 1fr; }
-  .featured .fs-cover { padding: 12px 8px; }
-  .featured .fs-cover-title { font-size: 34px; }
-  .pockets { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .page-title h1 { font-size: 26px; }
-  .page-body { padding: 20px 14px 24px; }
-  .entry img { width: 72px; align-self: start; }
-  .plant-filters { justify-content: start; }
+  .photo-credit { margin: 0; position-area: bottom span-left; position-try-fallbacks: flip-block; }
 }

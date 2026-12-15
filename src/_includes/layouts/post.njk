@@ -1,24 +1,26 @@
 ---
 layout: layouts/base.njk
 ---
-<a class="back-link" href="/">← Back to journal</a>
-<article class="fs-sheet fs-punched">
-  <div class="fs-form">
-    <header class="page-title">
-      <h1>{{ title }}</h1>
-      {% if summary %}<p class="dek">{{ summary }}</p>{% endif %}
-    </header>
-    <dl class="fs-fields fs-fields-4">
-      <div class="fs-field"><dt>Date</dt><dd><time datetime="{{ page.date | isoDate }}">{{ page.date | shortDate }}</time></dd></div>
-      <div class="fs-field"><dt>Category</dt><dd>{{ category or "Journal" }}</dd></div>
-      <div class="fs-field"><dt>Written by</dt><dd>{{ author or site.author }}</dd></div>
-      <div class="fs-field"><dt>Reading time</dt><dd>{{ content | readingTime }} min</dd></div>
-    </dl>
-    <div class="page-body">
+<article class="split-page">
+  <header class="page-head">
+    <h1 class="headline">{{ title }}</h1>
+    {% if summary %}<p>{{ summary }}</p>{% endif %}
+  </header>
+  <div class="split">
+    <div class="side">
+      <dl class="fs-leaders">
+        <div><dt>Date</dt><dd><time datetime="{{ page.date | isoDate }}">{{ page.date | isoDate }}</time></dd></div>
+        {%- if category %}
+        <div><dt>Category</dt><dd><svg class="fs-symbol" aria-hidden="true"><use href="#cat-{{ category | slugify }}"/></svg> {{ category }}</dd></div>
+        {%- endif %}
+        <div><dt>Written by</dt><dd>{{ author or site.author }}</dd></div>
+        <div><dt>Reading time</dt><dd>{{ content | readingTime }} min</dd></div>
+      </dl>
       {% include "partials/hero.njk" %}
-      <div class="prose">
-        {{ content | safe }}
-      </div>
+    </div>
+    <div class="prose">
+      {{ content | safe }}
+      <p><a href="/">&lt;- Back to journal</a></p>
     </div>
   </div>
 </article>

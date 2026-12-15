@@ -3,54 +3,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- if noindex %}
+  <meta name="robots" content="noindex">
+  {%- endif %}
   <title>{% if title and page.url != "/" %}{{ title }} · {% endif %}{{ site.title }}</title>
   <meta name="description" content="{{ summary or site.description }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;700&family=Reenie+Beanie&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400&display=swap">
   <link rel="stylesheet" href="/css/components.css?v={{ buildTime }}">
   <link rel="stylesheet" href="/css/style.css?v={{ buildTime }}">
 </head>
-<body>
+{#- The whole page takes a paper color: "paper" from the front matter, or the post's category #}
+<body class="{{ paper or ('cat-' + (category | slugify) if category else 'fs-white') }}">
   {% include "partials/dither-filter.njk" %}
+  {% include "partials/fs-symbols.njk" %}
   <div class="site" id="top">
-    <header class="fs-sheet">
-      <div class="fs-form">
-        <div class="masthead">
-          <a class="site-title" href="/">{{ site.title }}</a>
-          <p class="tagline">{{ site.description }}</p>
-        </div>
-        <dl class="fs-fields fs-fields-4">
-          {%- for f in site.facts %}
-          <div class="fs-field"><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>
-          {%- endfor %}
-        </dl>
+    <header class="site-column">
+      <div class="site-column-inner">
+        <a class="site-title" href="/" aria-label="{{ site.title }}">
+          {%- for w in site.title | carriage %}<span style="--at: {{ w.at }}">{{ w.word }}</span>{% endfor -%}
+        </a>
+        <p>{{ site.description }}</p>
         <nav class="site-nav" aria-label="Site">
           <ul>
             {%- for item in site.nav %}
             {%- if page.url == item.url %}
-            <li><span aria-current="page">{{ item.title }}</span></li>
+            <li class="current"><span aria-current="page">{{ item.title }}</span></li>
             {%- else %}
             <li><a href="{{ item.url }}">{{ item.title }}</a></li>
             {%- endif %}
             {%- endfor %}
           </ul>
         </nav>
+        <dl class="fs-leaders">
+          {%- for f in site.facts %}
+          <div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>
+          {%- endfor %}
+        </dl>
+        <small>Hosted on <a href="https://neocities.org/">Neocities</a>
+        {%- if site.contactUrl %}<br><a href="{{ site.contactUrl }}">Contact</a>{% endif %}</small>
       </div>
     </header>
 
     <main>
       {{ content | safe }}
     </main>
-
-    <footer class="site-footer">
-      <span>Hosted on <a href="https://neocities.org/">Neocities</a></span>
-      <span class="footer-links">
-        <a href="/about/">About</a>
-        {%- if site.contactUrl %} <a href="{{ site.contactUrl }}">Contact</a>{% endif %}
-        <a href="#top">Top ↑</a>
-      </span>
-    </footer>
   </div>
 </body>
 </html>

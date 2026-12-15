@@ -45,6 +45,22 @@ export default function (eleventyConfig) {
     return `${min}${fmt(h.max)} ${ft ? "ft" : "in"}`;
   });
 
+  // How many plants are of a type ("tree / shrub" counts as both)
+  eleventyConfig.addFilter("ofType", (plants, type) =>
+    plants.filter((p) => p.plant_category.split(" / ").includes(type)).length
+  );
+
+  // "The Place That Waits" → each word with the column it starts on, so every
+  // word begins where the last one stopped (the site title in base.njk)
+  eleventyConfig.addFilter("carriage", (text) => {
+    let at = 0;
+    return text.split(" ").map((word) => {
+      const start = at;
+      at += word.length;
+      return { word, at: start };
+    });
+  });
+
   // Changes on every build, so browsers fetch the new stylesheet after a deploy
   // instead of reusing an old cached copy (see the CSS link in base.njk).
   eleventyConfig.addGlobalData("buildTime", () => Date.now());

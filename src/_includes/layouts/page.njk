@@ -1,18 +1,21 @@
 ---
 layout: layouts/base.njk
 ---
-{#- "paper" in a page's front matter picks its paper, e.g. paper: fs-pink fs-spiral -#}
-<article class="fs-sheet {{ paper or 'fs-punched' }}">
-  <div class="fs-form">
-    <header class="page-title">
-      <h1>{{ title }}</h1>
-      {% if subtitle %}<p class="dek">{{ subtitle }}</p>{% endif %}
-    </header>
-    <div class="page-body">
-      {% include "partials/hero.njk" %}
-      <div class="prose">
-        {{ content | safe }}
-      </div>
+{#- Front matter: "paper" picks the page color; "embed" puts another site in the side column -#}
+<article class="split-page">
+  <header class="page-head">
+    <h1 class="headline">{{ title }}</h1>
+    {% if subtitle %}<p>{{ subtitle }}</p>{% endif %}
+  </header>
+  <div class="split">
+    {%- if image %}
+    <div class="side">{% include "partials/hero.njk" %}</div>
+    {%- endif %}
+    <div class="prose">
+      {{ content | safe }}
     </div>
+    {%- if embed %}
+    <div class="side"><iframe class="guestbook-frame" title="{{ title }}" src="{{ embed }}" loading="lazy"></iframe></div>
+    {%- endif %}
   </div>
 </article>

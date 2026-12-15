@@ -30,7 +30,7 @@ In a post:
 | `src/_includes/layouts/` | Page templates |
 | `src/_includes/partials/` | Pieces shared by the templates (top photo, dither filter) |
 | `src/css/style.css` | Page layout, in numbered sections (contents list at the top); uses the parts in `components.css` |
-| `src/css/components.css` | Field sheet components (paper forms, ledgers, stamps); see them with HTML to copy at `/components/` |
+| `src/css/components.css` | Colors, type and parts (facts, tables, marks, symbols, charts); see them with their code at `/components/` |
 | `src/components.njk` | The `/components/` showcase page (not in the menu) |
 | `src/images/` | Photos (copied as-is) |
 | `.github/workflows/deploy.yml` | Build and deploy to Neocities |

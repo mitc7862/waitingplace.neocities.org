@@ -2,8 +2,8 @@
     image, imageAlt, imageCaption, imageLocation, and imageDither: true
     for the lo-fi dither effect. #}
 {%- if image %}
-<figure class="fs-plate hero">
-  <div class="fs-plate-frame"><img src="{{ image }}" alt="{{ imageAlt }}"{% if imageDither %} class="dither"{% endif %}></div>
+<figure>
+  <img src="{{ image }}" alt="{{ imageAlt }}"{% if imageDither %} class="dither"{% endif %}>
   <figcaption>
     <span>{{ imageCaption }}</span>
     <span>{{ imageLocation or site.place }}</span>
