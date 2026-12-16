@@ -92,7 +92,7 @@ permalink: /plants/
         <img src="{{ p.image.url }}" alt="{{ p.common_name or p.scientific_name }}" loading="lazy">
         <button class="photo-info" type="button" popovertarget="credit-{{ loop.index }}" aria-label="Photo credit">(i)</button>
         <div class="photo-credit" id="credit-{{ loop.index }}" popover>
-          <a href="{{ p.image.photo_page }}">{{ p.image.credit }}</a>
+          <a href="{{ p.image.photo_page }}" target="_blank" rel="noopener">{{ p.image.credit }}</a>
           {%- if p.image.source == "inat_default_photo" %}<br>Not taken locally.{% endif %}
         </div>
         {%- else %}
@@ -134,8 +134,8 @@ permalink: /plants/
       </dl>
 
       <p class="plant-links">
-        <a href="{{ p.observation_url }}">iNaturalist</a>
-        {%- if p.calscape %} <a href="{{ p.calscape.calscape_url }}">Calscape</a>{% endif %}
+        <a href="{{ p.observation_url }}" target="_blank" rel="noopener">iNaturalist</a>
+        {%- if p.calscape %} <a href="{{ p.calscape.calscape_url }}" target="_blank" rel="noopener">Calscape</a>{% endif %}
       </p>
       </div>
     </li>
