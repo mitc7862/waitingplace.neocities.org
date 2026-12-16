@@ -262,7 +262,8 @@ button:disabled { border-style: dashed; cursor: not-allowed; }
 .plant-views p { margin: 0; }
 .view-switch { display: flex; gap: 16px; }
 .view-switch a::before { content: "- " / ""; display: inline-block; white-space: pre; color: var(--fs-ink); }
-.view-switch a:visited { color: var(--fs-blue); }
+.view-switch a:visited:not(:hover, [aria-current]) { color: var(--fs-blue); }
+.view-switch a:not([aria-current]):hover::before { color: inherit; }
 .view-switch [aria-current] { font-weight: 700; text-decoration: none; }
 .view-switch [aria-current], .view-switch [aria-current]:visited { background: none; color: var(--fs-ink); }
 .view-switch [aria-current]::before { content: "> " / ""; }
