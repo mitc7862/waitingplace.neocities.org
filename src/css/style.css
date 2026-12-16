@@ -272,7 +272,7 @@ button:disabled { border-style: dashed; cursor: not-allowed; }
 .plant-diagram .fs-form {
   --fine: color-mix(in srgb, var(--fs-blue) 7%, transparent);
   --strong: color-mix(in srgb, var(--fs-blue) 13%, transparent);
-  padding: var(--pad);
+  padding: calc(var(--pad) * 2 - 8px);   /* 40px, or 24 on phones */
   overflow: hidden;
   background:
     linear-gradient(var(--strong) 1px, transparent 1px) -1px -1px / 60px 60px,
