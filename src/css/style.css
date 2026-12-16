@@ -268,7 +268,7 @@ button:disabled { border-style: dashed; cursor: not-allowed; }
 .view-switch [aria-current]::before { content: "> " / ""; }
 
 /* Diagram: circles drawn and moved by js/plant-diagram.js */
-.plant-diagram { margin: 3px; padding: var(--pad); }   /* the margin makes room for the outer rule */
+.plant-diagram .fs-form { padding: var(--pad); }
 .plant-diagram svg { display: block; width: 100%; min-height: 120px; }
 .plant-dot { background: none; color: var(--fs-ink); stroke: currentColor; stroke-width: 1; }
 .plant-dot circle { fill: var(--fs-paper); }

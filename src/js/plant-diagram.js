@@ -44,7 +44,7 @@
   let svg, sim, nodes, width = 0, height = 0;
 
   function build() {
-    svg = make("svg", { role: "img", "aria-label": "Plants as packed circles. The list view has the same plants as text." }, box);
+    svg = make("svg", { role: "img", "aria-label": "Plants as packed circles. The list view has the same plants as text." }, box.firstElementChild);
     nodes = [...list.children].map((card) => {
       const g = make("g", { class: `plant-dot is-${card.dataset.status}` }, svg);
       const node = { card, g, r: 0, full: draw(g, card.dataset.symbol, +card.dataset.height), on: false };
