@@ -19,6 +19,11 @@ common_names = {r["scientific_name"]: r["common_name"]
 CATS = ["drug", "dye", "fiber", "food", "other"]
 
 
+def title_case(name):
+    """Capitalize each word; after a hyphen stays as is (Narrow-leaved Bedstraw)."""
+    return " ".join(w[:1].upper() + w[1:] for w in name.split(" "))
+
+
 def species_of(name):
     p = name.split()
     return " ".join(p[:3]) if len(p) > 2 and p[1] == "×" else " ".join(p[:2])
@@ -114,7 +119,7 @@ for p in inat:
     t, gd = traits[n], garden.get(n, {})
     category, category_source = plant_category(n, t, calscape.get(n))
     plants.append({
-        "scientific_name": n, "common_name": common_names.get(n, p["common_name"]),
+        "scientific_name": n, "common_name": title_case(common_names.get(n, p["common_name"])),
         **({"inat_common_name": p["common_name"]} if n in common_names else {}),
         "plant_category": category,
         "duration": t["duration"],

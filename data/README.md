@@ -43,6 +43,8 @@ When you identify a new plant, edit its row and run `sh data/build.sh`.
 
 Common names come from iNaturalist. To use a different one, add a row with `scientific_name`, `common_name` and a `note` saying why, then run `sh data/build.sh`. The iNaturalist name is kept in `plants.json` as `inat_common_name`.
 
+iNaturalist mixes its capitals, so the build puts every name in title case. Only the first part of a hyphenated word is capitalized (Narrow-leaved Bedstraw, Tree-of-heaven).
+
 ### Plants not in the iNaturalist export: `extra_species.json`
 
 For a plant you have that isn't in the Morongo Valley observations (e.g. a landscape tree):
