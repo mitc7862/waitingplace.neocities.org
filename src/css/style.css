@@ -277,6 +277,12 @@ button:disabled { border-style: dashed; cursor: not-allowed; }
 .plant-diagram .plant-dot { cursor: pointer; }
 .plant-dot.is-open { color: var(--fs-blue); stroke-width: 1.5; }
 
+/* Boundary around the garden's plants, with the same stamp their cards have */
+.garden-line { fill: none; stroke: var(--fs-blue); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.garden-label { pointer-events: none; }
+.garden-label rect { fill: var(--fs-blue); }
+.garden-label text { font: 13px var(--fs-type); fill: var(--fs-white); text-anchor: middle; dominant-baseline: central; }
+
 .diagram-key { display: grid; gap: 10px; padding: var(--pad); border-top: var(--fs-rule); }
 .diagram-key > div { --fs-tab: 16ch; align-items: center; }
 /* Makes room to watch the circles react while the filters are open */

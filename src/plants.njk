@@ -80,6 +80,7 @@ permalink: /plants/
     {%- set uses = ((p.cahuilla.use_categories if p.cahuilla else []).concat(p.cahuilla_genus_level.use_categories if p.cahuilla_genus_level else [])) %}
     <li class="plant-card fs-sheet is-{{ p.native_status }}"
         data-type="{{ p.plant_category | replace(' / ', ' ') }}"
+        {% if p.in_garden %}data-garden{% endif %}
         data-symbol="{{ p.plant_category.split(' / ')[0] }}"
         data-height="{{ p.calscape.height_in.max if p.calscape and p.calscape.height_in else '' }}"
         data-status="{{ p.native_status }}"

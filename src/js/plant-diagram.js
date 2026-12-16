@@ -1,11 +1,14 @@
 // The Plant Index as a diagram: one circle per plant, packed by a physics
 // simulation (d3-force). It reads the plant cards on the page, so it always
-// shows the same plants as the list and follows the same filters.
+// shows the same plants as the list and follows the same filters. Plants in the
+// garden are packed first, inside a labeled boundary; the rest settle around it.
 (() => {
   const GAP = 4;       // px between the rings of a circle
   const INNER = 20;    // radius of the innermost ring, which holds the symbol
   const SYMBOL = 20;   // symbol size
   const SPACE = 2.5;   // px of clear space around each circle, so 5 between two
+  const MARGIN = 16;   // px between the garden's plants and its boundary
+  const LABEL = { text: "In the garden", width: 118, height: 24 };
   const SVG = "http://www.w3.org/2000/svg";
 
   // Rings for a height in feet: 1 ring up to 1 ft, and each ring after that
@@ -40,20 +43,28 @@
     svg.setAttribute("width", r * 2);
   }
 
-  // Positions are measured from the center of the box
-  let svg, sim, nodes, width = 0, height = 0;
+  // Positions are measured from the center of the box. The drawing is at full
+  // size unless the garden is wider than the box, as on phones; then it shrinks
+  // to fit. "room" is the width the circles have, and "view" moves toward it.
+  let svg, sim, nodes, width = 0, height = 0, room = 0, view = 0;
+  const garden = { r: 0, y: 0, toR: 0, toY: 0 };   // the boundary circle
 
   function build() {
     svg = make("svg", { role: "img", "aria-label": "Plants as packed circles. The list view has the same plants as text." }, box.firstElementChild);
+    garden.line = make("circle", { class: "garden-line" }, svg);
     nodes = [...list.children].map((card) => {
       const g = make("g", { class: `plant-dot is-${card.dataset.status}` }, svg);
-      const node = { card, g, r: 0, full: draw(g, card.dataset.symbol, +card.dataset.height), on: false };
+      const node = { card, g, garden: "garden" in card.dataset, r: 0, full: draw(g, card.dataset.symbol, +card.dataset.height), on: false };
       g.plant = node;
       return node;
     });
 
+    garden.label = make("g", { class: "garden-label" }, svg);
+    make("rect", { x: -LABEL.width / 2, y: -LABEL.height / 2, width: LABEL.width, height: LABEL.height }, garden.label);
+    make("text", {}, garden.label).textContent = LABEL.text;
+
     // Start in loose rows, in list order
-    width = svg.getBoundingClientRect().width;
+    width = view = svg.getBoundingClientRect().width;
     let x = 0, y = 0, row = 0;
     for (const n of nodes) {
       const d = n.full * 2 + 6;
@@ -89,26 +100,25 @@
 
   // Give each circle a spot: the free place nearest the center, not too far from
   // where it is now. The largest choose first, so they end up in the middle and
-  // the small ones fill in around them.
-  function pack() {
-    const placed = [];
+  // the small ones fill in around them. "placed" is what they have to avoid.
+  function place(group, placed, half) {
     const fromCenter = (n) => Math.hypot(n.x, n.y);
-    for (const n of nodes.filter((n) => n.on).sort((a, b) => b.full - a.full || fromCenter(a) - fromCenter(b))) {
+    for (const n of group.sort((a, b) => b.full - a.full || fromCenter(a) - fromCenter(b))) {
       const r = n.full + SPACE;
       let best = Infinity;
       const consider = (x, y) => {
         const cost = Math.hypot(x, y) + Math.hypot(x - n.x, y - n.y) * 0.1;
         if (cost < best) { best = cost; n.toX = x; n.toY = y; }
       };
-      const side = width / 2 - r;
+      const side = half - r;
       for (let x = -side; x <= side; x += 4) {
         // Heights already taken at this x, from the top down
         const taken = [];
         for (const p of placed) {
           const reach = r + p.full + SPACE, dx = Math.abs(x - p.toX);
           if (dx < reach) {
-            const half = Math.sqrt(reach * reach - dx * dx);
-            taken.push([p.toY - half, p.toY + half]);
+            const h = Math.sqrt(reach * reach - dx * dx);
+            taken.push([p.toY - h, p.toY + h]);
           }
         }
         // The nearest free heights below and above the middle
@@ -122,20 +132,62 @@
       }
       placed.push(n);
     }
-    // Center the group from top to bottom
-    const middle = (Math.min(...placed.map((n) => n.toY - n.full)) + Math.max(...placed.map((n) => n.toY + n.full))) / 2;
-    for (const n of placed) n.toY -= middle;
+  }
+
+  // The smallest circle around a group: step toward whatever sticks out furthest
+  function enclose(group) {
+    let x = 0, y = 0;
+    const reach = (n) => Math.hypot(n.toX - x, n.toY - y) + n.full;
+    const furthest = () => group.reduce((a, b) => (reach(b) > reach(a) ? b : a));
+    for (let step = 0.2; step > 0.0005; step *= 0.97) {
+      const n = furthest();
+      x += (n.toX - x) * step;
+      y += (n.toY - y) * step;
+    }
+    return { x, y, r: reach(furthest()) };
+  }
+
+  function pack() {
+    const on = nodes.filter((n) => n.on), inside = on.filter((n) => n.garden);
+    const around = [];
+    garden.toR = 0;
+    room = width;
+    if (inside.length) {
+      place(inside, [], 400);
+      const c = enclose(inside);
+      for (const n of inside) { n.toX -= c.x; n.toY -= c.y; }
+      // When the drawing shrinks, the label takes up more of it, so leave more margin
+      const shrink = Math.max(1, (c.r + MARGIN) * 2 / width);
+      garden.toR = Math.max(c.r + MARGIN * shrink, LABEL.width * 0.6);
+      room = Math.max(width, garden.toR * 2 + 4);
+      // The rest keep clear of the boundary and its label
+      around.push({ toX: 0, toY: 0, full: garden.toR + SPACE });
+      const scale = room / width;
+      for (const i of [-2, -1, 0, 1, 2]) {
+        around.push({ toX: i * LABEL.width * 0.22 * scale, toY: -garden.toR, full: LABEL.height * 0.6 * scale });
+      }
+    }
+    place(on.filter((n) => !n.garden), around, room / 2);
+
+    // Center it all from top to bottom
+    const all = [...on, ...(inside.length ? [{ toY: 0, full: garden.toR }] : [])];
+    const middle = all.length && (Math.min(...all.map((n) => n.toY - n.full)) + Math.max(...all.map((n) => n.toY + n.full))) / 2;
+    for (const n of on) n.toY -= middle;
+    garden.toY = -middle;
   }
 
   // Circles grow and shrink toward their size, and stay inside the box
   function settle() {
     let gone = false;
+    view += (room - view) * 0.1;
+    garden.r += (garden.toR - garden.r) * 0.1;
+    garden.y += (garden.toY - garden.y) * 0.1;
     for (const n of sim.nodes()) {
       const goal = n.on ? n.full : 0;
       n.r += (goal - n.r) * 0.14;
       if (Math.abs(goal - n.r) < 0.3) n.r = goal;
       if (!n.on && !n.r) gone = true;
-      const side = width / 2 - n.r - 1;
+      const side = view / 2 - n.r - 1;
       if (Math.abs(n.x) > side) { n.x = Math.sign(n.x) * side; n.vx = 0; }
     }
     if (gone) {
@@ -150,11 +202,21 @@
       n.g.setAttribute("transform", `translate(${n.x.toFixed(2)} ${n.y.toFixed(2)}) scale(${(n.r / n.full).toFixed(3)})`);
       reach = Math.max(reach, Math.abs(n.y) + n.r);
     }
+    const scale = width / view;
+    const shown = garden.r > 1;
+    garden.line.setAttribute("r", shown ? garden.r : 0);
+    garden.line.setAttribute("cy", garden.y);
+    // The label keeps its size when the drawing shrinks
+    garden.label.setAttribute("transform", `translate(0 ${garden.y - garden.r}) scale(${1 / scale})`);
+    garden.label.style.opacity = garden.toR ? 1 : Math.min(1, garden.r / 60);
+    garden.label.style.display = shown ? "" : "none";
+    if (shown) reach = Math.max(reach, garden.y + garden.r, garden.r - garden.y + LABEL.height / 2 / scale);
+
     // The box grows at once to hold every circle, and shrinks gently
     const need = reach * 2 + 2;
     height = need > height || still.matches ? need : height + (need - height) * 0.1;
-    svg.setAttribute("height", height);
-    svg.setAttribute("viewBox", `${-width / 2} ${-height / 2} ${width} ${height}`);
+    svg.setAttribute("height", height * scale);
+    svg.setAttribute("viewBox", `${-view / 2} ${-height / 2} ${view} ${height}`);
   }
   function step() { settle(); paint(); }
 
@@ -176,7 +238,7 @@
     const before = new Set(sim.nodes());
     for (const n of nodes) {
       n.on = !n.card.hidden;
-      if (n.on && !before.has(n)) { n.vx = n.vy = 0; svg.append(n.g); }
+      if (n.on && !before.has(n)) { n.vx = n.vy = 0; garden.label.before(n.g); }
     }
     sim.nodes(nodes.filter((n) => n.on || before.has(n)));
     settle();
@@ -203,12 +265,12 @@
     popup.replaceChildren(card);
     popup.hidden = false;
     popup.scrollTop = 0;
-    place(node.g.getBoundingClientRect());
+    position(node.g.getBoundingClientRect());
   }
 
   // Beside the circle if there is room, otherwise above or below it.
   // It touches the circle, so the pointer can move onto the card.
-  function place(c) {
+  function position(c) {
     const M = 8, vw = document.documentElement.clientWidth, vh = innerHeight;
     const clamp = (v, max) => Math.max(M, Math.min(v, max));
     popup.style.maxHeight = `${vh - M * 2}px`;
