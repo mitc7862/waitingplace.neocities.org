@@ -8,6 +8,7 @@
   const SYMBOL = 20;   // symbol size
   const SPACE = 2.5;   // px of clear space around each circle, so 5 between two
   const MARGIN = 16;   // px between the garden's plants and its boundary
+  const STRETCH = 4;   // a small group spreads out to at most this many times its height
   const LABEL = { text: "In the garden", width: 118, height: 24 };
   const SVG = "http://www.w3.org/2000/svg";
 
@@ -100,14 +101,15 @@
 
   // Give each circle a spot: the free place nearest the center, not too far from
   // where it is now. The largest choose first, so they end up in the middle and
-  // the small ones fill in around them. "placed" is what they have to avoid.
-  function place(group, placed, half) {
-    const fromCenter = (n) => Math.hypot(n.x, n.y);
+  // the small ones fill in around them. "placed" is what they have to avoid, and
+  // "distance" decides what counts as near the center, which shapes the group.
+  function place(group, placed, half, distance) {
+    const fromCenter = (n) => distance(n.x, n.y, n.full);
     for (const n of group.sort((a, b) => b.full - a.full || fromCenter(a) - fromCenter(b))) {
       const r = n.full + SPACE;
       let best = Infinity;
       const consider = (x, y) => {
-        const cost = Math.hypot(x, y) + Math.hypot(x - n.x, y - n.y) * 0.1;
+        const cost = distance(x, y, r) + Math.hypot(x - n.x, y - n.y) * 0.1;
         if (cost < best) { best = cost; n.toX = x; n.toY = y; }
       };
       const side = half - r;
@@ -134,6 +136,17 @@
     }
   }
 
+  const round = (x, y) => Math.hypot(x, y);
+
+  // Distance for a group that fills the box: a rectangle with soft corners, as
+  // wide as the box and as tall as the circles need
+  function boxShape(group) {
+    const area = group.reduce((sum, n) => sum + Math.PI * (n.full + SPACE) ** 2, Math.PI * garden.toR ** 2) / 0.8;
+    const w = Math.min(room, Math.sqrt(area * STRETCH));
+    const h = Math.max(area / w, garden.toR * 2);
+    return (x, y, r) => (((Math.abs(x) + r) / w) ** 6 + ((Math.abs(y) + r) / h) ** 6) ** (1 / 6) * Math.sqrt(w * h);
+  }
+
   // The smallest circle around a group: step toward whatever sticks out furthest
   function enclose(group) {
     let x = 0, y = 0;
@@ -153,7 +166,7 @@
     garden.toR = 0;
     room = width;
     if (inside.length) {
-      place(inside, [], 400);
+      place(inside, [], 400, round);
       const c = enclose(inside);
       for (const n of inside) { n.toX -= c.x; n.toY -= c.y; }
       // When the drawing shrinks, the label takes up more of it, so leave more margin
@@ -167,7 +180,8 @@
         around.push({ toX: i * LABEL.width * 0.22 * scale, toY: -garden.toR, full: LABEL.height * 0.6 * scale });
       }
     }
-    place(on.filter((n) => !n.garden), around, room / 2);
+    const rest = on.filter((n) => !n.garden);
+    place(rest, around, room / 2, boxShape(rest));
 
     // Center it all from top to bottom
     const all = [...on, ...(inside.length ? [{ toY: 0, full: garden.toR }] : [])];
