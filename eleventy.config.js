@@ -8,6 +8,9 @@ export default function (eleventyConfig) {
     eleventyConfig.addPassthroughCopy({ [`node_modules/${name}/dist/${name}.min.js`]: `js/${name}.min.js` });
   }
 
+  // The /components/ showcase is only for local preview (npm start), not published
+  if (process.env.ELEVENTY_RUN_MODE === "build") eleventyConfig.ignores.add("src/components.njk");
+
   // Smart punctuation in Markdown: "quotes" → “curly quotes”, it's → it’s,
   // -- → en dash, --- → em dash, ... → ellipsis
   eleventyConfig.amendLibrary("md", (md) => md.set({ typographer: true }));
