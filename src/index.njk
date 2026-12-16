@@ -2,6 +2,7 @@
 layout: layouts/base.njk
 title: Journal
 ---
+{%- from "partials/category-shapes.njk" import categoryShapes -%}
 <h1 class="visually-hidden">Journal</h1>
 
 {% set featured = collections.posts[0] %}
@@ -10,7 +11,7 @@ title: Journal
   <div class="featured-text">
     <div>
     <time datetime="{{ featured.date | isoDate }}">{{ featured.date | isoDate }}</time>
-    {% if featured.data.category %}<div class="fs-category"><svg class="fs-symbol" aria-hidden="true"><use href="#cat-{{ featured.data.category | slugify }}"/></svg> {{ featured.data.category }}</div>{% endif %}
+    {% if featured.data.category %}<div class="fs-category"><svg class="fs-symbol" viewBox="0 0 24 24" aria-hidden="true">{{ categoryShapes(featured.data.category | slugify) }}</svg> {{ featured.data.category }}</div>{% endif %}
     </div>
     <h2 class="headline"><a href="{{ featured.url }}">{{ featured.data.title }}</a></h2>
     {% if featured.data.summary %}<p class="featured-summary">{{ featured.data.summary }}</p>{% endif %}
@@ -38,7 +39,7 @@ title: Journal
       {%- set cat = post.data.category | slugify %}
       <tr>
         <td class="entry-date"><time datetime="{{ post.date | isoDate }}">{{ post.date | isoDate }}</time></td>
-        <td class="entry-cat cat-{{ cat }}"><svg class="fs-symbol" role="img"><title>{{ post.data.category }}</title><use href="#cat-{{ cat }}"/></svg></td>
+        <td class="entry-cat cat-{{ cat }}"><svg class="fs-symbol" viewBox="0 0 24 24" role="img"><title>{{ post.data.category }}</title>{{ categoryShapes(cat) }}</svg></td>
         <td>
           <div class="entry">
             <a href="{{ post.url }}">{{ post.data.title }}</a>

@@ -1,0 +1,17 @@
+{#- The drawings inside the category symbols, on a 24 by 24 grid.
+      {% from "partials/category-shapes.njk" import categoryShapes %}
+      <svg class="fs-symbol" viewBox="0 0 24 24">{{ categoryShapes("the-flora") }}</svg>
+    fs-symbols.njk uses them for the still symbols. Drawn straight into a page like
+    this, the parts with a "move-" class can also animate (see components.css). -#}
+{%- macro categoryShapes(cat) -%}
+{%- if cat == "the-flora" -%}
+<g class="move-burst"><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M12 9V2M12 22v-7M9 12H2M22 12h-7M9.9 9.9 5 5M19 19l-4.9-4.9M14.1 9.9 19 5M5 19l4.9-4.9"/></g>
+{%- elif cat == "water-and-earth" -%}
+{#- The waves are one wave longer than what shows, so they can slide along -#}
+<svg x="2" width="20" height="24" viewBox="2 0 20 24"><path class="move-wave" d="M-8 7q2.5-4 5 0t5 0 5 0 5 0 5 0 5 0"/><path class="move-wave move-slower" d="M-8 13q2.5-4 5 0t5 0 5 0 5 0 5 0 5 0"/></svg><path d="M2 19h20"/>
+{%- elif cat == "seasonal-logs" -%}
+<circle cx="12" cy="12" r="9.5"/><path d="M12 2.5v19M2.5 12h19"/><path class="move-quarter" d="M12 2.5V12h9.5A9.5 9.5 0 0 0 12 2.5Z" fill="currentColor"/>
+{%- elif cat == "the-commons" -%}
+<circle cx="12" cy="6" r="3.5"/><circle cx="6" cy="17" r="3.5"/><circle cx="18" cy="17" r="3.5"/><circle class="move-dot" cx="18" cy="17" r="3.5" fill="currentColor"/>
+{%- endif -%}
+{%- endmacro -%}

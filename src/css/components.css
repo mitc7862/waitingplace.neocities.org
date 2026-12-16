@@ -159,6 +159,25 @@ legend { padding: 0; }
   vertical-align: -4px;
 }
 
+/* Category symbols move while you point at their entry. The shapes are in
+   _includes/partials/category-shapes.njk. */
+.move-burst, .move-quarter { transform-origin: 12px 12px; }
+:is(.entries tbody tr, .featured):is(:hover, :focus-within) {
+  .move-burst { animation: symbol-turn 6s linear infinite; }
+  .move-wave { animation: symbol-wave 1.6s linear infinite; }
+  .move-slower { animation-duration: 2.6s; }
+  .move-quarter { animation: symbol-turn 2s steps(4, start) infinite; }
+  .move-dot { animation: symbol-dot 1.5s step-end infinite; }
+}
+@keyframes symbol-turn { to { transform: rotate(1turn); } }
+@keyframes symbol-wave { to { transform: translateX(10px); } }
+@keyframes symbol-dot {
+  0% { transform: translate(-12px, 0); }
+  33.3% { transform: translate(-6px, -11px); }
+  66.6%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { [class*="move-"] { animation: none !important; } }
+
 /* A category's name beside its symbol */
 .fs-category { display: flex; align-items: center; gap: 1ch; font-size: 16px; line-height: 1.65; font-style: italic; }
 
