@@ -175,9 +175,35 @@ main { display: grid; grid-template-columns: minmax(0, 1fr); align-content: star
 .categories dl div { padding: 12px 2ch; border-bottom: var(--fs-rule); }
 .categories dd { margin: 0; font-size: 15px; line-height: 1.55; padding-left: calc(20px + 1ch); }
 
-/* The guestbook's own look is set in its custom CSS on guestbooks.meadow.cafe.
-   The frame can't grow to fit its messages, so it scrolls inside. */
-.guestbook-frame { display: block; width: 100%; height: 1000px; border: 0; }
+/* Guestbook: form and messages below the intro, side by side when there is room.
+   The message markup comes from the guestbook's script. */
+.split:has(+ .guestbook) .prose > :last-child { margin-bottom: 0; }
+.guestbook { display: grid; gap: 32px var(--pad); padding: 0 var(--pad) var(--pad); }
+.guestbook > * { min-width: 0; }
+@container (min-width: 760px) { .guestbook { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; } }
+.guestbook form { display: grid; gap: 20px; align-content: start; justify-items: start; }
+.guestbook form > label { width: 100%; }
+.guestbook form > div:empty { display: none; }
+.guestbook ::placeholder { color: inherit; opacity: 0.6; }
+.guestbook small { display: block; font-size: 13px; }
+.guestbook form small { margin-top: -14px; }
+.guestbook h2 { margin-bottom: 12px; font: 700 20px/1.35 var(--fs-sans); }
+#guestbooks___error-message { color: var(--fs-red); }
+button:disabled { border-style: dashed; cursor: not-allowed; }
+
+/* One white sheet, ruled between messages */
+#guestbooks___guestbook-messages-container { margin-bottom: 12px; background: var(--fs-white); border: var(--fs-rule); overflow-wrap: anywhere; }
+#guestbooks___guestbook-messages-container:empty { display: none; }
+#guestbooks___guestbook-messages-container > * { margin: 0; padding: 12px 2ch; }
+#guestbooks___guestbook-messages-container > * + * { border-top: var(--fs-rule); }
+.guestbook-message p { margin: 0; }
+.guestbook-message small { display: inline; }
+.guestbook-message blockquote { margin: 4px 0 0; font-size: 16px; line-height: 1.65; white-space: pre-line; }
+/* My replies: indented under the message, in italics */
+#guestbooks___guestbook-messages-container > .guestbook-message-reply { padding-left: 6ch; border-top: 1px dotted; }
+.guestbook-message-reply blockquote { font-style: italic; }
+#guestbooks___message-loading > * { margin: 0 0 12px; }
+#guestbooks___message-loading > :empty { display: none; }
 
 
 /* ---------- 5. Plant Index ---------- */

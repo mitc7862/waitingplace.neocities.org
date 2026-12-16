@@ -28,7 +28,7 @@ In a post:
 | `data/` | Plant data sources and scripts; rebuild with `sh data/build.sh` (not published to Neocities) |
 | `src/_data/site.json` | Site title, tagline, author, place facts in the header, menu (add new pages above About, which stays last), contact link |
 | `src/_includes/layouts/` | Page templates |
-| `src/_includes/partials/` | Pieces shared by the templates (top photo, dither filter) |
+| `src/_includes/partials/` | Pieces shared by the templates (top photo, guestbook, dither filter) |
 | `src/css/style.css` | Page layout, in numbered sections (contents list at the top); uses the parts in `components.css` |
 | `src/css/components.css` | Colors, type and parts (facts, tables, marks, symbols, charts); see them with their code at `/components/` |
 | `src/components.njk` | The `/components/` showcase page (not in the menu) |

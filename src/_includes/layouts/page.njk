@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 ---
-{#- Front matter: "paper" picks the sheet color; "embed" puts another site in the side column -#}
+{#- Front matter: "paper" picks the sheet color; "guestbook" adds the guestbook with that number below the text -#}
 <article class="fs-sheet {{ paper or 'fs-white' }}">
   <div class="fs-form">
   <header class="page-head">
@@ -15,9 +15,9 @@ layout: layouts/base.njk
     <div class="prose">
       {{ content | safe }}
     </div>
-    {%- if embed %}
-    <div class="side"><iframe class="guestbook-frame" title="{{ title }}" src="{{ embed }}" loading="lazy"></iframe></div>
-    {%- endif %}
   </div>
+  {%- if guestbook %}
+  {% include "partials/guestbook.njk" %}
+  {%- endif %}
   </div>
 </article>

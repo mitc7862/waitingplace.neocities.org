@@ -1,0 +1,24 @@
+{#- Guestbook form and messages, from guestbooks.meadow.cafe. Their script loads
+    the messages and sends the form; it looks for these ids and field names, so
+    keep them. Set the guestbook's number with "guestbook" in the front matter. -#}
+{%- set host = "https://guestbooks.meadow.cafe" -%}
+<div class="guestbook">
+  <form id="guestbooks___guestbook-form" action="{{ host }}/guestbook/{{ guestbook }}/submit" method="post">
+    <label>Name <input class="fs-blank" type="text" name="name" autocomplete="name" required></label>
+    <label>Website (optional) <input class="fs-blank" type="url" name="website" placeholder="https://"></label>
+    <label>Email (optional) <input class="fs-blank" type="email" name="email" maxlength="254" autocomplete="email" aria-describedby="email-help"></label>
+    <small id="email-help">Only I can see your email address.</small>
+    <label>Message <textarea class="fs-blank" name="text" required></textarea></label>
+    <div id="guestbooks___challenge-answer-container"></div>
+    <div id="guestbooks___pow-status"></div>
+    <button type="submit">Sign the guestbook</button>
+    <div id="guestbooks___error-message" role="alert"></div>
+  </form>
+  <section aria-labelledby="guestbooks___guestbook-messages-header">
+    <h2 id="guestbooks___guestbook-messages-header">Messages</h2>
+    <div id="guestbooks___guestbook-messages-container"></div>
+    <noscript><p><a href="{{ host }}/guestbook/{{ guestbook }}">Read the messages</a></p></noscript>
+    <small>Lovingly made with <a href="{{ host }}/">Guestbooks</a></small>
+  </section>
+</div>
+<script defer src="{{ host }}/resources/js/embed_script/{{ guestbook }}/script.js"></script>
