@@ -165,7 +165,6 @@ legend { padding: 0; }
 :is(.entries tbody tr, .featured):is(:hover, :focus-within) {
   .move-burst { animation: symbol-turn 6s linear infinite; }
   .move-wave { animation: symbol-wave 1.6s linear infinite; }
-  .move-slower { animation-duration: 2.6s; }
   .move-quarter { animation: symbol-turn 2s steps(4, start) infinite; }
   .move-dot { animation: symbol-dot 1.5s step-end infinite; }
 }
