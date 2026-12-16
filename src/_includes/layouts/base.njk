@@ -21,7 +21,11 @@
     <header class="site-column fs-sheet">
       <div class="fs-form">
         <a class="site-title" href="/" aria-label="{{ site.title }}">
-          <span>{% for word in site.title.split(" ") %}<span style="--line: {{ loop.index0 }}">{{ word }}</span>{% endfor %}</span>
+          {%- set words = site.title.split(" ") %}
+          {%- set at = 0 %}
+          <span style="--gaps: {{ words.length - 1 }}; --letters: {{ words | join | length }}">
+            {%- for word in words %}<span style="--line: {{ loop.index0 }}; --at: {{ at }}; --length: {{ word.length }}">{{ word }}</span>{% set at = at + word.length %}{% endfor -%}
+          </span>
         </a>
         <p>{{ site.description }}</p>
         <nav class="site-nav" aria-label="Site">

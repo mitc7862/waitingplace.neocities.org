@@ -52,12 +52,22 @@ img.dither { filter: url(#dither); }
 .site-column .fs-form > .fs-fields { padding: 0; font-size: 13px; }
 .site-column .fs-fields dd { white-space: nowrap; }
 
-/* The title steps down and across, one word to a line. --line counts from 0. */
+/* The title steps down and across, one word to a line, and slides to the center
+   on hover. Letters are all 1ch wide, so each word's place can be worked out:
+   --at is the number of letters before it, --line counts from 0. */
 .site-title { display: block; font-weight: 700; text-decoration: none; }
 .site-title, .site-title:visited { color: var(--fs-ink); }
 .site-title:hover { background: none; color: var(--fs-blue); }
-.site-title > span { display: flex; justify-content: space-between; max-width: 260px; }
-.site-title span span { margin-top: calc(var(--line) * 1lh); }
+.site-title > span { display: block; max-width: 260px; }
+.site-title span span {
+  display: block;
+  width: max-content;
+  position: relative;
+  left: calc(var(--at) * 1ch + var(--line) * (100% - var(--letters) * 1ch) / var(--gaps));
+  transition: left 0.5s ease-in-out;
+}
+.site-title:is(:hover, :focus-visible) span span { left: calc(50% - var(--length) * 0.5ch); }
+@media (prefers-reduced-motion: reduce) { .site-title span span { transition: none; } }
 
 .site-nav ul { display: flex; flex-wrap: wrap; gap: 4px 2ch; margin: 0; padding: 0; list-style: none; }
 .site-nav [aria-current] { font-weight: 700; }
