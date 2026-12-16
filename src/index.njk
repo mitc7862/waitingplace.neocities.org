@@ -2,19 +2,21 @@
 layout: layouts/base.njk
 title: Journal
 ---
-{%- from "partials/fs-emblem.njk" import emblem -%}
 <h1 class="visually-hidden">Journal</h1>
 
 {% set featured = collections.posts[0] %}
 {% if featured %}
 <article class="featured fs-sheet fs-ink-blue cat-{{ featured.data.category | slugify }}">
-  <div>
-    <time datetime="{{ featured.date | isoDate }}">{{ featured.date | isoDate }}</time><br>
-    {% if featured.data.category %}<svg class="fs-symbol" aria-hidden="true"><use href="#cat-{{ featured.data.category | slugify }}"/></svg> {{ featured.data.category }}{% endif %}
+  <div class="featured-text">
+    <div>
+    <time datetime="{{ featured.date | isoDate }}">{{ featured.date | isoDate }}</time>
+    {% if featured.data.category %}<div class="fs-category"><svg class="fs-symbol" aria-hidden="true"><use href="#cat-{{ featured.data.category | slugify }}"/></svg> {{ featured.data.category }}</div>{% endif %}
+    </div>
     <h2 class="headline"><a href="{{ featured.url }}">{{ featured.data.title }}</a></h2>
     {% if featured.data.summary %}<p class="featured-summary">{{ featured.data.summary }}</p>{% endif %}
+    <a class="fs-button" href="{{ featured.url }}">Read entry<span class="visually-hidden">: {{ featured.data.title }}</span></a>
   </div>
-  {{ emblem(featured.data.image, featured.data.imageAlt) }}
+  {% if featured.data.image %}<span class="featured-photo fs-duotone fs-cut"><img src="{{ featured.data.image }}" alt="{{ featured.data.imageAlt }}"></span>{% endif %}
 </article>
 {% else %}
 <p>No entries yet.</p>
@@ -28,9 +30,7 @@ title: Journal
     <thead>
       <tr>
         <th class="entry-date" scope="col">Date</th>
-        <th class="entry-cat" scope="col"><span class="cat-name">Category</span></th>
-        <th scope="col">Entry</th>
-        <th class="entry-photo" scope="col"><span class="visually-hidden">Photo</span></th>
+        <th scope="col" colspan="3">Entry</th>
       </tr>
     </thead>
     <tbody class="entry-list">
@@ -38,7 +38,7 @@ title: Journal
       {%- set cat = post.data.category | slugify %}
       <tr>
         <td class="entry-date"><time datetime="{{ post.date | isoDate }}">{{ post.date | isoDate }}</time></td>
-        <td class="entry-cat cat-{{ cat }}"><svg class="fs-symbol" role="img" aria-label="{{ post.data.category }}"><use href="#cat-{{ cat }}"/></svg> <span class="cat-name" aria-hidden="true">{{ post.data.category }}</span></td>
+        <td class="entry-cat cat-{{ cat }}"><svg class="fs-symbol" role="img"><title>{{ post.data.category }}</title><use href="#cat-{{ cat }}"/></svg></td>
         <td>
           <div class="entry">
             <a href="{{ post.url }}">{{ post.data.title }}</a>

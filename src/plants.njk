@@ -25,8 +25,8 @@ permalink: /plants/
     { name: "origin", legend: "In the garden", options: ["planted", "inherited", "wild"] },
     { name: "uses", legend: "Cahuilla uses", options: ["food", "drug", "fiber", "dye", "other"] }
   ] %}
-  <details class="filter-panel" open hidden>
-  <summary><b>Filters<span class="filter-active"></span></b> <span class="filter-count" aria-live="polite"></span></summary>
+  <details class="filter-panel" hidden>
+  <summary><span class="filter-toggle">Show filters<span class="filter-active"></span></span> <span class="filter-count" aria-live="polite"></span></summary>
   <form class="plant-filters">
     {%- for g in filterGroups %}
     <fieldset>
@@ -132,8 +132,6 @@ permalink: /plants/
     const active = panel.querySelector(".filter-active");
     const empty = document.querySelector(".filter-empty");
     panel.hidden = false;
-    // On phones the chart fills the screen, so it starts closed
-    if (matchMedia("(max-width: 700px)").matches) panel.open = false;
 
     const groups = [...new Set([...form.querySelectorAll("input[type=checkbox]")].map((i) => i.name))];
 

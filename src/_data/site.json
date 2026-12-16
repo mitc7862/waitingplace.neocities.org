@@ -4,10 +4,10 @@
   "author": "Mitch Cox",
   "place": "Palm Wells, CA",
   "facts": [
-    { "label": "Place", "value": "Palm Wells, CA" },
+    { "label": "Place", "value": "Palm Wells" },
     { "label": "Valley", "value": "Morongo Valley" },
     { "label": "Elevation", "value": "2,750 ft" },
-    { "label": "USDA zone", "value": "9a" }
+    { "label": "Hardiness", "value": "USDA zone 9a" }
   ],
   "contactUrl": "",
   "nav": [

@@ -10,7 +10,7 @@
   <meta name="description" content="{{ summary or site.description }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400&display=swap">
   <link rel="stylesheet" href="/css/components.css?v={{ buildTime }}">
   <link rel="stylesheet" href="/css/style.css?v={{ buildTime }}">
 </head>
@@ -21,7 +21,7 @@
     <header class="site-column fs-sheet">
       <div class="fs-form">
         <a class="site-title" href="/" aria-label="{{ site.title }}">
-          {%- for w in site.title | carriage %}<span style="--at: {{ w.at }}">{{ w.word }}</span>{% endfor -%}
+          <span>{% for word in site.title.split(" ") %}<span style="--line: {{ loop.index0 }}">{{ word }}</span>{% endfor %}</span>
         </a>
         <p>{{ site.description }}</p>
         <nav class="site-nav" aria-label="Site">
@@ -37,7 +37,7 @@
         </nav>
         <dl class="fs-fields">
           {%- for f in site.facts %}
-          <div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>
+          <div><dt class="visually-hidden">{{ f.label }}</dt><dd>{{ f.value }}</dd></div>
           {%- endfor %}
         </dl>
         <small>Hosted on <a href="https://neocities.org/">Neocities</a>

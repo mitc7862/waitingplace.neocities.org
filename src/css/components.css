@@ -9,7 +9,7 @@
    3. Sheets, forms, facts and tables
    4. Form controls
    5. Symbols, tally, bloom wheel
-   6. Photos in one ink, emblem
+   6. Photos in one ink
    ========================================================== */
 
 
@@ -33,8 +33,7 @@
   --fs-ink: var(--fs-black);
 
   --fs-type: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
-  --fs-serif: "Libre Baskerville", Georgia, serif;   /* titles */
-  --fs-sans: Helvetica, Arial, sans-serif;           /* report cover only */
+  --fs-sans: Helvetica, Arial, sans-serif;   /* page titles and section headings */
   --fs-rule: 1px solid var(--fs-ink);
 }
 
@@ -55,23 +54,25 @@ a { color: var(--fs-blue); text-decoration-thickness: 1px; text-underline-offset
 a:visited { color: color-mix(in srgb, var(--fs-blue) 45%, var(--fs-red)); }
 a:hover { background: var(--fs-blue); color: var(--fs-paper); text-decoration: none; }
 
-button {
+/* .fs-button makes a link look like a button */
+button, .fs-button {
+  display: inline-block;
   padding: 4px 1ch;
   background: none;
-  border: var(--fs-rule);
+  border: 1px solid var(--fs-ink);
   border-radius: 0;
   font: inherit;
   color: inherit;
   cursor: pointer;
 }
-button:hover { background: var(--fs-ink); color: var(--fs-paper); }
+.fs-button, .fs-button:visited { color: var(--fs-ink); text-decoration: none; }
+button:hover, .fs-button:hover { background: var(--fs-ink); color: var(--fs-paper); }
 
 :focus-visible { outline: 2px solid var(--fs-blue); outline-offset: 2px; }
 
-/* <mark> is a label typed in reverse */
-mark { padding: 0 1ch; background: var(--fs-ink); color: var(--fs-paper); }
-/* In red or blue it is a stamp: outlined, on the paper color */
-mark.fs-ink-blue, mark.fs-ink-red { background: var(--fs-paper); border: 2px solid; font-weight: 700; color: var(--fs-ink); }
+/* <mark> is a label typed in reverse. In red or blue it is a solid stamp. */
+mark { display: inline-block; padding: 0 1ch; background: var(--fs-ink); font-size: 13px; line-height: 1.5; color: var(--fs-paper); }
+mark.fs-ink-blue, mark.fs-ink-red { padding-block: 2px; font-weight: 700; color: var(--fs-white); }
 
 
 /* ---------- 3. Sheets, forms, facts and tables ---------- */
@@ -158,6 +159,9 @@ legend { padding: 0; }
   vertical-align: -4px;
 }
 
+/* A category's name beside its symbol */
+.fs-category { display: flex; align-items: center; gap: 1ch; font-size: 16px; line-height: 1.65; font-style: italic; }
+
 /* One symbol per thing counted */
 .fs-tally { display: flex; flex-wrap: wrap; gap: 4px 3px; }
 .fs-tally .fs-symbol { width: 13px; height: 13px; stroke-width: 2.2; }
@@ -169,7 +173,7 @@ legend { padding: 0; }
 .fs-wheel text { font: 8px var(--fs-type); fill: currentColor; text-anchor: middle; dominant-baseline: central; }
 
 
-/* ---------- 6. Photos in one ink, emblem ---------- */
+/* ---------- 6. Photos in one ink ---------- */
 
 /* Darks take the ink, lights take the paper */
 .fs-duotone { display: block; position: relative; isolation: isolate; background: var(--fs-paper); }
@@ -183,6 +187,5 @@ legend { padding: 0; }
   pointer-events: none;
 }
 
-.fs-emblem { display: grid; gap: 7px; width: 100%; max-width: 460px; }
-.fs-emblem svg { display: block; width: 76%; margin: 0 auto; fill: none; stroke: var(--fs-ink); stroke-width: 1; }
-.fs-emblem img { aspect-ratio: 3 / 2; object-fit: cover; }
+/* Corners cut off, like a print in an album */
+.fs-cut { clip-path: polygon(32px 0, calc(100% - 32px) 0, 100% 24px, 100% calc(100% - 24px), calc(100% - 32px) 100%, 32px 100%, 0 calc(100% - 24px), 0 24px); }

@@ -8,7 +8,6 @@ noindex: true
     Each example is written once and shown both live and as code. Pass "code"
     when a template call is shorter than the HTML it makes. -#}
 {%- from "partials/fs-wheel.njk" import bloomWheel -%}
-{%- from "partials/fs-emblem.njk" import emblem -%}
 {%- macro demo(name, use, code) %}
 <section class="spec">
   <header><h2>{{ name }}</h2><p>{{ use }}</p></header>
@@ -56,13 +55,13 @@ noindex: true
 </div>
 {% endcall %}
 
-{% call demo("Headline", "The serif is for titles and names. Everything else is typed.") %}
+{% call demo("Headline", "Helvetica is for page titles and section headings. Everything else is typed.") %}
 <h3 class="headline">Desert willow in full flower</h3>
 {% endcall %}
 
-{% call demo("Links, buttons, marks", "Links go somewhere, buttons do something. A mark is a short label; in red or blue it becomes a stamp.") %}
+{% call demo("Links, buttons, marks", "Links go somewhere, buttons do something. A mark is a short label; in red or blue it becomes a stamp. A link can dress as a button with fs-button.") %}
 <p><a href="/plants/">Plant Index</a></p>
-<p><button type="button">View older entries</button></p>
+<p><button type="button">View older entries</button> <a class="fs-button" href="/">Read entry</a></p>
 <p><mark>Note</mark> <mark class="fs-ink-blue">In the garden</mark> <mark class="fs-ink-red">Invasive</mark></p>
 {% endcall %}
 
@@ -125,7 +124,7 @@ noindex: true
 
 {% call demo("Category symbols", "One for each kind of post, always on its own paper.") %}
 {%- for c in ["The Flora", "Water & Earth", "Seasonal Logs", "The Commons"] %}
-<div class="cat-{{ c | slugify }}"><svg class="fs-symbol" aria-hidden="true"><use href="#cat-{{ c | slugify }}"/></svg> {{ c }}</div>
+<div class="fs-category cat-{{ c | slugify }}"><svg class="fs-symbol" aria-hidden="true"><use href="#cat-{{ c | slugify }}"/></svg> {{ c }}</div>
 {%- endfor %}
 {% endcall %}
 
@@ -150,14 +149,9 @@ noindex: true
 </div>
 {% endcall %}
 
-{% set emblemCode %}{% raw %}{% from "partials/fs-emblem.njk" import emblem %}
-
+{% call demo("Cut corners", "For the photo on the newest journal entry. Add fs-cut to a one-ink photo.") %}
 <div class="fs-grey fs-ink-blue">
-  {{ emblem("/images/JoshuaTreesLandscape.png", "Lithograph of a valley of Joshua trees") }}
-</div>{% endraw %}{% endset %}
-{% call demo("Emblem", "Fronts the newest journal entry. Once per page.", emblemCode) %}
-<div class="fs-grey fs-ink-blue" style="padding: var(--pad)">
-  {{ emblem("/images/JoshuaTreesLandscape.png", "Lithograph of a valley of Joshua trees") }}
+  <span class="fs-duotone fs-cut"><img src="/images/JoshuaTreesLandscape.png" alt="Lithograph of a valley of Joshua trees"></span>
 </div>
 {% endcall %}
 </div>

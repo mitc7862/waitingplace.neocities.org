@@ -34,7 +34,7 @@ code { font-family: inherit; }
 figure { margin: 0; }
 figcaption { margin-top: 8px; font-size: 13px; }
 
-.headline { font: 700 clamp(27px, 2.7vw, 44px)/1.22 var(--fs-serif); text-wrap: balance; overflow-wrap: break-word; }
+.headline { font: 700 clamp(28px, 2.78vw, 44px)/1.22 var(--fs-sans); text-wrap: balance; overflow-wrap: break-word; }
 
 [hidden] { display: none !important; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -49,15 +49,15 @@ img.dither { filter: url(#dither); }
 .site { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; }
 .site-column .fs-form > * { margin: 0; padding: 14px; }
 .site-column .fs-form > * + * { border-top: var(--fs-rule); }
-.site-column .fs-form > .fs-fields { padding: 0; font-size: 14px; }
+.site-column .fs-form > .fs-fields { padding: 0; font-size: 13px; }
 .site-column .fs-fields dd { white-space: nowrap; }
 
-/* Each word of the title starts where the last one stopped, like a
-   carriage moving across. --at is the column to start on. */
-.site-title { display: block; font-size: 24px; line-height: 1.2; text-decoration: none; }
+/* The title steps down and across, one word to a line. --line counts from 0. */
+.site-title { display: block; font-weight: 700; text-decoration: none; }
 .site-title, .site-title:visited { color: var(--fs-ink); }
 .site-title:hover { background: none; color: var(--fs-blue); }
-.site-title span { display: block; margin-left: calc(var(--at) * 1ch); }
+.site-title > span { display: flex; justify-content: space-between; max-width: 260px; }
+.site-title span span { margin-top: calc(var(--line) * 1lh); }
 
 .site-nav ul { display: flex; flex-wrap: wrap; gap: 4px 2ch; margin: 0; padding: 0; list-style: none; }
 .site-nav [aria-current] { font-weight: 700; }
@@ -78,13 +78,17 @@ main { display: grid; grid-template-columns: minmax(0, 1fr); align-content: star
 /* ---------- 3. Journal (home page) ---------- */
 
 .featured { display: grid; gap: 32px; padding: calc(var(--pad) * 1.4); }
-.featured .headline { margin: 0.8em 0 0.5em; font: 700 clamp(34px, 4vw, 68px)/1.04 var(--fs-sans); letter-spacing: -0.025em; }
+.featured-text { display: grid; gap: 26px; align-content: start; justify-items: start; }
+.featured .headline { font-size: clamp(34px, 4.17vw, 68px); line-height: 1.04; letter-spacing: -0.025em; }
 .featured .headline a { color: inherit; text-decoration: none; }
 .featured .headline a:hover { background: none; text-decoration: underline; text-decoration-thickness: 3px; }
-.featured-summary { max-width: 48ch; }
+.featured-summary { max-width: 56ch; margin: 0; }
+.featured-photo { aspect-ratio: 3 / 2; }
+.featured-photo img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
 @container (min-width: 760px) {
-  .featured { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; }
-  .featured .fs-emblem { justify-self: center; max-width: clamp(460px, 26vw, 640px); }
+  .featured:has(.featured-photo) { grid-template-columns: minmax(0, 1.09fr) minmax(0, 1fr); gap: 48px; }
+  /* The photo is as tall as the text beside it */
+  .featured-photo { aspect-ratio: auto; min-height: 300px; }
 }
 
 /* A real table. The category cell takes its category's paper. */
@@ -92,6 +96,7 @@ main { display: grid; grid-template-columns: minmax(0, 1fr); align-content: star
 .entries :is(th, td) { padding: 12px 2ch; border-bottom: var(--fs-rule); text-align: left; vertical-align: top; font-weight: 400; }
 .entries :is(th, td):first-child { padding-left: var(--pad); }
 .entries td + td, .entries th + th { border-left: var(--fs-rule); }
+.entries td { height: 93px; }
 .entries thead th { padding-block: 6px; }
 .entries .entry-date { width: 1%; white-space: nowrap; }
 /* Ruled gauge beside the dates, from the flight plan log */
@@ -102,17 +107,19 @@ main { display: grid; grid-template-columns: minmax(0, 1fr); align-content: star
     repeating-linear-gradient(var(--fs-ink) 0 6px, transparent 6px 12px) right / 9px 100% no-repeat;
 }
 .entries tbody tr:last-child td { border-bottom: 0; }
-.entry a { font: 700 17px/1.4 var(--fs-serif); color: var(--fs-ink); }
+.entry a { justify-self: start; font-size: 16px; line-height: 1.4; color: var(--fs-ink); }
 .entry a:visited { color: var(--fs-ink); }
 .entry a:hover { background: none; color: var(--fs-blue); }
-.entries .entry-cat { width: 1%; white-space: nowrap; }
+.entries .entry-cat { width: 1%; padding-top: 14px; }
+.entry-cat .fs-symbol { display: block; }
 .entries .entry-photo { width: 160px; padding: 0; }
 .entry-photo img { height: 92px; object-fit: cover; }
-.entry { display: grid; gap: 2px 4ch; }
+.entry { display: grid; gap: 2px 32px; }
 .entry p { max-width: 56ch; margin: 0; }
 @container (min-width: 1000px) { .entry { grid-template-columns: 1fr 1fr; } }
 @container (max-width: 760px) {
-  .entries :is(.entry-photo, .cat-name) { display: none; }
+  .entries td { height: auto; }
+  .entries .entry-photo { display: none; }
   .entries :is(th, td) { padding-inline: 1.2ch; }
   .entries td.entry-date { padding-right: calc(1.2ch + 9px); }
 }
@@ -122,18 +129,21 @@ main { display: grid; grid-template-columns: minmax(0, 1fr); align-content: star
 /* ---------- 4. Posts and pages ---------- */
 
 .page-head { padding: var(--pad); border-bottom: var(--fs-rule); }
-.page-head p { max-width: 64ch; margin: 0.8em 0 0; }
+.page-head p { max-width: 64ch; margin: 10px 0 0; }
 .fs-form > .fs-fields { border-bottom: var(--fs-rule); }
+.page-head + .fs-fields div { padding-inline: var(--pad); }
 .fs-form > .fs-fields:last-child, .site-column .fs-form > .fs-fields { border-bottom: 0; }
 
-.side { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--pad); padding: var(--pad); border-bottom: var(--fs-rule); }
+.side { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--pad); padding: var(--pad); }
 .prose { padding: var(--pad); font-size: 16px; line-height: 1.65; counter-reset: fig 1; }
+.side + .prose { padding-top: 0; }
+.prose .back { font-size: 15px; }
 
 /* Text keeps a readable width; the photo and facts take the rest */
 @container (min-width: 960px) {
   .split { display: grid; grid-template-columns: calc(62ch + var(--pad) * 2) minmax(0, 1fr); }
-  .split .prose { grid-area: 1 / 1; }
-  .split .side { grid-area: 1 / 2; border: 0; border-left: var(--fs-rule); }
+  .split .prose { grid-area: 1 / 1; padding-top: var(--pad); }
+  .split .side { grid-area: 1 / 2; }
 }
 .side img { max-height: 78vh; }
 .side figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 3ch; }
@@ -142,7 +152,7 @@ main { display: grid; grid-template-columns: minmax(0, 1fr); align-content: star
 .prose :is(p, ul, ol) { margin: 0 0 1.65em; }
 .prose :is(ul, ol) { padding-left: 4ch; }
 .prose ul { list-style: "-   "; }
-.prose h2 { margin: 1.9em 0 0.6em; font: 700 20px/1.35 var(--fs-serif); }
+.prose h2 { margin: 1.9em 0 0.6em; font: 700 20px/1.35 var(--fs-sans); }
 .prose h3 { margin: 1.65em 0 0; font-weight: 400; text-decoration: underline; text-underline-offset: 4px; }
 .prose > :first-child { margin-top: 0; }
 
@@ -163,8 +173,7 @@ main { display: grid; grid-template-columns: minmax(0, 1fr); align-content: star
 .categories { margin: 2.2em 0; }
 .categories dl { margin: 0.8em 0 0; border: var(--fs-rule); border-bottom: 0; }
 .categories dl div { padding: 12px 2ch; border-bottom: var(--fs-rule); }
-.categories dt { display: flex; align-items: center; gap: 1ch; font-weight: 700; }
-.categories dd { margin: 0; padding-left: calc(20px + 1ch); }
+.categories dd { margin: 0; font-size: 15px; line-height: 1.55; padding-left: calc(20px + 1ch); }
 
 /* The guestbook's own look is set in its custom CSS on guestbooks.meadow.cafe.
    The frame can't grow to fit its messages, so it scrolls inside. */
@@ -173,13 +182,18 @@ main { display: grid; grid-template-columns: minmax(0, 1fr); align-content: star
 
 /* ---------- 5. Plant Index ---------- */
 
-.filter-panel summary { padding: 10px var(--pad); cursor: pointer; }
-.filter-panel summary b { font-weight: 700; }
-.plant-filters { display: grid; gap: 14px; padding: 6px var(--pad) var(--pad); }
+/* Opens and closes like a checkbox: [+] and [-] */
+.filter-panel summary { display: flex; flex-wrap: wrap; gap: 0 14px; padding: var(--pad); list-style: none; cursor: pointer; }
+.filter-panel summary::-webkit-details-marker { display: none; }
+.filter-toggle::before { content: "[+] " / ""; }
+[open] > summary .filter-toggle::before { content: "[-] " / ""; font-weight: 700; color: var(--fs-blue); }
+.filter-panel summary:hover .filter-toggle { text-decoration: underline; text-underline-offset: 3px; }
+.filter-count { font-style: italic; }
+.plant-filters { display: grid; gap: 14px; padding: 0 var(--pad) var(--pad); margin-top: -10px; }
 .plant-filters fieldset { display: grid; grid-template-columns: 16ch minmax(0, 1fr); }
 .plant-filters legend { float: left; }
 .plant-filters .options { display: flex; flex-wrap: wrap; gap: 0 3ch; }
-.plant-filters .options > [class*="is-"] { padding-right: 1ch; outline: var(--fs-rule); }
+.plant-filters .options > [class*="is-"] { padding-inline: 8px; }
 .plant-filters .options:has([class*="is-"]) { gap: 8px 2ch; }
 /* Plant types double as a chart: one symbol for every plant */
 .type-row { display: grid; grid-template-columns: 16ch 4ch minmax(0, 1fr); align-items: start; }
@@ -192,23 +206,25 @@ main { display: grid; grid-template-columns: minmax(0, 1fr); align-content: star
 .filter-empty { margin: 0; }
 
 /* One sheet per plant. Paper color shows native status. */
-.plant-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(258px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.plant-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(258px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
 .plant-card { display: flex; flex-direction: column; padding: 12px; font-size: 13px; line-height: 1.5; }
-.plant-photo { position: relative; border: var(--fs-rule); }
+.plant-photo { position: relative; }
 .plant-photo img, .plant-photo-empty { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.plant-photo-empty { display: grid; place-items: center; }
+.plant-photo-empty { display: grid; place-items: center; border: 1px dotted; }
 .plant-body { display: flex; flex-direction: column; flex: 1; gap: 12px; padding-top: 12px; }
 .plant-body .fs-tabbed div { padding: 3px 0; border-bottom: 1px dotted; }
-.plant-name { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 1ch; }
-.plant-name h2 { font: 700 16px/1.35 var(--fs-serif); }
-.plant-name p { grid-column: 2; margin: 0; }
-.plant-marks { position: absolute; left: 8px; bottom: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
-.plant-blooms { display: flex; justify-content: space-between; gap: 1ch; }
+.plant-name { display: grid; grid-template-columns: 13px minmax(0, 1fr); gap: 0 8px; font-size: 16px; }
+.plant-name .fs-symbol { width: 13px; height: 13px; margin-top: 5px; }
+.plant-name h2 { font-weight: 400; line-height: 1.35; }
+.plant-name p { grid-column: 2; margin: 0; line-height: 1.65; }
+.plant-marks { position: absolute; left: 0; bottom: 0; display: flex; flex-wrap: wrap; }
+.plant-marks mark { font-weight: 400; }
+.plant-blooms { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5ch; }
 .plant-blooms .fs-wheel { width: 60px; flex: none; }
 .plant-links { display: flex; gap: 2ch; margin: auto 0 0; }
 
 /* (i) on the photo opens its credit */
-.photo-info { position: absolute; top: 0; right: 0; padding: 2px 1ch; background: var(--fs-paper); border-width: 0 0 1px 1px; }
+.photo-info { position: absolute; top: 0; right: 0; padding: 2px 1ch; background: var(--fs-paper); border: 0; }
 /* Browsers without anchor positioning show the credit centered on the screen */
 .photo-credit { max-width: 30ch; padding: 8px 1ch; background: var(--fs-white); border: 1px solid var(--fs-black); font-size: 13px; color: var(--fs-black); }
 @supports (position-area: bottom) {
