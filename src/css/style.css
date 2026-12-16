@@ -256,3 +256,35 @@ button:disabled { border-style: dashed; cursor: not-allowed; }
 @supports (position-area: bottom) {
   .photo-credit { margin: 0; position-area: bottom span-left; position-try-fallbacks: flip-block; }
 }
+
+/* List / Diagram switch, like the site menu */
+.plant-views { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 10px; }
+.plant-views p { margin: 0; }
+.view-switch { display: flex; gap: 16px; }
+.view-switch a::before { content: "- " / ""; display: inline-block; white-space: pre; color: var(--fs-ink); }
+.view-switch a:visited { color: var(--fs-blue); }
+.view-switch [aria-current] { font-weight: 700; text-decoration: none; }
+.view-switch [aria-current], .view-switch [aria-current]:visited { background: none; color: var(--fs-ink); }
+.view-switch [aria-current]::before { content: "> " / ""; }
+
+/* Diagram: circles drawn and moved by js/plant-diagram.js */
+.plant-diagram svg { display: block; width: 100%; overflow: visible; }
+.plant-dot { background: none; color: var(--fs-ink); stroke: currentColor; stroke-width: 1; }
+.plant-dot circle { fill: var(--fs-paper); }
+.plant-dot use { fill: none; stroke-width: 1.6; pointer-events: none; }
+.plant-dot.no-height circle { stroke-dasharray: 3 3; }
+.plant-diagram .plant-dot { cursor: pointer; }
+.plant-dot.is-open { color: var(--fs-blue); stroke-width: 1.5; }
+
+.diagram-key { display: grid; gap: 10px; padding: var(--pad); border-top: var(--fs-rule); }
+.diagram-key > div { --fs-tab: 16ch; align-items: center; }
+/* Makes room to watch the circles react while the filters are open */
+.filter-panel[open] + .diagram-key { display: none; }
+.diagram-key dd { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 2.5ch; }
+.diagram-key span { display: inline-flex; align-items: center; gap: 1ch; }
+.diagram-key small { font-size: 13px; }
+.diagram-key .key-paper { padding-inline: 8px; }
+@container (max-width: 700px) { .diagram-key > div { grid-template-columns: minmax(0, 1fr); } .diagram-key dt { font-weight: 700; } }
+
+/* The plant's card, over its circle */
+.plant-popup { position: fixed; z-index: 1; width: 290px; overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--fs-black); }

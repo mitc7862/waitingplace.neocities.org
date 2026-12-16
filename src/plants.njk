@@ -10,7 +10,11 @@ permalink: /plants/
 <div class="fs-form">
 <header class="page-head">
   <h1 class="headline">{{ title }}</h1>
-  <p>{{ plants.length }} plants seen around Morongo Valley, {{ inGarden.length }} of them in the garden.</p>
+  <div class="plant-views">
+    <p>{{ plants.length }} plants seen around Morongo Valley, {{ inGarden.length }} of them in the garden.</p>
+    {#- The address remembers the view: /plants/#diagram -#}
+    <nav class="view-switch" aria-label="View" hidden><a href="#list">List</a><a href="#diagram">Diagram</a></nav>
+  </div>
 </header>
 
   {#- Filters need JavaScript; without it the panel stays hidden and every plant shows.
@@ -54,6 +58,20 @@ permalink: /plants/
     <div><button type="reset">Reset</button></div>
   </form>
   </details>
+
+  <dl class="diagram-key fs-tabbed" hidden>
+    <div><dt>Rings</dt><dd>
+      {%- for ft in [1, 2, 4, 8] %}<span><svg data-key-feet="{{ ft }}" aria-hidden="true"></svg> {{ ft }} ft</span>{% endfor -%}
+      <span><svg data-key-feet="0" aria-hidden="true"></svg> height unknown</span>
+      <small>Mature height. Each added ring doubles it: 16 ft, 32 ft and so on.</small>
+    </dd></div>
+    <div><dt>Color</dt><dd>
+      {%- for s in ["native", "non-native", "invasive"] %}<span class="key-paper is-{{ s }}">{{ s }}</span>{% endfor -%}
+    </dd></div>
+    <div><dt>Symbol</dt><dd>
+      {%- for t in filterGroups[0].options %}<span><svg class="fs-symbol" aria-hidden="true"><use href="#fs-{{ t }}"/></svg> {{ t }}</span>{% endfor -%}
+    </dd></div>
+  </dl>
 </div>
 </div>
 
@@ -62,6 +80,8 @@ permalink: /plants/
     {%- set uses = ((p.cahuilla.use_categories if p.cahuilla else []).concat(p.cahuilla_genus_level.use_categories if p.cahuilla_genus_level else [])) %}
     <li class="plant-card fs-sheet is-{{ p.native_status }}"
         data-type="{{ p.plant_category | replace(' / ', ' ') }}"
+        data-symbol="{{ p.plant_category.split(' / ')[0] }}"
+        data-height="{{ p.calscape.height_in.max if p.calscape and p.calscape.height_in else '' }}"
         data-status="{{ p.native_status }}"
         data-seasons="{{ p.calscape.flowering_season | join(' ') if p.calscape else '' }}"
         data-origin="{{ p.origin | join(' ') if p.in_garden else '' }}"
@@ -120,6 +140,8 @@ permalink: /plants/
     </li>
     {%- endfor %}
   </ul>
+  <div class="plant-diagram" hidden></div>
+  <div class="plant-popup" hidden></div>
   <p class="filter-empty fs-sheet" hidden>No plants match these filters.</p>
 
 <script>
@@ -153,11 +175,32 @@ permalink: /plants/
         ? `Showing all ${cards.length} plants`
         : `Showing ${shown} of ${cards.length} plants`;
       empty.hidden = shown > 0;
+      document.dispatchEvent(new Event("plants:change"));   // for the diagram
     }
 
     form.addEventListener("input", apply);
     // "reset" fires before the fields clear, so apply after it
     form.addEventListener("reset", () => setTimeout(apply));
     apply();
+
+    // List or diagram, from the address
+    const views = document.querySelector(".view-switch");
+    views.hidden = false;
+    function setView() {
+      const diagram = location.hash === "#diagram";
+      document.querySelector(".plant-cards").hidden = diagram;
+      document.querySelector(".plant-diagram").hidden = !diagram;
+      document.querySelector(".diagram-key").hidden = !diagram;
+      for (const a of views.children) {
+        if (a.hash === (diagram ? "#diagram" : "#list")) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      }
+      document.dispatchEvent(new Event("plants:change"));
+    }
+    addEventListener("hashchange", setView);
+    setView();
   })();
 </script>
+{%- for f in ["d3-dispatch", "d3-quadtree", "d3-timer", "d3-force", "plant-diagram"] %}
+<script defer src="/js/{{ f }}{{ '.min' if f != 'plant-diagram' }}.js?v={{ buildTime }}"></script>
+{%- endfor %}

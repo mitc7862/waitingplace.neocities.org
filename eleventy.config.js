@@ -2,6 +2,11 @@ export default function (eleventyConfig) {
   // Copy these folders to the built site as-is
   eleventyConfig.addPassthroughCopy("src/css");
   eleventyConfig.addPassthroughCopy("src/images");
+  eleventyConfig.addPassthroughCopy("src/js");
+  // D3's physics, for the Plant Index diagram
+  for (const name of ["d3-dispatch", "d3-quadtree", "d3-timer", "d3-force"]) {
+    eleventyConfig.addPassthroughCopy({ [`node_modules/${name}/dist/${name}.min.js`]: `js/${name}.min.js` });
+  }
 
   // Smart punctuation in Markdown: "quotes" → “curly quotes”, it's → it’s,
   // -- → en dash, --- → em dash, ... → ellipsis

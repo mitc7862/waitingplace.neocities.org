@@ -32,5 +32,6 @@ In a post:
 | `src/css/style.css` | Page layout, in numbered sections (contents list at the top); uses the parts in `components.css` |
 | `src/css/components.css` | Colors, type and parts (facts, tables, marks, symbols, charts); see them with their code at `/components/` |
 | `src/components.njk` | The `/components/` showcase page (not in the menu) |
+| `src/js/plant-diagram.js` | The Plant Index diagram; its settings (ring spacing, height scale) are at the top |
 | `src/images/` | Photos (copied as-is) |
 | `.github/workflows/deploy.yml` | Build and deploy to Neocities |
