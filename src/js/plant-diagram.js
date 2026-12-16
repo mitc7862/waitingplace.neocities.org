@@ -5,7 +5,7 @@
   const GAP = 4;       // px between the rings of a circle
   const INNER = 20;    // radius of the innermost ring, which holds the symbol
   const SYMBOL = 20;   // symbol size
-  const SPACE = 1.5;   // px of clear space around each circle
+  const SPACE = 2.5;   // px of clear space around each circle, so 5 between two
   const SVG = "http://www.w3.org/2000/svg";
 
   // Rings for a height in feet: 1 ring up to 1 ft, and each ring after that
@@ -40,7 +40,8 @@
     svg.setAttribute("width", r * 2);
   }
 
-  let svg, sim, nodes, width = 0;
+  // Positions are measured from the center of the box
+  let svg, sim, nodes, width = 0, height = 0;
 
   function build() {
     svg = make("svg", { role: "img", "aria-label": "Plants as packed circles. The list view has the same plants as text." }, box);
@@ -52,7 +53,7 @@
     });
 
     // Start in loose rows, in list order
-    width = box.clientWidth;
+    width = svg.getBoundingClientRect().width;
     let x = 0, y = 0, row = 0;
     for (const n of nodes) {
       const d = n.full * 2 + 6;
@@ -60,8 +61,9 @@
       n.x = x + d / 2; n.y = y + d / 2;
       x += d; row = Math.max(row, d);
     }
+    for (const n of nodes) { n.x -= width / 2; n.y -= (y + row) / 2; }
 
-    // Each circle is on a spring to its spot, and they bump into each other on
+    // Each circle is on a spring to its spot, stronger for larger circles, and they bump into each other on
     // the way. Bumping fades as things calm down, so every circle arrives.
     sim = d3.forceSimulation([])
       .alphaDecay(0.018)
@@ -69,28 +71,37 @@
       .force("spring", () => {
         for (const n of sim.nodes()) {
           if (!n.on) continue;
-          n.vx += (n.toX - n.x) * 0.02;
-          n.vy += (n.toY - n.y) * 0.02;
+          const pull = 0.02 * (n.full / INNER) ** 1.5;
+          n.vx += (n.toX - n.x) * pull;
+          n.vy += (n.toY - n.y) * pull;
         }
       })
       .force("collide", d3.forceCollide().iterations(3))
       .on("tick", step)
       .stop();
     new ResizeObserver(() => {
-      if (box.hidden || box.clientWidth === width) return;
-      width = box.clientWidth;
+      const now = svg.getBoundingClientRect().width;
+      if (box.hidden || now === width) return;
+      width = now;
       run(0.6);
     }).observe(box);
   }
 
-  // Give each circle a spot: the highest free place on the page, not too far
-  // sideways from where it is now. Circles nearest the top choose first.
+  // Give each circle a spot: the free place nearest the center, not too far from
+  // where it is now. The largest choose first, so they end up in the middle and
+  // the small ones fill in around them.
   function pack() {
     const placed = [];
-    for (const n of nodes.filter((n) => n.on).sort((a, b) => a.y - b.y)) {
+    const fromCenter = (n) => Math.hypot(n.x, n.y);
+    for (const n of nodes.filter((n) => n.on).sort((a, b) => b.full - a.full || fromCenter(a) - fromCenter(b))) {
       const r = n.full + SPACE;
       let best = Infinity;
-      for (let x = r; x <= width - r; x += 4) {
+      const consider = (x, y) => {
+        const cost = Math.hypot(x, y) + Math.hypot(x - n.x, y - n.y) * 0.1;
+        if (cost < best) { best = cost; n.toX = x; n.toY = y; }
+      };
+      const side = width / 2 - r;
+      for (let x = -side; x <= side; x += 4) {
         // Heights already taken at this x, from the top down
         const taken = [];
         for (const p of placed) {
@@ -100,20 +111,23 @@
             taken.push([p.toY - half, p.toY + half]);
           }
         }
+        // The nearest free heights below and above the middle
+        let down = 0, up = 0;
         taken.sort((a, b) => a[0] - b[0]);
-        let y = r;
-        for (const [from, to] of taken) {
-          if (from >= y) break;
-          if (to > y) y = to;
-        }
-        const cost = y + Math.abs(x - n.x) * 0.1;
-        if (cost < best) { best = cost; n.toX = x; n.toY = y; }
+        for (const [from, to] of taken) if (from < down && to > down) down = to;
+        taken.sort((a, b) => b[1] - a[1]);
+        for (const [from, to] of taken) if (to > up && from < up) up = from;
+        consider(x, down);
+        consider(x, up);
       }
       placed.push(n);
     }
+    // Center the group from top to bottom
+    const middle = (Math.min(...placed.map((n) => n.toY - n.full)) + Math.max(...placed.map((n) => n.toY + n.full))) / 2;
+    for (const n of placed) n.toY -= middle;
   }
 
-  // Circles grow and shrink toward their size, and stay inside the page width
+  // Circles grow and shrink toward their size, and stay inside the box
   function settle() {
     let gone = false;
     for (const n of sim.nodes()) {
@@ -121,10 +135,8 @@
       n.r += (goal - n.r) * 0.14;
       if (Math.abs(goal - n.r) < 0.3) n.r = goal;
       if (!n.on && !n.r) gone = true;
-      const edge = n.r + SPACE;
-      if (n.x < edge) { n.x = edge; n.vx = 0; }
-      if (n.x > width - edge) { n.x = width - edge; n.vx = 0; }
-      if (n.y < edge) { n.y = edge; n.vy = 0; }
+      const side = width / 2 - n.r - 1;
+      if (Math.abs(n.x) > side) { n.x = Math.sign(n.x) * side; n.vx = 0; }
     }
     if (gone) {
       sim.nodes().forEach((n) => { if (!n.on && !n.r) n.g.remove(); });
@@ -133,12 +145,16 @@
     sim.force("collide").radius((n) => n.r + SPACE).strength(Math.min(0.8, sim.alpha() * 3));
   }
   function paint() {
-    let bottom = 0;
+    let reach = 0;
     for (const n of sim.nodes()) {
       n.g.setAttribute("transform", `translate(${n.x.toFixed(2)} ${n.y.toFixed(2)}) scale(${(n.r / n.full).toFixed(3)})`);
-      bottom = Math.max(bottom, n.y + n.r);
+      reach = Math.max(reach, Math.abs(n.y) + n.r);
     }
-    svg.setAttribute("height", Math.ceil(bottom + SPACE));
+    // The box grows at once to hold every circle, and shrinks gently
+    const need = reach * 2 + 2;
+    height = need > height || still.matches ? need : height + (need - height) * 0.1;
+    svg.setAttribute("height", height);
+    svg.setAttribute("viewBox", `${-width / 2} ${-height / 2} ${width} ${height}`);
   }
   function step() { settle(); paint(); }
 
