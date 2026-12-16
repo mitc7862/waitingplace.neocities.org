@@ -51,8 +51,10 @@
   const garden = { r: 0, y: 0, toR: 0, toY: 0 };   // the boundary circle
 
   function build() {
-    svg = make("svg", { role: "img", "aria-label": "Plants as packed circles. The list view has the same plants as text." }, box.firstElementChild);
-    garden.line = make("path", { class: "garden-line" }, svg);
+    const stage = document.createElement("div");
+    stage.className = "diagram-stage";
+    box.firstElementChild.append(stage);
+    svg = make("svg", { role: "img", "aria-label": "Plants as packed circles. The list view has the same plants as text." }, stage);
     nodes = [...list.children].map((card) => {
       const g = make("g", { class: `plant-dot is-${card.dataset.status}` }, svg);
       const node = { card, g, garden: "garden" in card.dataset, r: 0, full: draw(g, card.dataset.symbol, +card.dataset.height), on: false };
@@ -60,9 +62,12 @@
       return node;
     });
 
-    // The label is typed along an invisible circle, centered at its top
-    garden.path = make("path", { id: "garden-path", fill: "none" }, svg);
-    garden.label = make("text", { class: "garden-label", dy: "0.32em" }, svg);
+    // The boundary is a drawing of its own on top, so it can turn (see style.css)
+    // without redrawing the plants. Its label is typed along an invisible circle.
+    garden.ring = make("svg", { class: "garden-ring", "aria-hidden": "true" }, stage);
+    garden.line = make("path", { class: "garden-line" }, garden.ring);
+    garden.path = make("path", { id: "garden-path", fill: "none" }, garden.ring);
+    garden.label = make("text", { class: "garden-label", dy: "0.32em", "font-size": LABEL.size }, garden.ring);
     make("textPath", { href: "#garden-path", startOffset: "50%" }, garden.label).textContent = LABEL.text;
 
     // Start in loose rows, in list order
@@ -174,13 +179,8 @@
       const shrink = Math.max(1, (c.r + MARGIN) * 2 / width);
       garden.toR = Math.max(c.r + MARGIN * shrink, LABEL.width * 0.6);
       room = Math.max(width, garden.toR * 2 + 4);
-      // The rest keep clear of the boundary and its label
-      around.push({ toX: 0, toY: 0, full: garden.toR + SPACE });
-      const scale = room / width;
-      for (const i of [-2, -1, 0, 1, 2]) {
-        const angle = (i * LABEL.width * 0.25 * scale) / garden.toR;
-        around.push({ toX: Math.sin(angle) * garden.toR, toY: -Math.cos(angle) * garden.toR, full: LABEL.size * 0.6 * scale });
-      }
+      // The rest keep clear of the boundary, with room for the label to pass
+      around.push({ toX: 0, toY: 0, full: garden.toR + LABEL.size * 0.5 * (room / width) });
     }
     const rest = on.filter((n) => !n.garden);
     place(rest, around, room / 2, boxShape(rest));
@@ -219,26 +219,30 @@
       reach = Math.max(reach, Math.abs(n.y) + n.r);
     }
     const scale = width / view;
-    if (garden.r > 1) {
-      const { r, y } = garden;
-      // Leave the line open where the label goes. The label keeps its size when
-      // the drawing shrinks, so it takes up more of the circle then.
-      const half = Math.min(3, (LABEL.width / 2 + LABEL.gap) / scale / r);
-      const x = Math.sin(half) * r, top = y - Math.cos(half) * r;
-      garden.line.setAttribute("d", `M${x} ${top}A${r} ${r} 0 ${half < Math.PI / 2 ? 1 : 0} 1 ${-x} ${top}`);
-      garden.path.setAttribute("d", `M0 ${y + r}A${r} ${r} 0 0 1 0 ${y - r}A${r} ${r} 0 0 1 0 ${y + r}`);
-      garden.label.setAttribute("font-size", LABEL.size / scale);
-      reach = Math.max(reach, y + r, r - y + LABEL.size / scale);
-    }
-    // Fades in and out with the circle
-    const fade = Math.max(0, Math.min(1, garden.r / 60 - 0.2));
-    garden.line.style.opacity = garden.label.style.opacity = fade;
+    if (garden.r > 1) reach = Math.max(reach, Math.abs(garden.y) + garden.r + LABEL.size / scale);
 
     // The box grows at once to hold every circle, and shrinks gently
     const need = reach * 2 + 2;
     height = need > height || still.matches ? need : height + (need - height) * 0.1;
     svg.setAttribute("height", height * scale);
     svg.setAttribute("viewBox", `${-view / 2} ${-height / 2} ${view} ${height}`);
+
+    // The boundary, in screen pixels. The line is open where the label goes.
+    const r = garden.r * scale, size = (r + LABEL.size) * 2;
+    if (r > 1) {
+      const half = Math.min(3, (LABEL.width / 2 + LABEL.gap) / r);
+      const x = Math.sin(half) * r, y = -Math.cos(half) * r;
+      garden.line.setAttribute("d", `M${x} ${y}A${r} ${r} 0 ${half < Math.PI / 2 ? 1 : 0} 1 ${-x} ${y}`);
+      garden.path.setAttribute("d", `M0 ${r}A${r} ${r} 0 0 1 0 ${-r}A${r} ${r} 0 0 1 0 ${r}`);
+      garden.ring.setAttribute("viewBox", `${-size / 2} ${-size / 2} ${size} ${size}`);
+      Object.assign(garden.ring.style, {
+        width: `${size}px`, height: `${size}px`,
+        left: `${(width - size) / 2}px`,
+        top: `${svg.getBoundingClientRect().height / 2 + garden.y * scale - size / 2}px`,
+      });
+    }
+    // Fades in and out with the circle
+    garden.ring.style.opacity = Math.max(0, Math.min(1, r / 60 - 0.2));
   }
   function step() { settle(); paint(); }
 
@@ -260,7 +264,7 @@
     const before = new Set(sim.nodes());
     for (const n of nodes) {
       n.on = !n.card.hidden;
-      if (n.on && !before.has(n)) { n.vx = n.vy = 0; garden.path.before(n.g); }
+      if (n.on && !before.has(n)) { n.vx = n.vy = 0; svg.append(n.g); }
     }
     sim.nodes(nodes.filter((n) => n.on || before.has(n)));
     settle();

@@ -273,13 +273,14 @@ button:disabled { border-style: dashed; cursor: not-allowed; }
   --fine: color-mix(in srgb, var(--fs-blue) 7%, transparent);
   --strong: color-mix(in srgb, var(--fs-blue) 13%, transparent);
   padding: var(--pad);
+  overflow: hidden;
   background:
     linear-gradient(var(--strong) 1px, transparent 1px) -1px -1px / 60px 60px,
     linear-gradient(90deg, var(--strong) 1px, transparent 1px) -1px -1px / 60px 60px,
     linear-gradient(var(--fine) 1px, transparent 1px) -1px -1px / 12px 12px,
     linear-gradient(90deg, var(--fine) 1px, transparent 1px) -1px -1px / 12px 12px;
 }
-.plant-diagram svg { display: block; width: 100%; min-height: 120px; }
+.diagram-stage > svg[role] { display: block; width: 100%; min-height: 120px; }
 .plant-dot { background: none; color: var(--fs-ink); stroke: currentColor; stroke-width: 1; }
 .plant-dot circle { fill: var(--fs-paper); }
 .plant-dot use { fill: none; stroke-width: 1.6; pointer-events: none; }
@@ -288,8 +289,13 @@ button:disabled { border-style: dashed; cursor: not-allowed; }
 .plant-dot.is-open { color: var(--fs-blue); stroke-width: 1.5; }
 
 /* Boundary around the garden's plants, with its label set into the line */
-.garden-line { fill: none; stroke: var(--fs-blue); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-.garden-label { font-family: var(--fs-type); font-style: italic; fill: var(--fs-blue); text-anchor: middle; pointer-events: none; }
+.garden-line { fill: none; stroke: var(--fs-blue); stroke-width: 1.5; }
+.garden-label { font-family: var(--fs-type); font-style: italic; fill: var(--fs-blue); text-anchor: middle; }
+.diagram-stage { position: relative; }
+/* One slow turn every two minutes */
+.garden-ring { position: absolute; pointer-events: none; animation: turn 120s linear infinite; will-change: transform; }
+@keyframes turn { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .garden-ring { animation: none; } }
 
 .diagram-key { display: grid; gap: 10px; padding: var(--pad); border-top: var(--fs-rule); }
 .diagram-key > div { --fs-tab: 16ch; align-items: center; }
